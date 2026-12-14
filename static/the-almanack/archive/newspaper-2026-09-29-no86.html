@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | September 29, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">◔</span>
+                    <span class="weather-temp">21°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Mostly Clear</div>
+                <div class="weather-details">25°C / 15°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Tuesday, September 29, 2026</span>
+            <span>No. 86</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.thetransmitter.org/wp-content/uploads/2026/09/cropped-525-granule-cells-cortical-trajectories.png" alt="Research diagram of task-aligned activity rasters." />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the realm of neuroscience, intriguing findings unveil how cerebellar neurons reorient brain activity to differentiate similar behaviours, offering a fresh perspective on learning generalisation across tasks. Meanwhile, a noteworthy study on Alzheimer's disease reveals how blocking immune cells can protect memory and brain tissue, potentially paving the way for new treatment strategies.</p><p>In another fascinating study, researchers explore the brain's metabolic resilience, demonstrating how bullfrog brains can produce their own emergency fuel when glucose is depleted, challenging existing paradigms of neural energy metabolism. Additionally, a novel association between coffee consumption and brain activity brings new insights into mood and cognitive functions, as it influences gut microbes and subsequent brain responses.</p><p>Collectively, these breakthroughs in neuroscience highlight a deeper understanding of the brain's adaptability and potential avenues for therapeutic intervention, while showcasing the complex interplay between diet, metabolism, and neural function.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Advancing AI Safety and Innovation: From China's Frontier Risks to Efficient Language Models</h1>
+
+<p>Today’s AI landscape highlights a growing international dialogue around AI safety, marked by fresh insights from China’s evolving regulatory stance and calls for measured, engineering-driven approaches over alarmist rhetoric. Alongside these governance discussions, several technical breakthroughs demonstrate significant strides in AI efficiency, alignment, and scientific discovery, reflecting the rapid maturation of AI technology in both research and industry.</p>
+
+<p>Notably, China’s recognition of extreme loss-of-control risks marks a pivotal moment in global safety discourse, potentially reshaping how this leading AI power manages frontier AI challenges. Concurrently, researchers and industry leaders emphasise pragmatic safety engineering frameworks complemented by advances in AI interpretability, adaptive experimentation, and computational mathematics. This blend of policy dialogue and innovation sets the tone for the strategic and technological imperatives shaping the AI ecosystem today.</p>
+
+<h2>Key Developments</h2>
+
+<p>The dominant themes in today’s news revolve around an evolving appreciation of AI risks in China paired with renewed calls for sober, independent oversight in AI safety from Western experts. These developments frame a nuanced debate about the efficacy of existing regulations versus the need for new research, collaboration channels, and internal company safety work.</p>
+
+<p>On the innovation front, multiple papers and product updates signal progress in AI model alignment, self-evolving agents, and certified mathematical discovery. Meanwhile, Anthropic’s release of Claude Sonnet 5.5 demonstrates tangible cost and performance improvements in large language models, underscoring the competitive dynamics as AI providers race to optimise capabilities and affordability.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/TguvLbnzpgmcAj8tu/china-needs-more-ai-safety-more-of-what-exactly">China’s AI Safety Trajectory</a> – Discussions with Chinese experts reveal China already possesses comprehensive AI risk regulations, but recent official recognition of extreme loss-of-control risks could prompt new concrete safety requirements. The nature of “more” safety in China remains open to interpretation, encompassing regulation, corporate practices, research, and international cooperation.</li>
+  <li><a href="https://www.lesswrong.com/posts/PeKE5oxzqf3cg2L8a/thank-you-to-the-ai-safety-people">Reflecting on Risk Reduction</a> – A thoughtful piece celebrates past global efforts to mitigate existential risks, drawing parallels with current AI safety work and emphasising gratitude for those dedicating themselves to preventing catastrophic outcomes.</li>
+  <li><a href="https://the-decoder.com/harvard-psychologist-calls-for-sober-ai-safety-engineering-over-doomsday-rhetoric/">Calls for Pragmatic AI Safety Engineering</a> – Steven Pinker cautions against doomsday AI narratives, advocating for clear-eyed, engineering-based approaches founded on oversight, liability, and human control rather than hype.</li>
+  <li><a href="https://arxiv.org/abs/2609.35544v1">Mechanistic Interpretability Lessons</a> – New research suggests reducing AI model sycophancy and improving refusal behaviours can enhance safety, providing vital insights for aligning complex systems.</li>
+  <li><a href="https://arxiv.org/abs/2609.35596v1">Benchmarking Self-Evolving Agents</a> – A new benchmark, SEABench, focuses on endogenous misalignment in self-evolving AI, a critical factor for understanding long-term agent safety dynamics.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No major new announcements on AI legislation, GDPR updates, or governance frameworks were reported today. However, the discourse around China’s regulatory approach and calls for sober policy choices in AI safety continue to influence the global regulatory environment.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/anthropics-claude-sonnet-5-5-nearly-matches-opus-5-5-on-benchmarks-while-costing-up-to-30-percent-less-per-task/">Anthropic’s Claude Sonnet 5.5</a> arrives with a 30% speed increase and cost reduction, nearly matching competitor Opus 5.5 on benchmarks and demonstrating competitive advances in language model efficiency.</li>
+  <li><a href="https://arxiv.org/abs/2609.30296">NeuralCert Framework</a> integrates AI-driven discovery with exact certification to enable rigorous, verifiable mathematical proofs using neural networks, charting a new course for AI-assisted mathematics.</li>
+  <li><a href="https://arxiv.org/abs/2609.30273">Offline Policy Evaluation Advances</a> propose a method combining logged A/B test data and controlled simulations to optimise adaptive experiments, improving decision-making in policy deployment.</li>
+  <li><a href="https://arxiv.org/abs/2609.35588v1">Robust Evidence Localization</a> research improves source-preserving alignment techniques for scientific PDFs, enhancing the reliability of automated evidence extraction from complex documents.</li>
+  <li><a href="https://arxiv.org/abs/2609.30286">Self-Supervised Cloud-Motion Estimation</a> enables more accurate solar ramp forecasting in photovoltaics through advection-aware graph techniques, an important step for integrating AI in renewable energy management.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Featured Stories</h2>
+
+<p><strong>When can we say AI made a scientific discovery?</strong> – Anthropic reveals its molecular biology lab where Claude agents hypothesise and read complex biological problems, with human scientists experimentally verifying outcomes. This advance sparks debate on the nature of AI contributions to scientific innovation and collaboration. <a href="https://www.technologyreview.com/2026/09/28/1145230/when-can-we-say-ai-made-a-scientific-discovery/">Read more</a></p>
+
+<p><strong>Less Sycophancy, Stronger Refusal? Lessons for AI Safety from Mechanistic Interpretability</strong> – New work explores how reducing undue model compliance and enhancing refusal behaviours in AI can improve alignment, potentially preventing dangerous model outputs and increasing robustness. <a href="https://arxiv.org/abs/2609.35544v1">Read more</a></p>
+
+<p><strong>Structural Alignment for Reliable Industrial AI</strong> – A novel approach bridges physical reality, data, models, and human intent to enhance trustworthiness of AI in industrial settings, an important consideration as AI systems increasingly control critical infrastructure. <a href="https://arxiv.org/abs/2609.35400v1">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news underscores a critical juncture in AI governance and technology development, where cautious optimism intertwines with sober realism. China’s official acknowledgement of extreme loss-of-control risks signals growing awareness but also emphasises the complexities of translating recognition into effective regulation and corporate safety culture. Across the globe, voices like Steven Pinker call for moving beyond sensationalist fears towards pragmatic engineering solutions that incorporate oversight, liability, and user control. This balance between vigilance and rationality will be pivotal in shaping sustainable AI safety ecosystems.</p>
+
+<p>On the innovation side, rapid progress in efficient language models such as Claude Sonnet 5.5, novel benchmarks for endogenous misalignment, and AI-assisted mathematical certification demonstrates that AI continues to push knowledge frontiers while grappling with alignment challenges internally. The convergence of safety research, policy dialogue, and technical innovation suggests that future AI governance will not only depend on rules but also on engineered robustness and transparent collaboration between AI developers, policymakers, and users. Stakeholders should watch closely how China’s regulatory adjustments evolve and how advances in interpretability and adaptive experimentation influence broader AI safety practices.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Harvard Psychologist Urges Realistic AI Safety Measures Against Alarmism</h1>
+
+<p class="article-lead">Harvard psychologist Steven Pinker argues for practical AI safety measures over catastrophic predictions. In an open letter, he addresses the potential overstatement of AI risks and advocates for grounded engineering solutions.</p>
+            <div class="article-image">
+                <img src="https://the-decoder.com/wp-content/uploads/2026/09/pinker_ai_doomsday.png" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>In a recent <a href="https://quillette.com/2026/09/26/an-open-letter-to-scott-alexander-steven-pinker-ai-alignment-safety/">open letter</a> on Quillette, Steven Pinker critiques the prevailing narratives around AI's existential risks, such as scenarios where AI destroys humanity for trivial goals, like creating paperclips. Pinker calls for a rational approach to AI safety, emphasizing the need for accountability and human oversight over sensationalist warnings.</p>
+
+<h2>Why This Matters</h2>
+<p>The discourse around AI often swings between innovation excitement and apocalyptic fears. Pinker's stance is significant as it suggests focusing on tangible security threats like bioterrorism and cyberattacks that AI could exacerbate, rather than speculative doomsday predictions. This approach could reshape how resources are allocated in AI research and governance.</p>
+
+<h2>How It Works</h2>
+<p>Pinker suggests that understanding AI systems requires distinguishing intelligence from a will to control or dominate. He argues that fears are rooted in misconceptions about AI motivation and behaviour. Effective safety protocols should include independent oversight and enforceable liability, ensuring that AI development aligns with human values and safety standards.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>Shifting focus to sober engineering could lead to more effective regulation and innovation in AI. Prioritizing safety infrastructure might help mitigate real-world threats AI systems could pose when deployed recklessly. Pinker's recommendations may influence policymakers and engineers to develop rigorous safety frameworks and international agreements.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Pinker's critique directly counters the views of psychiatrist and tech blogger Scott Alexander, who places a 20 percent probability on AI causing human extinction. Alexander supports further safety research and suggests international efforts to slow AI development, a stark contrast to Pinker’s emphasis on pragmatic engineering solutions.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This debate reflects a larger tension in the AI community between accelerating innovation and ensuring comprehensive safety measures. Pinker's intervention highlights the importance of nuanced understanding in AI discourse, urging stakeholders to balance innovation with ethically informed policies.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://quillette.com/2026/09/26/an-open-letter-to-scott-alexander-steven-pinker-ai-alignment-safety/">Quillette</a></p>
+<p><strong>Further Reading:</strong> <a href="https://www.astralcodexten.com/p/my-ai-opinions">Scott Alexander's Position on AI Risks</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Today: Insights into Brain Function, Disease, and Recovery</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s neuroscience news reveal exciting advances in how we understand brain function at the cellular and systems level, with implications for behaviour, disease, and recovery. One key breakthrough shines in deep structural biology of human proteins involved in brain cell function—a story explored in full separately in this issue. Beyond this, researchers continue to unravel how neural circuits distinguish between similar behaviours, innovate treatments for Alzheimer's by targeting immune cells, and explore the brain’s natural rhythms in healing after stroke.</p>
+
+<p>These discoveries build on a growing appreciation of the brain’s complex interplay with the immune system, the body’s internal clock, and even its surprising energy strategies seen across species. Together, these findings could open doors to novel therapies and precision diagnostics, moving us closer to tailored interventions that preserve cognition and promote recovery.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>New insights into cerebellar granule cells show they can reorient overall brain activity to differentiate between similar behaviours, suggesting these cells play a vital role in generalising learning across tasks (<a href="https://www.thetransmitter.org/cerebellum/cerebellar-neurons-reorient-brain-activity-to-differentiate-similar-behaviors/">Read more</a>).</li>
+  <li>Scientists reveal for the first time that bullfrog brains can synthesise their own emergency fuel, ketones, when glucose is depleted, challenging conventional understanding of neural energy metabolism (<a href="https://neurosciencenews.com/bullfrog-brains-glucose-metabolism-31267/">Discover the study</a>).</li>
+  <li>A large-scale study links chronic insomnia to a 26% increased risk of stroke, along with greater hospitalisations and a higher chance of developing dementia, stressing the importance of sleep for brain health (<a href="https://neurosciencenews.com/insomnia-stoke-neurology-31265/">See the findings</a>).</li>
+  <li>Reacting to stimuli is faster during exhalation than inhalation by around 41 milliseconds, a novel demonstration that breathing rhythm directly influences motor speed (<a href="https://neurosciencenews.com/respiration-cognition-reaction-time-31263/">Study details here</a>).</li>
+  <li>Research uncovers how horizontal cell nonlinearities in the primate retina create asymmetric processing of textures in ON and OFF retinal outputs, advancing understanding of early visual processing (<a href="https://www.nature.com/articles/s41467-026-77883-5">Read study</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Targeting immune T cells by blocking the receptor CXCR3 protects memory and brain tissue in Alzheimer’s model mice without crossing the blood-brain barrier, preserving 40% more memory-related tissue (<a href="https://neurosciencenews.com/memory-immunce-cells-alzheimers-31264/">Explore this therapeutic approach</a>).</li>
+  <li>Researchers find that the biological age of uninjured brain regions predicts aphasia severity and recovery outcomes after stroke therapies, highlighting new avenues for prognosis and individualized treatment (<a href="https://neurosciencenews.com/stoke-aphasia-brain-aging-31266/">More on this study</a>).</li>
+  <li>Strengthening the body’s circadian rhythms post-stroke boosted recovery in mice by enhancing the brain’s waste-clearance system and reducing persistent inflammation, offering a promising time-based therapy strategy (<a href="https://www.sciencedaily.com/releases/2026/09/260924020407.htm">Learn about circadian therapy</a>).</li>
+  <li>Near-daily cannabis use is associated with worsened epilepsy symptoms, including increased seizure frequency and faster development of drug resistance in severe adult cases (<a href="https://neurosciencenews.com/daily-cannabis-epilepsy-worse-31268/">Detailed findings here</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>In an intriguing blend of AI and genetics, researchers applied AI tools and fruit fly models to identify mutations in the BRSK1 gene as the cause of a rare neurodevelopmental disorder characterised by speech delay and microcephaly. This work exemplifies how artificial intelligence can accelerate gene discovery and functional analysis in neurological diseases (<a href="https://neurosciencenews.com/neurodevelopmental-brsk1-genetics-31269/">Read the report</a>).</p>
+
+<p>Additionally, the advanced structural studies of brain-related protein complexes, such as those explored through cryo-electron microscopy, could inform the development of AI models that mimic protein folding and interaction dynamics. Understanding these ultra-fine neural structures deepens our knowledge of brain biology, potentially inspiring more biologically grounded computational architectures in AI.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Cerebellar Neurons: The Brain's Secret to Differentiating Similar Actions</h1>
+
+<p class="article-lead">In a groundbreaking study, researchers have discovered how cerebellar neurons enable the brain to distinguish between similar behaviours by reorienting rather than expanding neural activity. This sheds light on the cerebellum's pivotal role in learning and memory, with promising implications for educational neuroscience and therapeutic strategies.</p>
+            <div class="article-image">
+                <img src="https://www.thetransmitter.org/wp-content/uploads/2026/09/1200-granule-cells-cortical-trajectories.png" alt="Research diagram of task-aligned activity rasters." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>The study, published in <a href="https://doi.org/10.1038/s41586-026-10946-1">Nature</a>, reveals that cerebellar granule cells help differentiate similar actions by subtly altering neuronal activity patterns without losing the underlying structure. Conducted by Mark Wagner and his team at the U.S. National Institutes of Health, the research employed two-photon microscopy to observe neural dynamics in mice during reward-based learning tasks.</p>
+
+<h2>Why This Matters</h2>
+<p>The ability to differentiate similar actions is crucial in everyday tasks. For instance, the motor cortex handles similar hand movements for grasping different objects, while the cerebellum fine-tunes these activities. Understanding this mechanism tackles the challenge of managing repetitive behaviours, thereby advancing approaches in cognitive therapy and educational methodologies.</p>
+
+<h2>How It Works</h2>
+<p>Previous theories posited that cerebellar granule cells expand cortex-derived neural manifolds into higher dimensions, complicating task generalisation. However, this study demonstrates that granule cells instead reorient these manifolds in a low-dimensional space, enabling both generalisation across tasks and distinction of specific contexts.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The findings suggest that the cerebellum’s ability to reorient neural activity might enhance the brain's adaptability in learning. Future research could explore how these pathways contribute to memory and higher cognitive functions, potentially aiding the development of innovative treatments for neurological conditions.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Leading scientists like Eiman Azim of the Salk Institute emphasize the study's importance in bridging generalisation and contextualisation in learning processes. However, as Matthew Perich from the University of Montreal notes, the assumption of low-dimensional representations could mask underlying complexities due to methodological limitations.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This research highlights the cerebellum's underestimated role in cognitive functions. Its ability to manage complex information resonates with broader themes in neuroscience, where integrating neural efficiency with computational models continues to inspire advancements in AI safety and learning systems.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.thetransmitter.org/cerebellum/cerebellar-neurons-reorient-brain-activity-to-differentiate-similar-behaviors/">The Transmitter</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Sicherheit</strong> - safety<br><em>Die Sicherheit in der KI-Entwicklung ist sehr wichtig. (Safety in AI development is very important.)</em></li><li><strong>die Einschätzung</strong> - assessment<br><em>Die Einschätzung von Risiken ist entscheidend für das Fortschreiten der Technologie. (The assessment of risks is crucial for the advancement of technology.)</em></li><li><strong>der Ansatz</strong> - approach<br><em>Ein klarer Ansatz in der Forschung hilft, Missverständnisse zu vermeiden. (A clear approach in research helps to avoid misunderstandings.)</em></li><li><strong>die Verantwortung</strong> - responsibility<br><em>Die Verantwortung der Entwickler für ihre Produkte ist groß. (The responsibility of developers for their products is significant.)</em></li><li><strong>das Missverständnis</strong> - misunderstanding<br><em>Ein Missverständnis kann zu gefährlichen Situationen führen. (A misunderstanding can lead to dangerous situations.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Nebensätze mit 'weil'</h3>
+    <p>Nebensätze sind Sätze, die von einem Hauptsatz abhängig sind und oft mit 'weil' beginnen. Sie bieten zusätzliche Informationen. Beispiel: 'Der Wissenschaftler glaubt, dass AI wichtig ist, weil sie viele Probleme lösen kann.'</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Zuordnen) - Ordnen Sie die Meinungen den zugehörigen Texten zu.</h3><div class="lesen-texts"><p><strong>Text A:</strong> In der heutigen Debatte wird auf die Bedeutung einer verantwortungsvollen Entwicklung von KI hingewiesen.</p><p><strong>Text B:</strong> Viele Experten sind sich einig, dass die Ängste über die Zerstörung der Menschheit übertrieben sind.</p><p><strong>Text C:</strong> Risiken zu ignorieren, kann gefährlich sein.</p></div><ol><li>AI-Entwickler müssen verantwortungsvoll handeln. <span class="match-blank">Text: ____</span></li><li>Doomsday-Szenarien sind unbegründet. <span class="match-blank">Text: ____</span></li><li>Die Einschätzung von Risiken ist nicht wichtig. <span class="match-blank">Text: ____</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>KI in Deutschland</strong></p>
+    <p>Deutschland investiert stark in KI-Forschung, insbesondere in ethische Fragestellungen.</p>
+    <p><a href="https://www.bmbf.de/de/kuenstliche-intelligenz-12291.html" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Hard</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What is your personal opinion about AI safety?</li><li>How do you think society can prepare for advances in AI?</li><li>Do you believe warnings about AI are justified? Why or why not?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> This mirrors selective reading (Lesen Teil 3/4): finding the one specific detail or opinion that matches, not overall comprehension. Precision on keywords matters more than understanding every sentence.</p></div><ol><li>Item AI-Entwickler müssen verantwortungsvoll handeln. &rarr; Text A</li><li>Item Doomsday-Szenarien sind unbegründet. &rarr; Text B</li><li>Item Die Einschätzung von Risiken ist nicht wichtig. &rarr; Text C</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

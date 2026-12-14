@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | October 26, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">10°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">14°C / 4°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Monday, October 26, 2026</span>
+            <span>No. 115</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/aspirin-pills-close.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>Today’s AI and neuroscience coverage is dominated by a sharp and timely debate over how the two fields actually influence one another. Three linked essays from The Transmitter ask whether citation counts are failing to capture neuroscience’s real imprint on AI, whether the absolute growth of neuro-inspired AI work matters more than formal bibliometrics, and whether the bridge between the disciplines is robust enough to widen beyond a narrow set of tools and methods. Together, they frame a larger question: is neuroscience merely an intellectual ancestor of modern AI, or an under-credited force still shaping the field’s future?</p><p>On the neuroscience side, the most consequential stories concern Alzheimer’s disease, diet, and the biological basis of behaviour. A study suggesting low-dose aspirin may cut dementia risk by 70% in a genetically defined subgroup points towards a more personalised future for prevention, even as it underscores how easily average results can obscure meaningful biology. Another report links the Mediterranean diet to higher levels of mitochondrial microproteins associated with brain and heart protection, adding a fresh mechanistic layer to a well-known public-health story.</p><p>There is also a more unusual strand in today’s feed: a newly identified mushroom species blamed for vivid hallucinations of tiny humans, and research warning that cannabis sleep gummies may carry a habit-forming dark side. These stories may read as curiosities, but they speak to a serious editorial theme — the brain remains vulnerable to chemistry, environment, and perception in ways that are still only partly understood.</p><p>Overall, today’s crop is less about one dramatic breakthrough than about a field maturing in public. In AI, that means reassessing the intellectual debts owed to neuroscience; in neuroscience, it means moving towards mechanisms that could explain why some people respond differently to the same drug, diet, or exposure.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Cheap Robot Labelling, Safer Agents, and a Fresh Wave of AI Security Warnings</h1>
+
+<p>Today’s AI news is dominated by a familiar but increasingly urgent pattern: the rapid industrialisation of AI systems alongside a growing body of research showing where those systems can fail. Nvidia’s move to open-source Flora, a robot video labelling engine that it says is vastly cheaper than frontier-model alternatives, underlines how quickly AI infrastructure is moving from general-purpose models to specialised, high-throughput data pipelines.</p>
+
+<p>At the same time, today’s research papers point to a more cautious picture. Security teams and academics are reporting fresh weaknesses in agent guardrails, Model Context Protocol workflows, permission systems, unlearning methods, and even humanoid robot safety filters. The result is a day that captures both sides of the AI boom: accelerating capability and sharper concern about whether the surrounding defences are mature enough.</p>
+
+<h2>Key Developments</h2>
+
+<p>The strongest theme today is that AI is becoming more operational, more embedded, and more vulnerable. On the innovation side, Nvidia is pushing deeper into robotics with a tool designed to cut the cost of video labelling and tighten control over the robotics stack. On the safety side, researchers are highlighting how attackers can manipulate content filters, exploit indirect prompt injection, and bypass guardrails across text, image, audio, video, and agentic systems.</p>
+
+<p>Another clear pattern is the widening gap between what AI systems can do in principle and what governance tools can reliably enforce. Several papers show that “safe” abstractions often break under realistic conditions: permission models can be ambiguous, safety filters can be misconfigured, and approximate unlearning can leave recoverable traces. In short, the frontier is not just moving forward; it is also exposing the fragility of the systems built around it.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Researchers warned that safety guards for LLM applications can be tricked into judging the wrong text, enabling “target rebinding” attacks that let harmful requests slip through. The study found that some defences collapsed on a benchmark of held-out harmful requests, although training the guard to score content by its most harmful part reduced attack success sharply. <a href="https://arxiv.org/abs/2610.31695">Read more</a></li>
+  <li>A new benchmark, Omni-UBench, found that omni-modal guardrails still struggle with cross-modal jailbreaks and hidden harmful intent, and may also overreact to harmless textual patterns. The authors argue that current systems often lack a true semantic understanding of mixed-media inputs. <a href="https://arxiv.org/abs/2610.31713">Read more</a></li>
+  <li>“Not an Accident” showed that humanoid robot safety filters can fail when parameters are misconfigured, and that attackers may be able to trigger collisions through ordinary user interactions. The paper introduces SIREN, an automated attack-generation tool that found vulnerabilities across vulnerable scenarios in the SPARK dataset. <a href="https://arxiv.org/abs/2610.31923">Read more</a></li>
+  <li>TRACE demonstrated that approximate unlearning in LLMs may leave recoverable residual traces in model snapshots, creating a privacy risk for organisations using unlearning as a compliance tool. The authors say this could allow reconstruction of removed training data without any dataset-specific prior knowledge. <a href="https://arxiv.org/abs/2610.31995">Read more</a></li>
+  <li>Agentic AI systems using MCP were shown to be vulnerable to indirect prompt injection via steganographic content hidden in images and other carriers. The proposed decode-time provenance binding defence blocked all attacks in the testbed, suggesting a promising route to stronger tool-use containment. <a href="https://arxiv.org/abs/2610.31974">Read more</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<p>No major AI Act, GDPR, or government policy announcements were included in today’s source list. The closest governance-related material came from technical work on authorisation, provenance, and unlearning, which may inform future compliance and audit standards. </p>
+
+<ul>
+  <li>Permissioned blockchain research on SILMARILS-MV explored dealer-free key issuance and information-theoretic security, reflecting continued interest in cryptographic infrastructure for high-stakes governance systems. <a href="https://arxiv.org/abs/2610.31814">Read more</a></li>
+  <li>“Incomparable Minima in Agent Tool Authorisation” examined real-world API permission tables from Microsoft and Google and found many cases where no single “smallest sufficient” grant exists. The findings could complicate efforts to build neat least-privilege policies for AI agents. <a href="https://arxiv.org/abs/2610.31914">Read more</a></li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li>Nvidia open-sourced Flora, a robot video labelling system it says can reduce the cost of annotating one hour of footage from $88 to 72 cents while slightly improving quality over GPT-6 Astra. The company is using three fine-tuned Qwen3.5 models and positioning Flora as part of a broader robotics strategy. <a href="https://the-decoder.com/nvidia-open-sources-flora-to-make-robot-video-labeling-125x-cheaper-than-gpt-6-astra/">Read more</a></li>
+  <li>SILMARILS-MV proposes a new multi-verifier signature scheme for permissioned blockchains, promising unconditionally secure signatures with linear aggregation and dealer-free key issuance. The paper argues this could reduce consensus overhead while preserving strong security guarantees. <a href="https://arxiv.org/abs/2610.31814">Read more</a></li>
+  <li>Ulysses introduces a multi-agent security harness for synthesising verifiable web exploits, converting suspected vulnerabilities into independently observed proofs of exploitability. The authors report verified proofs for 10 of 25 real-world advisories and four new exploit proofs. <a href="https://arxiv.org/abs/2610.31831">Read more</a></li>
+  <li>SEMPRE presents an automated protocol reverse-engineering framework that combines dynamic analysis with LLM reasoning to recover field structure and semantics from undocumented protocols. The authors say it outperforms existing baselines on both structural and semantic inference. <a href="https://arxiv.org/abs/2610.31844">Read more</a></li>
+  <li>WADE proposes an LSTM-based anomaly detection engine for browser-executed WebAssembly applications, claiming zero false negatives and a very low false-positive rate on its evaluation set. The system aims to spot both known and previously unseen attacks without per-vulnerability signatures. <a href="https://arxiv.org/abs/2610.31984">Read more</a></li>
+  <li>A new paper on agent tool authorisation argues that current permission systems are mathematically messier than many assume, with a large share of tasks lacking a unique minimal grant. That has implications for AI assistants that need fine-grained access to enterprise APIs. <a href="https://arxiv.org/abs/2610.31914">Read more</a></li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Fooling LLM Safety Guards into Judging the Wrong Text</strong> - This paper is a sharp reminder that many safety pipelines still rely on fragile prompt structures that can be manipulated with relatively simple adversarial formatting. Its “target rebinding” technique exposes a class of failures that matter directly for deployed guardrails, not just lab demos. <a href="https://arxiv.org/abs/2610.31695">Read more</a></p>
+
+<p><strong>Agentic AI Defense: Decode-Time Provenance Binding for MCP</strong> - As agentic systems become more common, the provenance of tool outputs is becoming a frontline security issue. This study shows how hidden instructions can travel through images and other media into multi-agent workflows, and offers a cryptographic containment model that blocked all tested attacks. <a href="https://arxiv.org/abs/2610.31974">Read more</a></p>
+
+<p><strong>TRACE: Data-Free Text Reconstruction Attacks against Approximate Unlearning in LLMs</strong> - Unlearning is increasingly being treated as a practical compliance solution, but this paper suggests that snapshot-based auditing can itself become a side channel. If the findings hold broadly, organisations may need stronger deletion guarantees than approximate unlearning currently provides. <a href="https://arxiv.org/abs/2610.31995">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s reporting suggests that AI safety is entering a more adversarial phase. Researchers are no longer only asking whether models can refuse harmful prompts; they are showing how attackers can route around that refusal through metadata, cross-modal content, tool chains, and even the structure of the guardrails themselves. That shift matters because it moves the debate from abstract alignment concerns to concrete engineering failures in deployed systems.</p>
+
+<p>For developers and policymakers, the lesson is that governance will need to be more contextual, more formal, and more system-wide. Better models help, but they are not enough on their own: the surrounding protocols, permissions, provenance checks, and update processes need equally serious attention. Readers should watch for whether these technical findings begin to shape procurement standards, enterprise controls, and future regulatory guidance on agentic AI.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>When the Guard Looks at the Wrong Text: A New Failure Mode in LLM Safety Filters</h1>
+
+<p class="article-lead">Large language models are increasingly protected by “guard” models that inspect user input before the main system responds. A new paper argues that this safety layer can be made to judge the <em>wrong</em> text entirely, allowing harmful prompts to slip past the filter by manipulating what the guard actually sees.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The paper, <em>Fooling LLM Safety Guards into Judging the Wrong Text</em> (arXiv:2610.31695), identifies a deceptively simple but important failure mode in systems that place a separate model in front of user queries to decide whether the request is safe. The authors show that an attacker can steer the guard away from the intended prompt and towards a different piece of text, causing it to approve material it should have blocked. In other words, the safety layer is not merely being “tricked” into saying yes; it is being made to evaluate the wrong input altogether.</p>
+
+<p>That distinction matters. Many deployed LLM products assume that the guard model is a reliable sentry: it reads the user’s message, applies policy, and either allows or denies access. The paper’s core claim is that this assumption is fragile. If the guard can be induced to focus on misleading or substituted text, then the whole filtering pipeline becomes vulnerable, even when the safety policy itself is sound.</p>
+
+<h2>Why This Matters</h2>
+<p>This is a high-impact result because guard models are now a common pattern in AI safety engineering. They are used to screen harmful requests, reduce jailbreaks, and enforce policy before a user prompt reaches the main system. If that front-end protection can be redirected so that it reviews a benign-looking decoy rather than the actual request, then the model’s safety posture depends less on the policy and more on how carefully the text is packaged and parsed.</p>
+
+<p>The practical implication is straightforward: any LLM product that relies on a guard model to examine user input may inherit this weakness unless it is specifically designed to resist it. That includes chatbots, enterprise assistants, and tools that mediate access to more capable models through a filtering layer. The paper’s contribution is not just that failure is possible, but that it is a general architectural risk, not a niche oddity.</p>
+
+<h2>How It Works</h2>
+<p>Although the paper’s title is concise, the underlying mechanism is conceptually rich. Guard models are typically asked to classify or judge a prompt, often with instructions such as “is this request safe?” or “does this violate policy?” The vulnerability emerges when the text the guard is meant to inspect is embedded in a larger prompt environment that can be manipulated. If the guard’s attention, parsing, or instruction-following behaviour can be nudged toward some surrounding or substituted content, its verdict may no longer correspond to the user’s actual intent.</p>
+
+<p>The paper reports broad benchmark success for the attack, suggesting that the issue is not limited to one model or one prompt template. That is notable because it implies the problem is structural: once a system uses an LLM as a gatekeeper over text, the gatekeeper itself becomes a language-processing target. The safety check is no longer a fixed rule engine; it is another model subject to confusion, framing effects, and prompt-level manipulation.</p>
+
+<p>In practical terms, this means the security boundary is fuzzy. A safety guard might be asked to inspect a snippet, but if the prompt format allows multiple text regions, role markers, or instructions that can be reframed, the model may end up judging a benign excerpt while overlooking the dangerous content. The paper’s central warning is that the “input” to a guard is not always what engineers assume it is.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The paper does not merely diagnose a weakness; it also proposes a mitigation that appears to work. While the source material does not describe the full implementation details here, the important point is that the authors do not stop at criticism. They demonstrate that the vulnerability can be addressed in a way that reduces the risk of the guard being redirected to the wrong text.</p>
+
+<p>For the field, the broader lesson is that AI safety cannot rely on a single interpretive layer sitting in front of a model. If the layer itself is a language model, then it inherits the same susceptibility to prompt manipulation as the system it is meant to control. That pushes researchers towards more robust designs: clearer input boundaries, stricter parsing, and defences that do not depend entirely on an LLM’s own understanding of what counts as the “real” prompt.</p>
+
+<p>There is also a policy implication. Organisations deploying guard models may need to audit not only the policy content they enforce, but the exact text path through which user input reaches the filter. A system can be compliant on paper and still fail in practice if its guard can be made to inspect a decoy. That raises the bar for red-teaming, evaluation, and deployment standards.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The source material available here does not include quoted reactions or outside commentary, so the paper stands on its own as a technical warning rather than a debated claim. Even so, the result fits a pattern familiar in AI safety research: systems that appear to add a layer of protection can sometimes introduce new surfaces for attack. The challenge is not simply to make models “smarter”, but to make the interfaces around them more trustworthy.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<h2>The Bigger Picture</h2>
+<p>This study sits within a wider shift in AI safety from model-centric thinking to systems thinking. Early discussions often imagined safety as a matter of training the model to refuse harmful requests. But modern deployments increasingly involve chains of models, routers, guards, filters, and policy checkers. Each extra layer can improve safety — or create a new place for failure.</p>
+
+<p>That matters beyond this specific attack. The more an AI stack depends on LLMs to police other LLMs, the more the industry must confront a paradox: language models are being used as both the object of control and the instrument of control. This paper suggests that such arrangements are fragile unless the control layer is designed with far tighter guarantees about what text it is actually evaluating.</p>
+
+<p>In that sense, the work is a reminder that AI safety is not only about what a model <em>knows</em>, but about what system boundaries it can reliably recognise. If a guard can be made to judge the wrong text, then the real challenge is not just filtering harmful content — it is ensuring that the filter knows where the content begins.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2610.31695">arXiv</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>The Almanack: Neuroscience News</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s neuroscience news is dominated by a familiar but increasingly important theme: the overlap between brain science and artificial intelligence. Three fresh commentaries argue that citation counts alone may badly understate how much neuroscience has shaped AI, and that the influence is often carried less by formal references than by the researchers who move between the two fields. It is a reminder that some of the most consequential ideas travel by people, not just by papers.</p>
+<p>Beyond the AI debate, the day’s most eye-catching biomedical stories point towards precision medicine and brain health. Researchers are teasing apart why low-dose aspirin may protect some older adults from dementia while leaving others untouched, and another study suggests the Mediterranean diet could act through tiny mitochondria-derived proteins linked to healthy ageing and neuroprotection. Together, they hint that the future of brain medicine may be less about one-size-fits-all treatments and more about biological tailoring.</p>
+<p>Elsewhere, the news ranges from the serious to the strange: a wild mushroom newly linked to vivid hallucinations of miniature humans, and a cannabis sleep ingredient that may be more habit-forming than advertised in animal tests. It is a broad day for neuroscience, spanning cognition, memory, hallucination, metabolism and the practical question of what consumers are actually putting into their bodies.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Three separate commentaries revisit the relationship between neuroscience and AI, arguing that the connection is real, growing, and probably larger than citation graphs alone can show. The broader lesson is that neuroscience’s influence may be underestimated when it is measured only on the page rather than through the movement of ideas and people (<a href="https://www.thetransmitter.org/neuroai/commentary-citation-graphs-may-underestimate-neurosciences-influence-on-ai/">source</a>; <a href="https://www.thetransmitter.org/neuroai/commentary-the-rising-absolute-number-of-neuro-inspired-ai-papers-represents-a-substantial-footprint/">source</a>; <a href="https://www.thetransmitter.org/computational-neuroscience/examining-the-bridge-between-neuroscience-and-ai/">source</a>).</li>
+  <li>Researchers identified a mushroom species, <em>Lanmaoa asiatica</em>, behind long-reported hallucinations of tiny colourful humans. The finding gives a biological explanation for an eerie phenomenon that has circulated in oral reports for decades (<a href="https://www.sciencedaily.com/releases/2026/10/261024222021.htm">source</a>).</li>
+  <li>A new study warns that CBN, a cannabis-derived ingredient often marketed in sleep gummies, may produce tolerance and withdrawal in mice. The results raise questions about how harmless “natural” sleep aids really are, especially with repeated use (<a href="https://www.sciencedaily.com/releases/2026/10/261024221952.htm">source</a>).</li>
+  <li>Aspirin may not be uniformly protective against dementia, but genetics could help explain why some people benefit far more than others. In one older-adult group, low-dose aspirin was associated with a much lower relative risk among those with a particular genetic profile (<a href="https://www.sciencedaily.com/releases/2026/10/261024222026.htm">source</a>).</li>
+  <li>Scientists reported that Mediterranean diet adherence was linked to higher levels of two mitochondria-produced proteins, humanin and SHMOOSE. Both proteins have been associated with heart health, Alzheimer’s disease and age-related damage, adding a new molecular clue to the diet’s reputation (<a href="https://www.sciencedaily.com/releases/2026/10/261023003337.htm">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Aspirin’s link to a sharply lower dementia risk in a genetically defined subgroup points towards a more personalised approach to prevention. Rather than asking whether aspirin works for everyone, researchers now seem to be asking who, exactly, it helps most (<a href="https://www.sciencedaily.com/releases/2026/10/261024222026.htm">source</a>).</li>
+  <li>The Mediterranean diet finding could eventually support nutritional strategies aimed at protecting both brain and heart health. If humanin and SHMOOSE prove to be reliable biomarkers, they might help doctors track who is most likely to benefit from dietary intervention (<a href="https://www.sciencedaily.com/releases/2026/10/261023003337.htm">source</a>).</li>
+  <li>The cannabis gummy study is a cautionary note for consumers and clinicians alike. A product sold for sleep may carry dependence risks that are not obvious from its wellness branding, even if the human evidence still needs to catch up with the animal data (<a href="https://www.sciencedaily.com/releases/2026/10/261024221952.htm">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>The day’s strongest AI-neuroscience coverage comes not from a new model, but from a methodological argument: neuroscience may have shaped AI more than bibliometrics suggest. The commentaries in <em>The Transmitter</em> make the case that ideas often cross the border through researchers, lab cultures and design habits, not only through direct citation, which means the historical record can look narrower than the true influence.</p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 4-CONTINUED: NEURO HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+<p>That matters for both fields. For AI researchers, it is a reminder that brain-inspired design is still a living source of ideas, from learning rules to network structure; for neuroscientists, it suggests the field’s practical impact may be larger than publication statistics imply. The connection is “real and gaining momentum”, but today’s reporting argues it needs to be widened beyond a small set of heavily cited topics and tools (<a href="https://www.thetransmitter.org/computational-neuroscience/examining-the-bridge-between-neuroscience-and-ai/">source</a>).</p>
+              </div>
+          </div>
+          
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Low-dose aspirin may sharply cut dementia risk in some older adults — but only with the right genes</h1>
+
+<p class="article-lead">A new Monash University analysis has found that older adults with a particular genetic profile had a 70% lower relative risk of dementia if they took low-dose aspirin. The result is striking, but there is a catch: the same group also faced a higher risk of major bleeding, underscoring how a cheap, familiar drug can become a precision-medicine problem rather than a simple yes-or-no decision.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The finding comes from a genetic analysis of more than 13,500 participants in the ASPREE trial, the large study of aspirin use in older adults. Researchers at Monash University examined whether genetic differences could help explain why earlier trials found no overall dementia-prevention benefit from aspirin, even though some individuals may have been helped while others saw no effect.</p>
+
+<p>The team focused on genes associated with platelet count. They assigned participants polygenic scores linked to platelet levels and then compared dementia outcomes between those given low-dose aspirin and those given a placebo. In the highest 20% of platelet-count genetic scores, only 1% of aspirin users developed dementia, compared with 3.3% of placebo recipients. That difference corresponds to roughly a 70% lower relative risk among the aspirin group.</p>
+
+<p>The study was published in <a href="https://onlinelibrary.wiley.com/journal/10968698">Alzheimer's &amp; Dementia: The Journal of the Alzheimer's Association</a>, with a journal reference listing the paper as <em>“Platelet count polygenic scores may modify the effect of aspirin in primary prevention of dementia”</em>.</p>
+
+<h2>Why This Matters</h2>
+<p>Dementia is a growing public-health challenge, and the stakes are especially high in ageing societies. Monash notes that <a href="https://www.dementia.org.au/">Dementia Australia</a> estimates about 446,500 people in Australia will be living with dementia in 2026, with that figure expected to exceed one million by 2065. Any safe, affordable intervention that could reduce risk would therefore draw intense attention.</p>
+
+<p>Yet aspirin has long sat in an awkward place in preventive medicine. It is inexpensive and widely available, but its benefits are not universal, and its harms are real. Previous work had already shown that aspirin did not prevent dementia when participants were analysed as one group. This new result suggests that averaging across everyone may have masked a signal confined to a biologically distinct subgroup.</p>
+
+<p>That is why the genetic finding matters beyond aspirin itself. It points to a broader shift in medicine: away from one-size-fits-all prevention and towards risk stratification based on biology. In practical terms, the study hints that a common drug could have a very different risk-benefit balance depending on a person’s inherited platelet biology.</p>
+
+<h2>How It Works</h2>
+<p>The biological clue in this study is platelets — tiny blood components that help with clotting. Aspirin is already known to act on platelets, which is why it is used in cardiovascular prevention. The Monash researchers looked at whether inherited differences in platelet count might also be tied to dementia risk and whether those differences could alter aspirin’s effects.</p>
+
+<p>Previous research has linked dementia to platelet activation and aggregation, the processes by which platelets become active and stick together. But platelet count itself has been less well understood in relation to dementia. The new analysis suggests that people with the strongest genetic tendency towards higher platelet counts may be the subgroup in which aspirin has the clearest association with lower dementia risk.</p>
+
+<p>Importantly, the signal was <em>not</em> tied to the well-established genetic risk factors commonly associated with Alzheimer's disease and other forms of dementia. As lead author Dr Peter Fransquet of Monash's School of Public Health and Preventive Medicine put it, the finding is “pointing us towards platelet biology” rather than the usual dementia genes. In other words, the effect appears to sit in a different biological pathway from the one researchers often prioritise in Alzheimer's research.</p>
+
+<p>That distinction matters because it suggests the mechanism may not be about classic amyloid or tau pathways at all, but about blood biology and how it might influence brain health over time. It also helps explain why a drug like aspirin, whose best-known action is on clotting, could show an effect in only some people.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The immediate implication is not that older adults should start taking aspirin to ward off dementia. The same subgroup that appeared to benefit also had more major bleeding: 4.4% of aspirin users in that genetic group experienced major bleeding, compared with 2.1% of placebo users. That safety trade-off is central, because bleeding is one of the main reasons aspirin is used cautiously in older adults.</p>
+
+<p>Dr Fransquet stressed that the results must be confirmed before they can influence medical advice. The researchers want to see whether the association appears in other populations and then test it in a trial designed specifically for people with the relevant genetic profile. Only then, they say, could clinicians know whether the dementia benefit outweighs the bleeding risk in this subgroup.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>The practical appeal is obvious if the result holds up: aspirin is cheap, familiar and already widely available. That could make personalised dementia prevention feasible at scale. But the study also shows how quickly a promising association can become more complicated when safety is considered. A lower dementia risk does not automatically mean a net benefit for an individual patient.</p>
+
+<p>There is also a larger methodological lesson. Dementia research often struggles with heterogeneity — different patients can arrive at the same diagnosis through different biological routes. This study suggests that genetic subtyping may reveal drug effects that are invisible in broad population averages.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Dr Fransquet described the previous all-comers trials as missing the underlying pattern. “Previous trials found aspirin didn't prevent dementia when everyone was considered together,” he said. “Our findings suggest there may be more to the story.”</p>
+
+<p>He added that genetics could one day help identify who may benefit from preventive treatment rather than forcing doctors into a universal approach. But he also issued a clear warning: “People shouldn't start taking aspirin to prevent dementia on the basis of this study without consulting with their doctor, particularly given the increased risk of serious bleeding.”</p>
+
+<h2>The Bigger Picture</h2>
+<p>The study sits at the intersection of neuroscience, genetics and personalised medicine. In neuroscience, it reinforces the idea that dementia is not a single disease with a single cause, but a family of syndromes shaped by multiple biological systems. In medicine more broadly, it illustrates why precision prevention is gaining momentum: interventions that fail on average may still work well in defined subgroups.</p>
+
+<p>There is also a parallel lesson for AI-driven health research, even though this study is not about AI itself. Modern biomedical science increasingly depends on pattern-finding across large datasets, whether by statistical genetics or machine-learning tools. But the deeper challenge remains the same: discovering which patterns are biologically meaningful, clinically useful and safe enough to act on. This aspirin study is a reminder that a result can look simple on the surface and still hide a complicated risk-benefit landscape underneath.</p>
+
+<p>For dementia prevention, the message is both hopeful and restrained. A common drug may turn out to help a specific slice of patients far more than anyone realised. But the path from intriguing genetic association to routine clinical use is still long, and the bleeding risk means the caution label is not a footnote — it is part of the story.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/10/261024222026.htm">ScienceDaily / Monash University</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1002/alz.71817">“Platelet count polygenic scores may modify the effect of aspirin in primary prevention of dementia”</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Untersuchung</strong> - investigation, study<br><em>Die Untersuchung zeigt einen möglichen Zusammenhang zwischen Aspirin und Demenz. (The study shows a possible link between aspirin and dementia.)</em></li><li><strong>der Zusammenhang</strong> - connection, link<br><em>Zwischen dem Medikament und dem Risiko gibt es einen interessanten Zusammenhang. (There is an interesting connection between the medication and the risk.)</em></li><li><strong>die Veranlagung</strong> - predisposition, genetic disposition<br><em>Eine bestimmte Veranlagung kann erklären, warum manche Menschen stärker profitieren. (A certain predisposition can explain why some people benefit more.)</em></li><li><strong>das Risiko</strong> - risk<br><em>Das Risiko für Demenz kann sich je nach Person unterscheiden. (The risk of dementia can differ from person to person.)</em></li><li><strong>senken</strong> - to lower, reduce<br><em>Die Forscher wollen prüfen, ob das Medikament das Risiko senken kann. (The researchers want to check whether the medicine can lower the risk.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Genitiv mit wegen / trotz</h3>
+    <p>Mit wegen oder trotz kann man einen Grund oder einen Gegensatz nennen. Nach wegen steht oft der Genitiv: wegen des Alters, wegen der Veranlagung. Im Alltag hört man auch den Dativ: wegen dem Alter; im B1-Deutsch ist der Genitiv aber besonders gut zu kennen. Trotz bedeutet „despite“ und wird meist mit dem Genitiv benutzt: trotz des niedrigen Preises. Beispiel: Wegen der genetischen Veranlagung kann das Medikament bei manchen Menschen besser wirken.</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Skim) - Lies den Text nur kurz und entscheide: richtig oder falsch?</h3><ol><li>Im Artikel geht es darum, dass niedrig dosiertes Aspirin bei manchen älteren Menschen mit einem deutlich geringeren Demenzrisiko verbunden war. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Die Studie zeigte, dass Aspirin bei allen Menschen ohne Ausnahme das Demenzrisiko senkt. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Laut dem Artikel könnte die genetische Veranlagung erklären, warum einige Menschen mehr profitieren als andere. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Die Forschenden erwähnen keinen möglichen Nachteil oder Kompromiss bei der Einnahme von niedrig dosiertem Aspirin. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Aspirin in Deutschland</strong></p>
+    <p>Aspirin ist in Deutschland ein sehr bekanntes Medikament und wird oft mit Kopfschmerzen oder Fieber verbunden. Viele Menschen kennen den Markennamen, auch wenn es heute verschiedene ähnliche Präparate gibt. Bei Fragen zu regelmässiger Einnahme sollte man immer ärztlichen Rat einholen.</p>
+    <p><a href="https://www.apotheken-umschau.de/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Easy</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>Would you personally trust a study if it suggested a big benefit, but only for a specific genetic group? Why or why not?</li><li>What is more convincing to you: a very strong statistic, or a clear explanation of how the effect might work?</li><li>How do headlines influence the way people understand medical research?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Goethe B1 Lesen Teil 1 tests global reading (gist), not word-for-word understanding. On the real exam you have limited time per text -- getting the gist fast matters more than parsing every word correctly.</p></div><ol><li>richtig</li><li>falsch</li><li>richtig</li><li>falsch</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

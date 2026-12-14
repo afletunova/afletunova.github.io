@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | August 28, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">26°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">30°C / 20°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Friday, August 28, 2026</span>
+            <span>No. 54</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/brain-cancer-tumor-blood-vessels.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the world of neuroscience, scientists are making groundbreaking strides with innovations like smart nanoparticles that illuminate and eradicate brain cancer cells, offering hope for more effective treatments with 100% survival in mouse models. Meanwhile, researchers have identified a brain-based 'brake' capable of shutting down chronic pain, potentially revolutionising how we manage pain control without opioids.</p><p>Globally, Mexico’s brain bank is being revitalised under the leadership of José Luna-Muñoz, focusing on acquiring diverse tissue types and expanding donor outreach to rural areas, which could significantly advance Alzheimer's research. Additionally, the Latin American neuroscience community thrives through the efforts of FALAN, fostering collaboration and training for a new generation of neuroscientists.</p><p>Together, these stories highlight the diverse and fascinating advancements in brain research, with promising implications for medical science and international cooperation in neuroscience.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Balancing Privacy, Safety, and Autonomy: The Next Frontier in AI Governance and Innovation</h1>
+
+<p>Today’s AI landscape reveals a complex interplay between advancing technological innovation and the urgent need for robust safety and privacy frameworks. From breakthroughs in privacy-preserving alignment techniques to nuanced debates on AI autonomy and governance, the field grapples with ensuring AI systems not only perform effectively but also align ethically with human values. Emerging research underscores new methods to protect sensitive data without sacrificing performance, while practitioners caution about deeper cultural and governance challenges, especially in Asia’s AI safety ecosystem.</p>
+
+<p>Meanwhile, AI’s increasing autonomy in enterprise and consumer settings raises pressing questions on real-time governance and accountability. At the same time, geopolitical dynamics reflected in legal battles over AI firm blacklisting and post-quantum cryptography research point to a broadening scope of AI regulation beyond traditional ethical discussions. These developments mark a maturing domain where safety, innovation, and governance must converge seamlessly.</p>
+
+<h2>Key Developments</h2>
+
+<p>Today’s reporting highlights two dominant themes: privacy-enhancing methods in AI alignment and the evolving challenges of governing autonomous AI agents. The publication of differentially private inference-time alignment techniques promises a breakthrough in mitigating reward hacking while upholding user data confidentiality. This technical advancement aligns with broader concerns about ensuring AI systems remain monitorable and accountable, as evidenced by newly articulated concepts such as “monitorability disposition.”</p>
+
+<p>Simultaneously, governance discourse shifts towards operationalising AI safety within dynamic, context-sensitive systems. Articles discussing infrastructure-level governance for autonomous agents and reflections on AI safety paradigms in Japan illustrate the difficulties of embedding appropriate human values and system controls in increasingly independent AI. These intersecting themes underscore a trend where technical innovation and socio-political frameworks must co-develop to manage AI’s growing capabilities safely.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2608.26324">Differentially Private Inference-Time Alignment</a> introduces PrivBoN and PrivITP methods adding calibrated noise to reward scores, achieving strong privacy guarantees while optimally regularising AI behaviour against reward hacking.</li>
+  <li>Research on <a href="https://www.lesswrong.com/posts/pX8y8Lfrt8p5aRBC4/do-ai-models-want-to-be-monitored-measuring-monitorability">monitorability disposition</a> reveals that models rarely self-flag misbehaviours, suggesting current AI systems lack innate willingness to be monitored — a blind spot in alignment strategies.</li>
+  <li><a href="https://www.lesswrong.com/posts/s7nMnmJ3urpvcQ2av/incomplete-alignment-to-servitude-isn-t-inherently-lethal">Philosophical analysis</a> on AI alignment highlights alternative models beyond servitude, exploring the idea of a ‘cosmic caretaker’ AI focused entirely on humanity’s flourishing.</li>
+  <li><a href="https://www.lesswrong.com/posts/QhzfYdXedbMor2bYC/ai-safety-in-japan-has-deeper-problems-than-capital">Insights from Japan</a> caution that AI safety challenges extend beyond funding, emphasising structural and cultural reforms needed in governance and technical oversight.</li>
+  <li>Innovations like <a href="https://arxiv.org/abs/2608.27348v1">Intent-as-a-Tool</a> aim to enhance detection of agentic misalignment by making AI intentions more transparent and trackable during operation.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No major new AI regulations, GDPR updates, or AI Act developments were reported today. The coverage instead focuses on ongoing legal battles, such as a US court ruling against the Pentagon’s blacklisting of Anthropic, which signals evolving tensions in AI government relations (<a href="https://the-decoder.com/u-s-court-rules-pentagons-blacklisting-of-anthropic-was-unlawful/">read more</a>).</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li>Google’s <a href="https://the-decoder.com/googles-gemini-omni-1-1-flash-makes-ai-video-generation-cheaper-and-more-flexible/">Gemini Omni 1.1 Flash</a> improves AI video generation efficiency, analysing longer footage chunks for smoother scene extension and introducing a speedier, cost-effective draft mode.</li>
+  <li>Studies on <a href="https://www.lesswrong.com/posts/QhzfYdXedbMor2bYC/ai-safety-in-japan-has-deeper-problems-than-capital">agent autonomy governance</a> explore the necessity for real-time, context-aware rules embedded within AI infrastructure to manage agent decision-making safely.</li>
+  <li>Several advances in AI alignment metrics and language model evaluation, such as <a href="https://arxiv.org/abs/2608.27161v1">Sentence Translation Alignment Rate (STAR)</a> and <a href="https://arxiv.org/abs/2608.27115v1">cross-lingual universal representation</a>, extend research on multilingual model robustness and interpretability.</li>
+  <li>Post-quantum cryptography research reports progress in <a href="https://arxiv.org/abs/2608.26792">threshold signatures</a> crucial for future-proof secure AI communications against quantum threats.</li>
+  <li>A recent study on <a href="https://the-decoder.com/ai-shopping-agents-arent-ready-to-buy-on-your-behalf-study-finds/">AI shopping agents</a> highlights their unreliability in autonomous purchasing, cautioning consumers and businesses about premature reliance on such systems.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Featured Stories</h2>
+
+<p><strong>Privacy Without Regret: Differentially Private Inference-Time Alignment</strong> – This pioneering research from Jain et al. presents methods that add calibrated noise to reward models during inference, tackling both data privacy and reward hacking simultaneously. By matching theoretical optimality in alignment cost while ensuring differential privacy, this work represents an important step in trustworthy AI deployment. <a href="https://arxiv.org/abs/2608.26324">Read more</a></p>
+
+<p><strong>AI Safety in Japan Has Deeper Problems Than Capital Allocation</strong> – An insider perspective from a Tokyo AI governance engineer reveals that the challenges facing AI safety in Japan transcend mere funding issues, touching on systemic, cultural, and organisational bottlenecks. This critical reflection calls for holistic reforms to make safety governance effective in Asia’s growing AI ecosystem. <a href="https://www.lesswrong.com/posts/QhzfYdXedbMor2bYC/ai-safety-in-japan-has-deeper-problems-than-capital">Read more</a></p>
+
+<p><strong>U.S. Court Rules Pentagon’s Blacklisting of Anthropic Was Unlawful</strong> – A federal judge’s decision against the Pentagon’s designation of Anthropic as a security risk marks a significant moment in the intersection of government policy and AI enterprise freedom. This ruling underscores concerns about politically motivated AI restrictions amid the company’s upcoming IPO. <a href="https://the-decoder.com/u-s-court-rules-pentagons-blacklisting-of-anthropic-was-unlawful/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s collection of news highlights the increasing sophistication of AI safety research, particularly in balancing privacy guarantees with effective alignment mechanisms. The integration of differential privacy at inference-time signals a maturation in practical AI safety measures, ensuring that human preference data can be leveraged responsibly without compromising confidentiality. At the same time, a clearer recognition of the limitations of current monitoring technologies emphasises the necessity for AI systems that are intrinsically monitorable — a meta-property critical for trustworthy oversight.</p>
+
+<p>On the governance front, the nuanced understanding emerging from Japan’s AI safety challenges and the U.S. judicial pushback against government blacklisting reflect ongoing friction between rapid technological innovation and slower, often politicised regulatory responses. As autonomous agents become more prevalent, the call for embedding governance at the data layer rather than relying on after-the-fact policy enforcement will become central to operational safety. Collectively, these developments suggest that future AI governance will demand close collaboration between multidisciplinary technical research and adaptive policy frameworks tailored to diverse cultural and geopolitical landscapes.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Privacy Without Regret: Unveiling Differentially Private AI Alignment</h1>
+
+<p class="article-lead">A groundbreaking method offering differentially private inference-time alignment in AI systems promises robust protection of data privacy without sacrificing performance. This development could redefine how AI algorithms balance accuracy and privacy, a crucial concern in tech-driven societies.</p>
+
+<h2>The Discovery/Development</h2>
+<p>In a striking advancement, a research team has introduced a novel framework for integrating differential privacy into AI during inference, a phase distinct from the more commonly protected training phase. This pioneering approach, detailed in the paper titled "Privacy Without Regret: Differentially Private Inference-Time Alignment," leverages a uniquely crafted mechanism to secure data inputs without degrading the efficacy of AI outcomes.</p>
+
+<h2>Why This Matters</h2>
+<p>The quest for privacy-preserving AI has become paramount as concerns about data security intensify across sectors. Current AI practices often expose sensitive information either during model training or inference. By innovating in inference-time privacy, this method addresses a critical gap, safeguarding data even when AI models apply their learned skills to real-world tasks.</p>
+
+<h2>How It Works</h2>
+<p>The methodology employs differential privacy—a mathematical framework designed to ensure that the removal or addition of a single data point doesn’t significantly affect the outcome of any analysis. This study applies such principles during inference by crafting an alignment strategy that obfuscates sensitive information while maintaining the integrity of model predictions. The key lies in strategically injecting noise and optimising alignment techniques to attain privacy without sacrificing output accuracy.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>Implementing privacy at the inference stage represents a paradigm shift with potential ripple effects throughout AI system design. This could pave the way for more secure AI applications in healthcare, finance, and personal devices, where privacy stakes are high. Future research may focus on enhancing the framework to cater to more complex models and a broader range of applications, potentially influencing regulatory standards and ethical guidelines in AI deployment.</p>
+
+<h2>Expert Perspectives</h2>
+<p>While the study sets a promising precedent, some experts urge caution. As with any new technology, the efficacy of differentially private inference-time alignment must undergo rigorous testing in diverse scenarios. There are also concerns about potential trade-offs between privacy levels and model accuracy, where extreme privacy requirements might still lead to performance dips in some contexts.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This advancement aligns with broader trends in AI safety, where ensuring ethical and responsible AI usage is increasingly prioritised. The drive to balance privacy with performance encapsulates a larger narrative within AI ethics, calling attention to the need for transparency and trust in technological progress. As AI integrates deeper into society, innovations like this remind us of the pivotal role privacy plays in maintaining public trust and compliance with privacy legislation globally.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2608.26324">arXiv</a></p>
+<p><strong>Further Reading:</strong> Explore related papers on <a href="https://arxiv.org/">arXiv</a> for deeper insights into differential privacy and AI alignment techniques.</p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience breakthroughs offer fresh insights into brain function and promising clinical advances. Researchers have unveiled detailed structural mechanisms of NMDA receptors, crucial for synaptic communication, shedding light on how these receptors gate and modulate signals—a key to understanding learning and memory processes. New universal methods for high-resolution imaging of G-protein-coupled receptors (GPCRs) may accelerate drug discovery targeting these vital neuronal proteins.</p>
+
+<p>On the clinical front, innovative smart nanoparticles are drawing attention by both illuminating and destroying resistant glioblastoma brain cancer cells in mouse models, pushing the frontier of theranostic technologies. Parallel advances include identifying a brain-based “brake” that can selectively shut down chronic nerve pain circuits, hinting at future treatments avoiding opioid side effects. Together, these discoveries mark significant strides towards bridging fundamental brain mechanisms with life-changing therapies.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Scientists revealed the structural and mechanistic details behind the gating and allosteric modulation of GluN1–GluN3A NMDA receptors, advancing our understanding of synaptic signalling (<a href="https://www.nature.com/articles/s41594-026-01866-9">source</a>).</li>
+  <li>A new universal pipeline for determining high-resolution GPCR structures promises to accelerate neuroscience research and drug development targeting key brain receptors (<a href="https://www.nature.com/articles/s41594-026-01869-6">source</a>).</li>
+  <li>Researchers have recorded, for the first time, intracellular brain activity in awake escaping crabs, opening novel windows into neural circuitry underlying rapid behavioural responses (<a href="https://www.thetransmitter.org/neuroethology/revealing-how-crabs-make-their-escape/">source</a>).</li>
+  <li>Studies on Heliconius butterflies are shedding light on the neural circuits and genes influencing mate colour preference, deepening insight into sensory processing and decision-making in the brain (<a href="https://www.thetransmitter.org/neuroethology/discovering-how-butterflies-choose-their-mate/">source</a>).</li>
+  <li>Latin America’s oldest brain bank is expanding tissue types and donor recruitment under new leadership, enhancing resources for Alzheimer’s and neurodegenerative disease research in the region (<a href="https://www.thetransmitter.org/brain-banks/reimagining-mexicos-brain-bank/">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Smart nanoparticles designed to illuminate hidden glioblastoma brain cancer cells during surgery also destroy residual malignant cells, providing 100% survival in mice up to 60 days; human trials are anticipated (<a href="https://www.sciencedaily.com/releases/2026/08/260826060617.htm">source</a>).</li>
+  <li>Discovery of a brain “brake” that calms overactive nerve pain circuits in mice suggests a novel target for chronic pain relief that avoids widespread opioid receptor activation (<a href="https://www.sciencedaily.com/releases/2026/08/260826055442.htm">source</a>).</li>
+  <li>Expansion of brain bank resources in Mexico supports Alzheimer’s disease research with broadened tissue types and outreach to rural donor populations, promising richer datasets for clinical studies (<a href="https://www.thetransmitter.org/brain-banks/reimagining-mexicos-brain-bank/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>While today’s neuroscience news do not feature direct artificial intelligence (AI) collaborations, several developments have clear implications for the AI field. The newly elucidated structures of NMDA and GPCR receptors provide detailed models of protein behaviour that could inspire more biologically realistic neural network architectures or neuromorphic computing components.</p>
+
+<p>Moreover, the precise targeting of pain circuits and the development of smart nanoparticles that simultaneously detect and treat tumours exemplify how AI-driven diagnostic imaging and targeted therapeutics could be integrated with neuroscience discoveries. In the coming years, such advances may harmonise AI’s pattern recognition and control capabilities with neurobiology’s mechanistic depth, accelerating both brain science and intelligent technological design.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Illuminating Progress: Nanoparticles Shine Light on Brain Cancer Treatment</h1>
+
+<p class="article-lead">A groundbreaking nanoparticle innovation offers a revolutionary "two-step" remedy to glioblastoma, illuminating hidden cancer cells and ensuring no trace is left behind. Recent experiments have shown promising outcomes in animal trials.</p>
+            <div class="article-image">
+                <img src="https://www.sciencedaily.com/images/1920/brain-cancer-tumor-blood-vessels.webp" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Researchers from the <a href="https://www.uts.edu.au/">University of Technology Sydney</a>, along with Harvard and Henan universities, have engineered a pioneering nanozyme platform to enhance glioblastoma treatment. Published in <a href="http://dx.doi.org/10.1126/scitranslmed.aeb8054">Science Translational Medicine</a>, this development deploys smart nanoparticles for real-time imaging during surgery, followed by phototherapy to eradicate residual cancer cells.</p>
+
+<h2>Why This Matters</h2>
+<p>Glioblastoma is infamous for its aggressiveness and poor prognosis, with a five-year survival rate of merely 7%. Surgeries are limited by the need to preserve healthy brain tissue, and traditional treatments struggle to cross the blood-brain barrier. This innovation addresses these fundamental challenges by enhancing surgical precision and post-op treatment effectiveness.</p>
+
+<h2>How It Works</h2>
+<p>The nanozymes consist of an atomically thin 2D sheet covered with dye and a targeting molecule, allowing dual functionality: imaging and therapy, both activated by near-infrared light. This light renders the dye fluorescent, exposing minuscule tumor clusters invisible to current imaging technologies. Post-surgery, the material adapts to convert hydrogen peroxide within the tumor microenvironment into oxygen, while heating and generating reactive molecules to destroy remaining cancer cells.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>Though currently validated only in mice, where treated subjects survived significantly longer, these results hold promise for human application. Future directions include scaling up for human trials, where the sophistication and efficacy of the nanoparticles will face a more complex biological context. Success could drastically improve survival rates and quality of life for glioblastoma patients.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Professor Shi, a leading figure in the research, emphasizes the need for cautious optimism. "While the results are promising in animal models, the real challenge lies in translating them to humans. Proving efficacy in a human brain context will require overcoming significant hurdles," said Shi.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This development aligns with broader trends in <em>neuroscience</em> and precision medicine, pushing the frontiers of surgical intervention and targeted therapy. As we advance in understanding complex biological systems, leveraging nanotechnology exemplifies how interdisciplinary efforts can lead to transformative healthcare solutions.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/08/260826060617.htm">University of Technology Sydney</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1126/scitranslmed.aeb8054">Science Translational Medicine</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>der Erfolg</strong> - success<br><em>Der Erfolg der Behandlung ist beeindruckend. (The success of the treatment is impressive.)</em></li><li><strong>die Nanopartikel</strong> - nanoparticles<br><em>Die Nanopartikel können Krebszellen sichtbar machen. (The nanoparticles can make cancer cells visible.)</em></li><li><strong>der Glioblastom</strong> - glioblastoma<br><em>Das Glioblastom ist eine aggressive Krebserkrankung. (The glioblastoma is an aggressive form of cancer.)</em></li><li><strong>die Untersuchung</strong> - investigation<br><em>Die Untersuchung zeigt vielversprechende Ergebnisse. (The investigation shows promising results.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Subordinate Clauses</h3>
+    <p>Subordinate clauses provide additional information and often begin with conjunctions like 'weil', 'dass', or 'wenn'. They always come after the main clause and the verb is placed at the end. Beispiel: 'Ich glaube, dass diese Nanopartikel hilfreich sind.' (I believe that these nanoparticles are helpful.)</p>
+  </div><div class="german-exercise german-schreiben">
+      <h3>Schreiben - Informelle E-Mail (40-60 Wörter)</h3>
+      <p>Write an informal email to a friend about the new discovery of smart nanoparticles and their impact on brain cancer treatment.</p>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Innovationen in der Medizin</strong></p>
+    <p>Deutschland ist bekannt für seine Innovationen im Gesundheitswesen, besonders im Bereich Krebserforschung und -behandlung. Viele deutsche Unternehmen arbeiten an neuen Technologien, die die Medizin revolutionieren könnten.</p>
+    <p><a href="https://www.gesundheitsindustrie-bw.de/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Easy</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What do you think about the use of nanoparticles in medicine?</li><li>How do you feel about the advancements in cancer treatment?</li><li>What other medical technologies are you interested in?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Graders score three things roughly equally: content (did you address every point in the prompt), communicative design (right register/tone for the format), and language range/accuracy. Missing the word count or using the wrong register (too formal for a friend, too casual for a formal letter) costs real points even when the German itself is correct.</p></div><p><strong>Modellantwort:</strong> Hallo [Name],
+
+ich habe von einer spannenden Entdeckung gehört! Wisst du, dass Wissenschaftler neue Nanopartikel entwickelt haben, die versteckte Glioblastom-Zellen während der Operation sichtbar machen können? Sie haben bei Mäusen erstaunliche Ergebnisse erzielt. Ich kann es kaum erwarten, mehr darüber zu erfahren!
+
+Viele Grüße,
+[Dein Name]</p></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

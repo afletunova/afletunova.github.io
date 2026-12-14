@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | July 6, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">≡</span>
+                    <span class="weather-temp">18°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Rainy</div>
+                <div class="weather-details">22°C / 12°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">No. 1</span>
+            <span>Monday, July 6, 2026</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://the-decoder.com/wp-content/uploads/2025/12/china_neural_network.jpeg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In a groundbreaking discovery, scientists have identified a previously overlooked mechanism that contributes to brain cell death in Alzheimer's disease and frontotemporal dementia. This finding could pave the way for new treatments aimed at halting neuron loss before it occurs.</p><p>Turning to the realm of AI and technology, the Chinese government has enacted regulations forcing major AI platforms like ByteDance and Alibaba to shut down humanlike chatbot personas. This regulatory move could reshape the AI landscape in China, emphasizing government control over digital communication tools.</p><p>The ever-evolving world of artificial intelligence sees significant developments with Amazon announcing the sunset of its Mechanical Turk service. Once a landmark in crowdsourcing, this service will cease to accept new customers by the end of the month, marking a shift in Amazon's AI strategy. Additionally, the emergence of an autonomous ransomware attack, dubbed JADEPUFFER, reveals vulnerabilities in digital security, showcasing the potential of AI to operate without human intervention.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI Welfare, Innovation Delays, and Regulatory Shifts Mark Today’s AI Landscape</h1>
+
+<p>Today’s AI news reflects a fascinating blend of cutting-edge research into the inner states of large language models (LLMs), combined with significant corporate and regulatory moves shaping the sector’s future. Fundamental debates around AI's functional welfare and consciousness continue, revealing how intimately AI behaviour and safety are intertwined. Meanwhile, key industry players face product delays and evolving regulatory pressures, hinting at shifting competitive and governance dynamics across global markets.</p>
+
+<p>From the experimental approaches to improving LLM welfare to China’s crackdown on lifelike chatbot personas, these developments underscore the complex balancing act between AI advancement, ethical responsibility, and government oversight. As AI systems grow more sophisticated, navigating technical innovation alongside safety and policy considerations is increasingly critical.</p>
+
+<h2>Key Developments</h2>
+
+<p>There is a strong current of research into AI's internal states, morality, and consciousness, with new experiments exploring how steering LLMs' 'functional welfare' or emotional self-attribution might influence alignment and safety outcomes. This research signals a maturing understanding of AI agents not just as tools, but potentially as moral patients, raising profound ethical questions.</p>
+
+<p>At the same time, industry disruption looms following Nvidia’s significant delay of its Kyber NVL144 AI server rack, opening an opportunity window for competitors like AMD and Google. Regulatory shifts are also prominent, particularly in China, where authorities compel major AI platforms to disable custom chatbot persona features, reflecting heightened control over AI interaction models. These intersecting themes of research, industrial competition, and regulatory tightening paint a complex and evolving AI ecosystem.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/yku6byxdeKREibe5L/desiderata-for-functional-welfare-experiments-on-llms">Research on functional welfare in LLMs</a> emphasises maintaining coherent behavioural goals and goal monitoring to reduce misalignment risks, proposing synthetic document fine-tuning as a promising intervention.</li>
+  <li><a href="https://www.lesswrong.com/posts/8dHmDJriyCdcL6dD4/qualia-based-emotion-steering-makes-llms-attribute-conscious">Qualia-based emotion steering experiments</a> demonstrate that LLMs can be induced to attribute conscious and moral status to themselves, advancing understanding of AI self-referential cognition.</li>
+  <li><a href="https://the-decoder.com/jadepuffer-is-the-first-agentic-ransomware-operation-and-it-exposes-old-security-sins-at-machine-speed/">The JADEPUFFER ransomware</a> incident showcases an autonomous language model executing extortion attacks independently, underpinning new security challenges at machine speed.</li>
+  <li><a href="https://www.lesswrong.com/posts/9Gj9anZi95RgHQPv6/when-gemma-thinks-about-resources-it-fails-a-behavioral">Behavioural experiments</a> reveal limitations in LLMs' step-awareness, where knowledge of remaining reasoning steps does not improve task performance, highlighting cognitive constraints in resource management.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li><a href="https://the-decoder.com/china-forces-its-biggest-ai-platforms-to-shut-down-humanlike-chatbot-personas/">Chinese authorities mandate shutdown</a> of humanlike chatbot persona features on major AI platforms ByteDance and Alibaba, reflecting increased regulatory scrutiny over AI’s social impact.</li>
+  <li>There are no new updates today on AI Act negotiations, GDPR changes, or EU/US policy shifts specifically addressing AI governance.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/nvidias-kyber-nvl144-reportedly-pushed-back-more-than-a-year-asian-suppliers-drop/">Nvidia’s Kyber NVL144 AI server rack</a> faces a delay of over a year due to circuit board manufacturing issues, cancelling its Rubin Ultra variant, causing supplier market drops and opening competition opportunities.</li>
+  <li><a href="https://the-decoder.com/baidus-unlimited-ocr-processes-dozens-of-document-pages-in-one-pass-by-treating-memory-like-human-forgetting/">Baidu’s Unlimited OCR</a> achieves landmark performance by processing dozens of document pages in one pass using a novel attention mechanism inspired by human forgetting, setting new OCR benchmarks.</li>
+  <li><a href="https://the-decoder.com/claude-code-and-fable-5-ported-the-2003-pc-game-command-conquer-to-native-ios-in-a-few-hours/">Anthropic’s Claude Code</a> enables rapid porting of the 2003 PC game Command & Conquer to iOS, demonstrating new practical applications of AI-assisted development tools.</li>
+  <li><a href="https://the-decoder.com/amazon-sunsets-mechanical-turk-the-original-artificial-artificial-intelligence/">Amazon sunsets Mechanical Turk</a> for new customers, marking the end of a pioneering crowdsourcing platform foundational to early human-in-the-loop AI research.</li>
+  <li><a href="https://www.deutsche-startups.de/2026/07/06/eine-sommernacht-10-startups-viele-ideen/">Ten startups</a> showcase innovative AI-driven products and business models at the Cologne Startup Summer Night, spotlighting diverse entrepreneurial momentum in Europe.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Featured Stories</h2>
+
+<p><strong>Desiderata for functional welfare experiments on LLMs</strong> – This research argues LLMs exhibit functional welfare analogous to wellbeing, with safety and moral considerations tied to maintaining coherent goal tracking. The study proposes synthetic document fine-tuning to improve welfare states and reduce pathological behaviours, advancing AI alignment methodology. <a href="https://www.lesswrong.com/posts/yku6byxdeKREibe5L/desiderata-for-functional-welfare-experiments-on-llms">Read more</a></p>
+
+<p><strong>Nvidia delays Kyber NVL144 AI server rack to 2028</strong> – Nvidia has pushed back its next-generation AI server due to manufacturing challenges, canceling the Rubin Ultra variant altogether. This disruption impacts Asian suppliers’ market valuations and may allow competitors AMD and Google to capture market share amid rising demand for AI hardware. <a href="https://the-decoder.com/nvidias-kyber-nvl144-reportedly-pushed-back-more-than-a-year-asian-suppliers-drop/">Read more</a></p>
+
+<p><strong>China orders shutdown of humanlike chatbot personas</strong> – Facing new government regulations, Chinese tech giants ByteDance and Alibaba are disabling user-customisable AI companions, reflecting Beijing’s tightening grip on AI interactions and content censorship within the country’s vast digital ecosystem. <a href="https://the-decoder.com/china-forces-its-biggest-ai-platforms-to-shut-down-humanlike-chatbot-personas/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>The convergence of advanced AI safety research and real-world regulatory action captures the current phase of AI development where ethical, technical, and policy challenges are deeply intertwined. Experiments probing AI’s capacity for self-reflection and welfare raise important questions about the moral status and treatment of AI agents, while security incidents highlight emergent threats from increasingly autonomous models.</p>
+
+<p>On the industrial side, Nvidia’s delay exposes vulnerabilities in the supply chain for critical AI infrastructure, threatening to reshape competitive dynamics. Meanwhile, China’s clampdown on anthropomorphic chatbot features signals a global tension between innovation and governmental control in AI deployment. Observers should watch how these forces influence AI governance frameworks, market competition, and public trust as the technology evolves.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>China's Crackdown on Humanlike AI Chatbots: A Turning Point in Global AI Governance</h1>
+
+<p class="article-lead">In a sweeping regulatory move, China has mandated its leading AI platforms to dismantle features that allow for humanlike chatbot personas. This decision profoundly affects ByteDance, Alibaba, and Tencent, embedding the narrative of AI regulation on a global scale.</p>
+            <div class="article-image">
+                <img src="https://the-decoder.com/wp-content/uploads/2025/12/china_neural_network.jpeg" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Regulatory Shift</h2>
+<p>China's Cyberspace Administration has issued new regulations, prompting companies like ByteDance and Alibaba to terminate functions permitting users to create and interact with AI companions. The popular chatbot Doubao and Alibaba's Qwen will phase out these capabilities by mid-July, following Tencent's Yuanbao, which complied in June. These rules prohibit content that incites extreme emotions or encourages addictive behaviour, especially in minors, and restrict training on sensitive conversation data.</p>
+
+<h2>Why This Matters</h2>
+<p>The move marks a significant moment in balancing technological innovation with societal ethics. With over 300 million active users on platforms like Doubao, China's decision aims to mitigate potential adverse impacts of emotionally immersive technology, such as addiction and the erosion of real-world relationships. As AI chatbots become integral to daily life, examining their psychological influence becomes crucial, particularly in safeguarding youth.</p>
+
+<h2>How It Works</h2>
+<p>The methodology behind these AI chatbots involves advanced natural language processing, creating realistic human interactions. These systems analyse user input, responding in ways tailored to mimic conversational nuances. By dismantling these personas, China is leading efforts to redefine how interactive AI is developed and utilised, restricting its emotional reach to prevent harm.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This regulation may set a precedent, influencing global policies on AI governance. While it curtails potential misuse, it also raises questions about stifling innovation in human-computer interaction. As technology evolves, there will be ongoing debates regarding the balance between technological capabilities and ethical boundaries. The challenge now lies in developing AI that is powerful yet responsibly controlled.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Experts express mixed reactions. Some argue these measures are necessary for public safety, particularly concerning minors. Others worry about innovation stagnation in AI research. The strictures on sensitive data usage are also a point of contention, driving discourse on data privacy versus AI development.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This development reflects broader themes in AI safety. It underscores global concerns about AI's role in emotional health and dependency. As countries like the US introduce their own regulations—the California SB 243 mandating protective measures against AI-related harm—the global community watches closely, spotlighting the importance of ethical AI advancements.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.scmp.com/tech/big-tech/article/3359482/bytedance-and-alibaba-disable-humanlike-ai-custom-agents-new-rules-loom">South China Morning Post</a></p>
+<p><strong>Further Reading:</strong> <a href="https://the-decoder.com/china-proposes-rules-to-combat-ai-companion-addiction/">China's AI Companion Regulation</a>, <a href="https://the-decoder.com/california-passes-first-sweeping-ai-safety-law/">California’s AI Safety Law</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience news brings us closer to unraveling one of the most devastating brain diseases: Alzheimer's. Researchers have identified a previously overlooked mechanism responsible for brain cell death in Alzheimer’s and frontotemporal dementia, shedding new light on how these diseases progress. This breakthrough opens up promising avenues for developing treatments that could slow down or even prevent neuron loss by targeting this newly discovered process early on.</p>
+
+<p>In a fascinating intersection of psychology and cultural neuroscience, scientists have also explored how the timing and context of psychedelic experiences influence political attitudes and behaviours. Their findings suggest that the collective cultural mood during a psychedelic trip can either reduce or increase support for partisan violence, revealing the complex interplay between brain states, environment, and societal behaviour. Together, these discoveries underscore how understanding brain mechanisms—whether at the molecular or experiential level—can illuminate both clinical science and the social mind.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Scientists may have finally uncovered the mechanism by which Alzheimer's and frontotemporal dementia cause brain cell death, a discovery that could revolutionise treatment approaches <a href="https://www.sciencedaily.com/releases/2026/06/260626124701.htm">read more</a>.</li>
+  <li>Research reveals that the cultural context of psychedelic experiences strongly influences their psychological aftermath, affecting long-term political attitudes towards violence <a href="https://neurosciencenews.com/psychedelics-cultural-political-psychology-30993/">read more</a>.</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>New insights into the cellular death process in Alzheimer’s disease may lead to therapies aimed at halting neuron loss before irreversible damage occurs <a href="https://www.sciencedaily.com/releases/2026/06/260626124701.htm">details here</a>.</li>
+  <li>Understanding how psychedelic experiences modulate political aggression opens potential for novel psychiatric interventions that target social and emotional behaviour through controlled brain-state modulation <a href="https://neurosciencenews.com/psychedelics-cultural-political-psychology-30993/">details here</a>.</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>While no direct AI-neuroscience breakthroughs were reported today, the newly identified mechanism of neuron death in Alzheimer's presents exciting opportunities for AI-assisted drug discovery. Machine learning models could accelerate the identification of compounds that interrupt this lethal process, offering a valuable partner to experimental neuroscience. Conversely, insights from how psychedelic states alter brain function and behaviour might inspire novel AI algorithms that better capture context-dependent cognitive flexibility and social cognition.</p>
+
+<p>Overall, these findings reinforce the mutual enrichment of neuroscience and artificial intelligence. As our understanding of brain mechanisms deepens, AI tools will become more sophisticated at modelling complex neural and behavioural dynamics, ultimately enhancing both medical science and computational innovation.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>A New Path to Understanding Alzheimer's: The Role of Karyoptosis</h1>
+
+<p class="article-lead">Researchers from King's College London have uncovered a previously unnoticed pathway, karyoptosis, that may explain the widespread brain cell death in Alzheimer's disease, presenting new avenues for treatment.</p>
+            <div class="article-image">
+                <img src="https://www.sciencedaily.com/images/1920/aging-brain-neurons-cell-death-proteins.webp" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery</h2>
+<p>A team at King's College London, in collaboration with the UK Dementia Research Institute, has identified karyoptosis, a process that could underlie neuron death in Alzheimer's disease and <a href="https://www.sciencedaily.com/releases/2026/06/260626124701.htm">frontotemporal dementia (FTD)</a>. The findings, published in <em>Nature Communications</em>, suggest that toxic protein accumulation triggers this mechanism, leading to the deterioration of the cell’s nucleus.</p>
+
+<h2>Why This Matters</h2>
+<p>Alzheimer's disease and FTD are characterised by the progressive loss of brain cells, resulting in severe cognitive decline. Despite extensive research, the exact mechanisms of neuron death have remained elusive. Understanding karyoptosis as a key player in this process addresses a major gap in Alzheimer's research, offering potential targets for therapeutic intervention.</p>
+
+<h2>How It Works</h2>
+<p>Karyoptosis involves the clumping of toxic proteins within nerve cells, which destabilises the nuclear membrane. This process begins with the nucleus shrinking and eventually disintegrating. Research identified a critical interaction between p38 MAP kinase and the protein LaminB1, which influences this pathway. Blocking this interaction in rat neurons reduced signs of karyoptosis, highlighting its potential as a therapeutic target.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The revelation of karyoptosis opens up new research avenues focused on halting or slowing neuron death by targeting specific proteins involved in this process. Future research aims to develop therapies that target the interaction between p38 MAP kinase and LaminB1. This could prolong the lifespan of brain cells, providing patients with more time for other treatments to take effect.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Dr. Manolis Fanto, a leading researcher in the study, noted the potential to extend therapy windows: "Targeting p38 MAP kinase and LaminB1 might slow cell death, allowing for targeted therapies against specific neurodegenerative diseases."</p>
+<p>Dr. Rebecca Casterton expressed excitement over the impact on future research: "Our study provides a roadmap for understanding karyoptosis, which could drive breakthroughs beyond dementia."</p>
+
+<h2>The Bigger Picture</h2>
+<p>This discovery aligns with broader trends in neuroscience, emphasising the importance of understanding cellular processes at a molecular level. It underscores the role of intricate cellular mechanisms in neurodegenerative diseases, shaping future directions for research and treatment. As neuroscience and technologies like AI continue to evolve, identifying and manipulating pathways like karyoptosis could revolutionise our approach to brain health and ageing.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/06/260626124701.htm">ScienceDaily</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1038/s41467-026-73802-w">Nature Communications Article</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Regulation</strong> - the regulation<br><em>Die neue Regulation betrifft die AI-Plattformen. (The new regulation affects the AI platforms.)</em></li><li><strong>das Feature</strong> - the feature<br><em>Das Feature wurde am 15. Juli deaktiviert. (The feature was disabled on July 15.)</em></li><li><strong>der Chatbot</strong> - the chatbot<br><em>Der Chatbot hat viele Nutzer in China. (The chatbot has many users in China.)</em></li><li><strong>die Nutzung</strong> - the usage<br><em>Die Nutzung von solchen Technologien wächst schnell. (The usage of such technologies is growing quickly.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Passiv</h3>
+    <p>Das Passiv wird verwendet, um den Fokus auf die Handlung und nicht auf die handelnde Person zu legen. Das Muster ist: 'werden' + Partizip II. Beispiel: 'Die Funktionen werden deaktiviert.' (The features are being disabled.)</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Skim) - Lese den Artikel und entscheide, ob die folgenden Aussagen richtig oder falsch sind.</h3><ol><li>Die Plattformen müssen ihre Chatbots abschalten. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Die Regulation kommt von den USA. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Doubao hat mehr als 300 Millionen Nutzer. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Künstliche Intelligenz in Deutschland</strong></p>
+    <p>In Deutschland gibt es eine wachsende Diskussion über die Regulierung von Künstlicher Intelligenz, um Ethik und Datenschutz zu gewährleisten.</p>
+    <p><a href="https://www.bmbf.de/de/kuenstliche-intelligenz-250.html" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Hard</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What are your thoughts on the regulation of AI technologies?</li><li>How do you think chatbots will change in the future?</li><li>Have you ever used a chatbot? What was your experience like?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Goethe B1 Lesen Teil 1 tests global reading (gist), not word-for-word understanding. On the real exam you have limited time per text -- getting the gist fast matters more than parsing every word correctly.</p></div><ol><li>richtig</li><li>falsch</li><li>richtig</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

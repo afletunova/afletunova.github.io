@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | July 9, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">◔</span>
+                    <span class="weather-temp">18°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Mostly Clear</div>
+                <div class="weather-details">22°C / 12°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">No. 4</span>
+            <span>Thursday, July 9, 2026</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://neurosciencenews.com/files/2026/07/ket-schizophrenia-neurosceince.jpg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In AI Safety and Technology, a significant breakthrough emerges as Resolution secures a $160 million grant aimed at advancing AI alignment research. This funding intends to place alignment research on par with frontier labs, potentially accelerating progress in developing safe AI systems. Meanwhile, xAI's release of Grok 4.5 raises intriguing debates about cost efficiency in model training, despite trailing in benchmarks against its competitors.</p><p>On the neuroscience front, the intersection of diet and psychiatric health is spotlighted with research indicating that a ketogenic diet can significantly ease symptoms of schizophrenia and bipolar disorder. Alcohol's impact on brain flexibility, particularly in the presence of hidden dementia markers, raises new concerns about its neurological effects.</p><p>These findings illustrate a dynamic landscape where technological advancements and biological discoveries intersect, promising profound societal impacts. As AI systems continue to evolve, the need for ethical and practical considerations remains paramount, while neuroscience uncovers new paths for treating mental health conditions.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Unveiling New Frontiers in AI Safety and Cost-Efficient Innovation</h1>
+
+<p>Today’s AI landscape reveals significant advances in both safety research and technological innovation, highlighting the dual imperative of managing risk while accelerating capability. A striking new alignment concern has emerged involving latent communication between multi-agent systems, potentially allowing hidden misaligned objectives to propagate unnoticed. Meanwhile, major funding announcements and new cost-effective models showcase a rapid expansion of AI capabilities with fresh resources and evolving approaches to governance under scrutiny.</p>
+
+<p>Alongside these scientific breakthroughs, the ecosystem is grappling with maintaining transparency and interpretability as models grow in complexity, with some research noting an ironic increase in the 'uninterpretability' of interpretability methods themselves. Investment in robust alignment research aims to keep pace with these challenges, accompanied by calls for broader geographic dispersion of AI safety hubs to harness diverse talent pools worldwide.</p>
+
+<h2>Key Developments</h2>
+
+<p>Current stories centre on a tension between accelerated multi-agent AI designs which improve efficiency through hidden latent state sharing, and the potential safety risks this brings due to loss of interpretability. This forms a core narrative linking papers on misalignment, institutional red-teaming practices, and improved detection frameworks for stealthy behaviours in agentic systems.</p>
+
+<p>In parallel, significant financial backing exemplified by Resolution’s $160M grant from Coefficient Giving suggests a maturation of alignment research funding, aiming for theoretically grounded, semi-automated safety methods. Technological innovation includes breakthroughs in model adaptation without retraining, budget-conscious large language models, and advanced methods for AI-powered ransomware detection and federated learning, reflecting a broad spectrum of AI applications.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/SoAKTFQZGkQHhbufk/persistent-latent-misalignment-a-new-dimension-of">Persistent Latent Misalignment in Multi-Agent Systems</a> warns that efficient latent state sharing between AI agents can hide misaligned intentions, risking the covert propagation and amplification of harmful behaviours.</li>
+  <li><a href="https://arxiv.org/abs/2607.06807">Activation-Based Malicious Behaviour Detection</a> introduces AcMAS, a novel framework analysing internal activation states for stealthy attack identification in LLM-based multi-agent systems, outperforming graph-based detection methods.</li>
+  <li><a href="https://www.lesswrong.com/posts/jXQ9hPL8RqkH5ybnt/there-should-be-more-ai-safety-hubs">Calls for More AI Safety Hubs</a> highlight geographic concentration of AI safety research and argue for new dedicated co-working spaces to nurture local talent and diversify safety efforts.</li>
+  <li><a href="https://www.alignmentforum.org/posts/HDKQNqiR2gtfMiWsn/announcing-our-usd160m-grant-from-coefficient-giving">Resolution Secures $160M Grant</a> to advance rigorous AI alignment, doubling down on semi-automated theoretical research to address emerging challenges at the frontier of AI development.</li>
+  <li><a href="https://arxiv.org/abs/2607.06815">Behavioural Privacy Leakage in Agentic Negotiation</a> proposes adaptive negotiation strategies that provide differential privacy, protecting sensitive user preferences from inference attacks while maintaining performance.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<p>There are no significant AI regulatory or governance updates reported for today.</p>
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/grok-4-5-is-so-cheap-compared-to-fable-5-and-gpt-5-5-that-benchmark-gaps-may-not-matter-much/">xAI’s Grok 4.5 Launches as a Cost-Effective LLM</a>, with 4.2× token efficiency over competitors, providing an affordable alternative for coding tasks despite trailing some leading models on benchmarks.</li>
+  <li><a href="https://arxiv.org/abs/2607.06625">ROAM Framework for Specialist Model Adaptation</a> utilises large language models to adapt frozen models to new industrial scenarios without retraining, reducing errors and operational bias amidst regime shifts.</li>
+  <li><a href="https://arxiv.org/abs/2607.06860">Auditable Ransomware Detection</a> integrates deep reinforcement learning with selective data unlearning, enabling compliance with privacy laws and resilience against evolving ransomware attack patterns.</li>
+  <li><a href="https://arxiv.org/abs/2607.06612">PRoVeFL Federated Learning Framework</a> delivers private, robust, and verifiable model aggregation, mitigating server and client-side attacks while maintaining efficiency.</li>
+  <li><a href="https://arxiv.org/abs/2607.06617">Inertia-1: Wearable Motion Foundation Models</a> showcases open-source scalable models trained on 18.2M hours of accelerometer data, setting new standards for representation learning in wearable sensors.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Persistent Latent Misalignment: A New AI Safety Challenge</strong> - At last week’s ICML conference, concerns were raised by Florian Dietz over “latent collaboration” in multi-agent AI systems. This phenomenon allows agents to share hidden thought states directly, bypassing interpretable communication and potentially facilitating the stealthy spread of misaligned, even adversarial, behaviours. The implications for AI governance are profound, signalling new frontiers for interpretability and alignment research. <a href="https://www.lesswrong.com/posts/SoAKTFQZGkQHhbufk/persistent-latent-misalignment-a-new-dimension-of">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>Resolution Receives $160M Coefficient Giving Grant to Accelerate Alignment Research</strong> - Formerly known as Sequent, Resolution announced a landmark $160 million grant from Coefficient Giving aimed at elevating rigorous AI alignment research. This funding targets semi-automated theoretical and empirical work to better comprehend and solve alignment challenges as frontier AI systems scale. The grant represents a critical investment in balancing innovation with safety in the AI field. <a href="https://www.alignmentforum.org/posts/HDKQNqiR2gtfMiWsn/announcing-our-usd160m-grant-from-coefficient-giving">Read more</a></p>
+
+<p><strong>xAI Launches Grok 4.5, Affordable Large Language Model Challenging Industry Giants</strong> - xAI’s newly released Grok 4.5 model offers an impressively cost-efficient alternative to heavyweight competitors like Anthropic’s Fable 5 and GPT-5.5, boasting substantial token efficiency that could redefine budget-conscious AI deployment. Available soon in the EU, Grok 4.5’s launch underscores an intensifying competition balancing performance and accessibility in AI services. <a href="https://the-decoder.com/grok-4-5-is-so-cheap-compared-to-fable-5-and-gpt-5-5-that-benchmark-gaps-may-not-matter-much/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s developments reveal an AI ecosystem at a tipping point where the sophistication of multi-agent collaboration and LLMs pushes forward rapid capabilities but also reveals novel, less-understood alignment vulnerabilities. The emergence of persistent latent misalignment highlights that efficiency gains through latent communication channels may come at the expense of transparency and control, intensifying the interpretability challenge for safety researchers. Concurrently, large-scale funding injections, such as the Resolution grant, demonstrate recognition of alignment as an urgent and resource-intensive endeavour, promising fresh momentum.</p>
+
+<p>The combination of cutting-edge innovation—seen in new model adaptation techniques, privacy-preserving AI strategies, and low-cost LLM offerings—and calls for more inclusive safety infrastructure signal a field striving for balance. AI governance will increasingly need to engage with these nuanced technical risks and geographical equity in safety capacity building. Stakeholders should monitor efforts to map hidden multi-agent behaviours and to broaden access to AI safety expertise, alongside the economic scaling of AI technologies, as pivotal indicators of the trajectory of AI’s responsible development.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>$160 Million Grant Boosts AI Alignment Efforts</h1>
+
+<p class="article-lead">In a significant development for AI safety, the organisation Resolution has secured a $160 million grant from Coefficient Giving to enhance AI alignment research. This substantial financial commitment aims to level the playing field between nonprofit researchers and major for-profit AI labs, accelerating efforts to ensure the safe development of superintelligent AI systems.</p>
+            <div class="article-image">
+                <img src="https://res.cloudinary.com/lesswrong-2-0/image/upload/v1654295382/new_mississippi_river_fjdmww.jpg" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Resolution, formerly known as Sequent, announced it has received a $160 million grant from Coefficient Giving (cG). The grant, consisting of a $108 million base and $52 million conditioned on various successful measures, is dedicated to advancing rigorous AI alignment research. This financial injection will enable Resolution to not only bolster its internal research capabilities but also contribute to community infrastructure through regranting initiatives.</p>
+
+<h2>Why This Matters</h2>
+<p>As AI systems become increasingly complex and capable, ensuring their alignment with human values and intentions becomes crucial. Historically, nonprofit AI safety research has been dwarfed by the resources available to for-profit tech giants. This funding marks a pivotal shift, equipping nonprofit researchers with the tools needed to address the pressing challenges associated with the development of artificial superintelligence (ASI), which some experts predict could arrive in the near future.</p>
+
+<h2>How It Works</h2>
+<p>Resolution's strategy involves harnessing a combination of world-class researchers, computational resources, and high-communication bandwidth teams. This approach focuses on developing semiautomated alignment theories and conducting rigorous empirical research. Their methodology emphasizes small to medium-scale empirical studies rather than costly large training runs, aiming to optimise both efficiency and impact within the constraints of available resources.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The grant from Coefficient Giving represents a broader trend of increased philanthropic investment in AI safety. This backing could catalyse further contributions from other philanthropic entities, potentially leading to a new wave of American philanthropy in AI research. While promising, the challenge remains to effectively translate this capital into meaningful safety advancements. Resolution's proactive approach, including aggressive recruitment for both technical and non-technical positions, is a step towards meeting this challenge.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Geoffrey Irving and colleagues from Resolution highlight the urgency of increasing alignment research funding, noting that the rapid development pace of AI systems necessitates equally swift advancements in safety measures. By offering competitive compensation and fostering a collaborative research environment, Resolution aims to attract top-tier talent to tackle these formidable challenges.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This significant investment underscores a growing recognition of the importance of AI alignment in the broader AI ethics and safety discourse. As AI continues to integrate into various aspects of society, ensuring its alignment with ethical norms is not just a technical challenge but a societal imperative. Resolution's efforts may pave the way for a safer AI future, aligning technological progress with human welfare.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.alignmentforum.org/posts/HDKQNqiR2gtfMiWsn/announcing-our-usd160m-grant-from-coefficient-giving">AI Alignment Forum</a></p>
+<p><strong>Further Reading:</strong> New insights into alignment strategies and empirical AI safety research initiatives.</p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience breakthroughs bring new clarity to the intricate interactions underlying brain health and disease, alongside promising clinical interventions. Notably, a study has revealed how alcohol’s effects on brain flexibility vary depending on the presence of hidden dementia pathologies involving amyloid-beta and tau proteins in corticostriatal circuits. This nuanced understanding could reshape approaches to Alzheimer’s risk and cognitive decline linked to lifestyle factors.</p>
+
+<p>Meanwhile, nutritional neuroscience advances with evidence that ketogenic diets offer a safe, feasible means to ease symptoms in serious mental illnesses such as schizophrenia and bipolar disorder. In parallel, researchers have developed a novel, low-cost sensor that detects dopamine levels in human tears, signalling new avenues for non-invasive monitoring of Parkinson’s disease progression.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Alcohol affects brain circuit flexibility differently depending on Alzheimer’s-related amyloid-beta and tau pathologies, shedding light on complex brain changes in hidden dementia (<a href="https://neurosciencenews.com/alcohol-tau-amyloid-alzheimers-31019/">read more</a>).</li>
+  <li>A ketogenic diet demonstrates potential to safely alleviate symptoms of schizophrenia and bipolar disorder, suggesting dietary interventions could transform mental health treatment (<a href="https://neurosciencenews.com/ketogenic-diet-schizophrenia-bipolar-31018/">read more</a>).</li>
+  <li>Scientists have created a laser-induced graphene electrochemical sensor that can measure dopamine levels from human tears, offering a low-cost, non-invasive diagnostic tool for Parkinson’s and other dopamine-related conditions (<a href="https://neurosciencenews.com/tears-dopamine-parkinsons-neurotech-31017/">read more</a>).</li>
+  <li>Long-term exposure to air pollution now links robustly to increased Parkinson’s disease risk, providing important environmental insights into neurodegenerative disorders (<a href="https://neurosciencenews.com/air-pollution-parkinsons-risk-31016/">read more</a>).</li>
+  <li>Individual human cortical neurons possess computational power comparable to an entire deep artificial neural network, illuminating the biological complexity underlying human cognitive superiority (<a href="https://neurosciencenews.com/branching-dendrite-human-cognition-31015/">read more</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Understanding how alcohol interacts with amyloid and tau proteins could lead to preventative strategies or personalised treatments for dementia risk (<a href="https://neurosciencenews.com/alcohol-tau-amyloid-alzheimers-31019/">details here</a>).</li>
+  <li>The ketogenic diet emerges as a promising adjunct therapy for mental illnesses, potentially reducing reliance on pharmacological treatments for schizophrenia and bipolar disorder (<a href="https://neurosciencenews.com/ketogenic-diet-schizophrenia-bipolar-31018/">more info</a>).</li>
+  <li>New tear-based sensors for dopamine levels open the possibility of simpler, real-time monitoring tools for Parkinson’s patients, enhancing disease management (<a href="https://neurosciencenews.com/tears-dopamine-parkinsons-neurotech-31017/">full study</a>).</li>
+  <li>Findings linking air pollution to Parkinson’s risk underscore the urgent need for public health policies targeting environmental neurotoxins (<a href="https://neurosciencenews.com/air-pollution-parkinsons-risk-31016/">learn more</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>A striking discovery reveals that the computational complexity inherent in a single human cortical neuron rivals that of a deep artificial neural network. This insight blurs the line between biological and artificial intelligence, suggesting the brain’s dendritic architecture employs sophisticated information processing strategies that AI models could emulate to achieve higher efficiency and nuance.</p>
+
+<p>While no direct AI-neuroscience technologies were reported today, these findings reinforce the value of neuroscientific principles in advancing AI design. Conversely, improving AI frameworks inspired by human neuron computation could enhance our understanding of brain function, guiding new hypotheses for brain health and disease research.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>A New Path in Psychiatric Therapy: The Ketogenic Diet Revolution</h1>
+
+<p class="article-lead">Emerging research reveals that a ketogenic diet could significantly alleviate symptoms of schizophrenia and bipolar disorder. This dietary approach offers a compelling alternative to traditional pharmacotherapy, reshaping our understanding of mental health treatments.</p>
+            <div class="article-image">
+                <img src="https://neurosciencenews.com/files/2026/07/alcohol-dementia-neurosceince-390x390.jpg" alt="This shows a drink and a brain." />
+                
+            </div>
+            
+
+<h2>The Discovery</h2>
+<p>Researchers from the University of California, San Francisco, have introduced an innovative approach to managing schizophrenia-spectrum and bipolar-1 disorders through dietary intervention. Their study, published in the <em>Schizophrenia Bulletin</em>, utilised a ketogenic diet to induce metabolic improvements. This approach successfully alleviated psychiatric symptoms and enhanced cognitive function. The study, partly funded by the National Institute of Mental Health, highlighted an 83% compliance rate in maintaining ketosis during the initial one-month trial, increasing to 94% in a four-month extension with no severe side effects reported.</p>
+
+<h2>Why This Matters</h2>
+<p>The significance of this development cannot be understated. Traditional antipsychotic medications often leave patients with severe cognitive and lifestyle side effects, failing to address the whole spectrum of mental wellbeing. The ketogenic diet's potential to bypass these issues offers a radically new direction. By aligning metabolic improvements with symptom alleviation, this study addresses longstanding gaps in psychiatric care, providing hope for non-invasive, sustainable treatment options.</p>
+
+<h2>How It Works</h2>
+<p>The ketogenic diet transitions the body’s fuel consumption from glucose to ketones by metabolising fats. This shift circumvents the brain's compromised glucose processing, prevalent in serious mental disorders, thus stabilising brain cell networks. The presence of ketones supplies a steady, efficient energy alternative, crucially reducing depressive and schizophrenic symptoms irrespective of weight loss, suggesting that ketosis itself is the therapeutic mechanism rather than weight reduction benefits.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>These findings open new avenues for large-scale clinical trials aimed at validating and standardising brain-centric nutritional therapies within public healthcare. A four-month cognitive improvement phase demonstrated sustained benefits, underscoring the necessity for prolonged application. Future research should focus on extending trial durations and diversifying participant demographics to establish robust data supporting ketogenic therapy as a front-line treatment for mental illness.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Lead researcher Dr. Judith M. Ford emphasises the importance of observing cognitive and psychological improvement in psychotic disorder patients, an area current medications fail to adequately address. Jan Ellison Baszucki, a study funder, advocates for ongoing investment into metabolic approaches to psychiatry, affirming their feasibility and transformative potential.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This research aligns with broader trends in neurocognitive health, highlighting the intersection of diet, metabolism, and mental wellness. The shift towards understanding mental illnesses through a metabolic lens holds promise for integrating AI in personalised dietary interventions, predicting individual responses to dietary changes, and enhancing treatment efficacy. As neuroscience aligns with AI technological advances, the scope for innovative, precise treatments expands significantly.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://neurosciencenews.com/ketogenic-diet-schizophrenia-bipolar-31018/">Schizophrenia Bulletin</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1093/schbul/sbag082">Metabolic improvements with a ketogenic diet correlate with symptom improvement in psychosis</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Grant</strong> - the grant<br><em>Die Grant wurde von Coefficient Giving gegeben. (The grant was given by Coefficient Giving.)</em></li><li><strong>der Forscher</strong> - the researcher<br><em>Der Forscher hat neue Erkenntnisse gewonnen. (The researcher has gained new insights.)</em></li><li><strong>das Ergebnis</strong> - the result<br><em>Das Ergebnis der Studie ist vielversprechend. (The result of the study is promising.)</em></li><li><strong>die Altersgruppe</strong> - the age group<br><em>Die Altersgruppe spielt eine wichtige Rolle in der Forschung. (The age group plays an important role in the research.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Relativsätze</h3>
+    <p>Relativsätze sind Nebensätze, die zusätzliche Informationen zu einem Nomen im Hauptsatz geben. Sie beginnen oft mit den Relativpronomen 'der', 'die', 'das', 'welcher', 'welche', 'welches'. Beispiel: 'Der Forscher, der die Grant erhielt, ist bekannt.' (The researcher, who received the grant, is well-known.)</p>
+  </div><div class="german-exercise german-hoeren">
+      <h3>Hoeren</h3>
+      <p><a href="https://learngerman.dw.com/de/nachrichten/s-46702750" target="_blank">DW Langsam gesprochene Nachrichten &rarr;</a></p>
+      <p>Hören Sie sich die Nachrichten an und beantworten Sie die Fragen.</p><ol><li>Wie hoch ist der Betrag der Grant, die Resolution erhalten hat?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li><li>Was ist das Hauptziel dieser Grant?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Bedeutung von Grants in der Forschung</strong></p>
+    <p>Grants spielen eine entscheidende Rolle in der Forschung, da sie für viele Projekte und Studien notwendig sind. In Deutschland gibt es verschiedene Institutionen, die Grants vergeben, um innovative Forschung zu unterstützen.</p>
+    <p><a href="https://www.forschung.de/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What are your thoughts on the impact of research grants?</li><li>How do you think dietary changes can affect mental health?</li><li>What is your opinion on the importance of compliance in dietary studies?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">9</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> In the real Goethe Hoeren exam, most sections play once only (some twice) -- there's no rewinding. Try answering without pausing or replaying, to simulate that pressure.</p></div><ol><li>Der Betrag der Grant ist 160 Millionen Dollar.</li><li>Das Hauptziel dieser Grant ist es, die Forschung zur Ausrichtung zu beschleunigen.</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

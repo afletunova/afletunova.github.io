@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | October 1, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">20°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">24°C / 14°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Thursday, October 1, 2026</span>
+            <span>No. 88</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.thetransmitter.org/wp-content/uploads/2026/10/1200-Transcriptomic-ASD.png" alt="Illustration of DNA with genetic code." />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the realm of neuroscience, recent studies have unveiled intriguing insights into autism and Alzheimer's. A study on autism-linked variants in mouse brains reveals how diverse genetic changes converge into two major biological patterns, offering a potential path for understanding this complex condition. Meanwhile, researchers have identified a reversible weakness in the Alzheimer's risk gene APOE4, which could present new therapeutic targets for neurodegenerative diseases.</p><p>In the intersection of nutrition and mental health, new research suggests that eliminating ultra-processed foods from one's diet could alleviate symptoms of depression, potentially due to reduced gut inflammation. This discovery paves the way for alternative dietary interventions in mental health treatment.</p><p>Additionally, technology continues to revolutionise diagnostics, with the development of a machine-learning tool that evaluates speech patterns to assess biological aging and potential cognitive decline, representing a significant leap forward in preventive healthcare.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Emerging AI Safety Threats and Competitive Advances Shape the October Tech Landscape</h1>
+
+<p>Today’s AI news reveals a landscape of rapid technological progress shadowed by advancing safety challenges and ongoing regulatory debates. From sophisticated new attack methods on text-to-image models to intense competition among leading AI developers closing performance gaps, the themes highlight both innovation and risk. Meanwhile, ongoing discussions about legislation and existential impacts underscore the urgency of thoughtful governance in AI’s next phase.</p>
+
+<p>The spotlight shines on a novel cross-modal jailbreak technique that exploits spatial text composition in image generation, exposing fundamental safety gaps. Simultaneously, AI leaders like Google, OpenAI, Anthropic, and financial institutions such as Barclays continue refining large language and multimodal models, each pursuing improvements in capability and cost-efficiency. These advances coexist with deepening policy conversations on how best to regulate potentially superintelligent AI systems.</p>
+
+<h2>Key Developments</h2>
+
+<p>Today’s stories underscore two major interconnected developments: the growing complexity and power of AI models, and the broadening surface of safety vulnerabilities they introduce. Cutting-edge attacks such as CollageAttack expose weaknesses that arise from sophisticated multimodal interactions—where harmful content can be hidden in seemingly benign components but emerges once composed visually.</p>
+
+<p>Competitive positioning also remains central. Google’s latest Gemini 4 Argon model narrows the gap to OpenAI and Anthropic yet still trails the latter in some respects. Meanwhile, leading financial firms like Barclays are scaling AI assistants like Claude to enhance operations. Across the board, we see a mixture of technical refinement, operational scaling, and a persistent focus on mitigating risks as AI capabilities grow.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2609.38253">CollageAttack</a>: Researchers reveal a powerful new black-box jailbreak exploiting spatial text fragments in text-to-image models with attack success up to 86%, highlighting an urgent cross-modal safety gap.</li>
+  <li><a href="https://arxiv.org/abs/2609.38258">Cyberattack vulnerability in local energy markets</a>: A bilevel optimisation approach shows local energy trading systems can be destabilised via targeted false data injection, illustrating risks of AI-driven infrastructure control.</li>
+  <li><a href="https://www.lesswrong.com/posts/mmfYDH6hwYAMToNKL/evaluating-the-ban-artificial-superintelligence-act">Ban Artificial Superintelligence Act</a> analysis emphasises well-intentioned but flawed legal language that could inadvertently hinder safe AI development without clear safeguards.</li>
+  <li><a href="https://www.lesswrong.com/posts/hcSkr4fucZ4cnqPaJ/do-you-understand-what-i-mean-when-i-say-existential-risk">Existential risk awareness</a>: Calls for heightened public understanding of AI-driven existential threats stress the reality and immediacy of these risks for humanity’s future.</li>
+  <li><a href="https://www.lesswrong.com/posts/rp4sB5a6HaPpfD4rA/endogenous-alignment-requires-dependence">Endogenous alignment research</a> highlights the importance of early learning dynamics and dependency in human-AI alignment, shaping future alignment strategies.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li><a href="https://artificialintelligenceact.substack.com/p/how-does-the-eu-ai-office-enforce">Insights into EU AI Act enforcement</a> reveal ongoing efforts to operationalise Europe’s pioneering AI regulations, detailing challenges and approaches for effective compliance oversight.</li>
+  <li>No major new policy or governance announcements emerged today beyond continuing deliberations and evaluations of proposed AI legislation such as the Ban Artificial Superintelligence Act.</li>
+</ul>
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/google-gemini-4-argon-closes-the-gap-with-openai-and-anthropic-but-doesnt-take-a-clear-lead/">Google Gemini 4 Argon</a> arrives as Google’s first major frontier model in over seven months, matching OpenAI’s GPT-6 on some metrics but still trailing Anthropic’s Claude in overall efficiency and performance.</li>
+  <li><a href="https://www.anthropic.com/news/barclays-scales-claude">Barclays scales Anthropic’s Claude</a> to enhance operational workflows and client engagement, signalling growing enterprise adoption of advanced AI assistants.</li>
+  <li><a href="https://arxiv.org/abs/2609.35848">New research on SAR phase-history compression</a> tests convolutional autoencoders for radar data compression but finds traditional methods still outperform current learned techniques.</li>
+  <li><a href="https://arxiv.org/abs/2609.35856">Economic Policy Uncertainty classification</a> employs generative LLMs and weak supervision to improve automated multi-label classification, enabling timely economic monitoring.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Barclays scales Claude to upgrade operations and improve client experience</strong> – Barclays’ expansion of the AI assistant Claude showcases ongoing AI uptake in the financial sector, underlining the shift toward AI-enabled client services and internal efficiency improvements. <a href="https://www.anthropic.com/news/barclays-scales-claude">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>Google Gemini 4 Argon closes the gap with OpenAI and Anthropic but doesn't take a clear lead</strong> – Google’s Gemini 4 Argon presents a significant step forward, achieving parity with OpenAI’s GPT-6 Astra in tests while still lagging Anthropic’s Claude Opus 5.5, illustrating the highly competitive frontier of large language models today. <a href="https://the-decoder.com/google-gemini-4-argon-closes-the-gap-with-openai-and-anthropic-but-doesnt-take-a-clear-lead/">Read more</a></p>
+
+<p><strong>Evaluating the Ban Artificial Superintelligence Act</strong> – An insightful critique examines the complexities and potential unintended consequences of the proposed US legislation aimed at halting the development of dangerously capable AI, advocating for more precise drafting to avoid hindering progress. <a href="https://www.lesswrong.com/posts/mmfYDH6hwYAMToNKL/evaluating-the-ban-artificial-superintelligence-act">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today's news emphasises the accelerating arms race in AI capabilities coupled with a widening safety gap, especially in multimodal systems where new vulnerabilities like CollageAttack reveal fundamental challenges. As AI models grow more complex and pervasive—from finance to energy grids—the potential for malicious exploitation and accidental harm demands intensified focus on robust safety engineering and risk assessment.</p>
+
+<p>On the governance front, the evolving AI regulatory landscape shows promise but also exposes tensions between ambition and feasibility. The EU's efforts to enforce the AI Act and the US debate over broad superintelligence bans highlight both the necessity and difficulty of crafting nuanced, enforceable standards that protect society without stifling innovation. Observers should watch closely how these safety concerns and policy debates converge with technology breakthroughs over the coming months to shape the future trajectory of AI development and oversight.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Exposing AI Vulnerabilities: The CollageAttack on Text-to-Image Models</h1>
+
+<p class="article-lead">Artificial intelligence thrives on the harmony between text and visuals, but a new study uncovers vulnerabilities in this cross-modal alignment. "CollageAttack" demonstrates how AI text-to-image models can be exploited through simple spatial text compositions, challenging assumptions about their robustness and reliability.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The study, conducted by a team of researchers focused on AI safety, presents a novel method known as "CollageAttack." This technique cleverly manipulates text input to deceive text-to-image (T2I) models, generating flawed or misleading images. By organising text spatially rather than in conventional sequences, these exploits reveal weaknesses in AI's ability to maintain consistent semantic relationships across modes.</p>
+
+<h2>Why This Matters</h2>
+<p>The implications of this discovery are profound. Text-to-image models underpin many AI applications, from creative tools to automated design systems. Ensuring their accuracy and reliability is paramount, particularly in domains where AI-aided decisions can have significant repercussions, such as autonomous vehicles or medical diagnostics. This research highlights the need for vigilant oversight and continuous improvement in AI systems to safeguard against potential misuse.</p>
+
+<h2>How It Works</h2>
+<p>The "CollageAttack" leverages the intrinsic tendency of T2I models to misinterpret text when it is presented in non-linear configurations. By arranging words in specific spatial patterns, the models become confused, often generating outputs that diverge wildly from what would be expected given the input text. The attack exploits the models' reliance on linear, context-based processing, which struggles when spatial considerations disrupt expected patterns.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This revelation presses the AI community to revisit foundational assumptions about cross-modal alignment robustness. Future research is likely to explore more resilient architectures capable of resisting such attacks. Moreover, this could lead to the development of detection and correction mechanisms that enhance model accuracy in interpreting diverse input structures.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This discovery situates itself in the larger narrative of AI safety and ethics, serving as a cautionary tale of the potential pitfalls in AI design and deployment. As AI systems become more pervasive, understanding and mitigating their vulnerabilities is crucial to secure trust and reliability. It underscores the ongoing challenge of developing AI that is not only intelligent but also robust against adversarial conditions.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2609.38253">arXiv</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Today: Insights on Brain Health, Genetic Patterns and AI Innovations</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s neuroscience advances reveal fascinating insights into brain function, from molecular patterns linked to autism to novel AI tools that may predict cognitive decline. Researchers are increasingly uncovering how diverse genetic variations funnel into shared biological pathways, offering hope for targeted therapies. Meanwhile, cutting-edge technology is harnessing speech analysis and machine learning to track the pace of brain ageing and dementia risk with unprecedented subtlety.</p>
+
+<p>In parallel, clinical studies highlight promising interventions: non-invasive magnetic stimulation shows potential to ease long COVID brain fog, while compounds like rapamycin enhance brain blood flow in people genetically predisposed to Alzheimer's. Although the most significant autism genetics research receives detailed coverage elsewhere in this issue, today’s broader landscape underscores an exciting trend towards merging molecular neuroscience, clinical application, and AI-driven diagnostics.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Seventeen autism mouse models exhibit gene activity clustering into two opposing molecular states, suggesting diverse genetic changes converge on common biological patterns (<a href="https://www.thetransmitter.org/spectrum/autism-linked-variants-converge-on-two-molecular-patterns-in-mouse-brains/">source</a>).</li>
+  <li>The ion channel Piezo1 enables brain cells called oligodendrocytes to measure axon size, optimising myelin sheath length for nerve impulse speed (<a href="https://neurosciencenews.com/piezo1-myelin-axons-neuroscience-31274/">source</a>).</li>
+  <li>Speech patterns analysed with natural language processing during memory tests forecast cognitive decline up to seven years early, offering a window for preventative strategies (<a href="https://neurosciencenews.com/speech-patterns-memory-cognitive-decline-31272/">source</a>).</li>
+  <li>Repairing brain blood vessel function by activating the P2Y2 receptor reversed autism-like behaviours in adult mice, spotlighting vascular health as a therapeutic target (<a href="https://neurosciencenews.com/brain-blood-vessels-autism-behaviors-31271/">source</a>).</li>
+  <li>Structural studies clarify how voltage gating occurs in a partially activated potassium channel, deepening understanding of nerve signal regulation (<a href="https://www.nature.com/articles/s41467-026-78089-5">source</a>).</li>  
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>A small clinical trial shows non-invasive magnetic stimulation via a headset significantly improves long COVID brain fog and emotional well-being, with lasting benefits weeks after treatment (<a href="https://neurosciencenews.com/magnetic-stimulation-long-covid-brain-fog-31277/">source</a>).</li>
+  <li>Low-dose rapamycin boosts brain blood flow in healthy middle-aged carriers of the Alzheimer’s risk gene APOE4, with women showing the greatest gains, hinting at prevention strategies (<a href="https://neurosciencenews.com/rapamycin-genetics-alzheimers-31275/">source</a>).</li>
+  <li>Researchers successfully reversed blood vessel damage caused by the APOE4 gene that impairs protein clearance, identifying targets for Alzheimer's and Parkinson’s disease treatments (<a href="https://www.sciencedaily.com/releases/2026/09/260930225450.htm">source</a>).</li>
+  <li>Depressed individuals who drastically reduced ultra-processed food consumption experienced notable symptom improvement, possibly via reduced gut inflammation impacting brain health (<a href="https://www.sciencedaily.com/releases/2026/09/260930225448.htm">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>Artificial intelligence is increasingly deepening our understanding of the ageing brain and cognitive decline. Notably, a machine-learning “speech clock” decodes voice patterns to estimate biological brain age and detect dementia biomarkers. This approach could revolutionise early diagnosis by providing a non-invasive, scalable tool to identify subtle brain changes in everyday speech (<a href="https://neurosciencenews.com/ai-voice-clock-aging-31278/">source</a>).</p>
+
+<p>Similarly, natural language processing applied to speech during memory assessments predicts cognitive decline up to seven years in advance, highlighting AI’s potential to transform neuropsychological evaluations. These advances mark a frontier where computational models not only enhance diagnostics but also deepen mechanistic insights into brain function, opening avenues for personalised interventions.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Autism-Linked Gene Variants Reveal Unified Molecular Patterns in Mice</h1>
+
+<p class="article-lead">A groundbreaking study reveals that gene activity across 17 autism mouse models aligns with two distinct molecular patterns, suggesting that diverse genetic origins of autism may converge on shared biological pathways.</p>
+            <div class="article-image">
+                <img src="https://www.thetransmitter.org/wp-content/uploads/2023/11/1.7.20-GG-Headshot-Final-crop-1-768x760.jpg" alt="Article image" />
+                
+            </div>
+            
+
+<h2>The Discovery</h2>
+<p>Researchers conducted a comprehensive study involving 17 mouse models with autism-linked genetic variants, uncovering two distinct patterns of gene expression in the prefrontal cortex. These patterns provide critical insights into the biological underpinnings of autism, a condition characterised by a wide spectrum of symptoms and genetic causes.</p>
+
+<h2>Why This Matters</h2>
+<p>This research is significant as it aims to organise over 100 autism-associated genes into meaningful biological groups, advancing targeted therapies. Autism's immense genetic diversity poses challenges for uniform treatment approaches; therefore, identifying common pathways could revolutionise therapeutic strategies by focusing on fewer, more precise targets.</p>
+
+<h2>How It Works</h2>
+<p>In the study, gene activities in the prefrontal cortex of the mouse models exhibited two opposing transcriptomic states. One pattern showed decreased communication-related gene activity between neurons while genes involved in DNA regulation and RNA processing increased. The reverse pattern was observed in the second group. These discoveries emerged from analysing data across various developmental stages and conditions, ensuring comprehensive results.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The findings suggest potential therapeutic interventions that could realign disrupted gene expression back to typical patterns, as evidenced by treatments with fluoxetine or lithium in some mouse models. Moreover, understanding these patterns may help delineate autism subgroups based on biological states rather than fixed categories. This approach could enhance the effectiveness of treatments, tailoring them to the individual's developmental stage and biological state.</p>
+
+<h2>The Bigger Picture</h2>
+<p>Linking autism's diverse genetic landscape to a limited number of biological patterns challenges previous notions of its complexity. It aligns with broader trends in neuroscience aiming to simplify the understanding of complex neurological conditions through integrative approaches. Such insights are crucial not only for autism research but also for a greater understanding of neurodevelopmental disorders.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.thetransmitter.org/spectrum/autism-linked-variants-converge-on-two-molecular-patterns-in-mouse-brains/">Spectrum</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>der Genaktivität</strong> - gene activity<br><em>Die Genaktivität wurde in vielen Studien untersucht. (Gene activity has been studied in many studies.)</em></li><li><strong>die Variante</strong> - variant<br><em>Die Variante kann unterschiedliche Auswirkungen haben. (The variant can have different effects.)</em></li><li><strong>das Muster</strong> - pattern<br><em>Wir müssen das Muster der Genexpression analysieren. (We need to analyse the pattern of gene expression.)</em></li><li><strong>die Analyse</strong> - analysis<br><em>Die Analyse der Daten war sehr komplex. (The analysis of the data was very complex.)</em></li><li><strong>die Unterstützung</strong> - support<br><em>Die Unterstützung durch die Wissenschaftler ist wichtig. (Support from scientists is important.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Nebensätze</h3>
+    <p>Ein Nebensatz ist ein Satz, der nicht alleine stehen kann und oft durch eine Konjunktion eingeleitet wird. Er wird verwendet, um zusätzliche Informationen zu geben oder Umstände zu erklären. Beispiel: 'Ich glaube, dass die Genaktivität wichtig ist.'</p>
+  </div><div class="german-exercise german-hoeren">
+      <h3>Hoeren</h3>
+      <p><a href="https://learngerman.dw.com/de/nachrichten/s-46702750" target="_blank">DW Langsam gesprochene Nachrichten &rarr;</a></p>
+      <p>Hören Sie sich die Nachrichten an und beantworten Sie die Fragen.</p><ol><li>Welche Gene sind in der Studie betroffen?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li><li>Was unterstützen die Ergebnisse der Analyse?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li><li>Wie viele Mausmodelle werden untersucht?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Wissenschafts-Podcasts in Deutschland</strong></p>
+    <p>Wissenschafts-Podcasts sind in Deutschland sehr beliebt. Sie bieten spannende Einblicke in verschiedene Themen und machen Wissenschaft für alle zugänglich.</p>
+    <p><a href="https://www.wissenschaftspodcasts.de" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What aspects of gene activity interest you the most?</li><li>How does understanding genetic variants impact society?</li><li>Discuss the importance of research funding in scientific studies.</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> In the real Goethe Hoeren exam, most sections play once only (some twice) -- there's no rewinding. Try answering without pausing or replaying, to simulate that pressure.</p></div><ol><li>Die Gene, die in dieser Studie untersucht werden, sind die mit autistischen Varianten.</li><li>Die Ergebnisse unterstützen die Annahme, dass genetische Veränderungen zu gemeinsamen biologischen Mustern führen können.</li><li>In der Studie werden siebzehn Mausmodelle untersucht.</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

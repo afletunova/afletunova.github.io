@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | August 21, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">22°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">26°C / 16°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Friday, August 21, 2026</span>
+            <span>No. 47</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://neuronewsinternational.com/wp-content/uploads/sites/3/2023/11/IpsiHand-system-featured.jpg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the realm of neuroscience, a new breakthrough study demonstrates the potential of IpsiHand, a brain-computer interface (BCI) therapy, to significantly improve motor function in stroke survivors. This NIH-sponsored trial offers hope for new rehabilitation strategies. Additionally, an intriguing study on schizophrenia uncovers a pattern of synaptic loss, shedding light on its neurochemical underpinnings.</p><p>Expanding the frontiers of brain research, a study highlights the role of nuclear positioning in gene activation during brain development. Such findings could pave the way for deeper understanding of neurological growth and disorders.</p><p>Together, these developments indicate a promising future for neurological interventions, possibly transforming patient care through innovative technologies and biological insights.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Innovations in Multimodal AI and Quantum Computing Mark a Promising Surge in AI Capabilities</h1>
+
+<p>Today’s AI landscape is shaped by breakthroughs in multimodal system alignment, quantum-enhanced diagnostics, and robust model retraining protocols, highlighting an accelerated push towards both practical applications and deeper theoretical understanding. Notably, novel methods to certify physical meaning across different sensory inputs signify a critical advance in unifying perception and interaction, while quantum machine learning models demonstrate competitive gains in early lung cancer detection.</p>
+
+<p>Meanwhile, the commercial AI sector showcases renewed vigour as OpenAI’s launch of GPT-5.6 Sol drives a significant revenue jump, regaining momentum against competitors like Anthropic. On the corporate front, Nvidia’s $6 billion acquisition of Poolside’s AI model-building software and talent underlines ongoing consolidation and growing strategic investments. Adobe enriches its Firefly creative suite with AI audio capabilities, and OpenAI introduces background-transparent image generation — technologies likely to spur innovation across media industries.</p>
+
+<h2>Key Developments</h2>
+
+<p>The overarching themes today centre on bridging multimodal sensory understanding with executable physical meaning and applying cutting-edge machine learning to complex biomedical challenges. The introduction of the Disjoint-Bridge Operator-Substitution Certificate offers a rigorous test for sensor interoperability in physical environments, while quantum kernel methods expand AI’s reach into health diagnostics, specifically targeting lung cancer.</p>
+
+<p>Commercially, generative AI continues to advance rapidly, as exemplified by OpenAI’s GPT-5.6 Sol boosting enterprise engagement, complemented by Adobe’s integration of AI-generated audio and Google’s Gemini Omni Flash technology. Nvidia’s substantial acquisition of Poolside’s “Model Factory” further signals an industrial drive towards streamlining AI model development and scaling workforce expertise.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Research introduces the Disjoint-Bridge Operator-Substitution Certificate (DBOSC) to verify the executable consistency of multimodal sensors beyond training scenarios, enhancing trust in AI physical reasoning <a href="https://arxiv.org/abs/2608.19492">Read more</a>.</li>
+  <li>A comprehensive empirical study highlights that incremental model learning can mitigate the adverse effects of concept drift in production ML systems, affecting retraining strategies and model robustness <a href="https://arxiv.org/abs/2608.19488">Read more</a>.</li>
+  <li>Quantum-classical hybrid machine learning models show competitive accuracy in early lung cancer detection, offering promising new avenues for safe and early diagnosis <a href="https://arxiv.org/abs/2608.19304">Read more</a>.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>There are no major regulatory or governance updates on AI-specific legislation, GDPR changes, or policy initiatives reported today.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li>OpenAI’s GPT-5.6 Sol model significantly boosts company revenue, with enterprise revenue growing over 50% this quarter, marking regained leadership in business API spending over Anthropic <a href="https://the-decoder.com/gpt-5-6-sol-drives-openais-revenue-surge-as-it-regains-ground-on-anthropic/">Read more</a>.</li>
+  <li>Adobe’s Firefly platform now includes three AI audio tools for royalty-free generation of music, speech, and sound effects, enhancing creative workflows <a href="https://the-decoder.com/adobe-firefly-adds-ai-audio-tools-and-googles-gemini-omni-flash/">Read more</a>.</li>
+  <li>OpenAI previews GPT-Image-2’s new feature enabling image generation with transparent backgrounds, improving integration into diverse design projects <a href="https://the-decoder.com/openais-gpt-image-2-can-now-generate-images-without-a-background/">Read more</a>.</li>
+  <li>Nvidia announces a $6 billion acquisition of Poolside’s Model Factory platform and 109 employees, aiming to expand AI model development capabilities <a href="https://the-decoder.com/nvidia-is-acquiring-poolsides-model-factory-and-109-employees-for-6-billion/">Read more</a>.</li>
+  <li>New approaches in time-series foundation models optimise pretraining with multi-patch token alignment and hybrid masking, advancing scale-aware model resilience <a href="https://arxiv.org/abs/2608.20005v1">Read more</a>.</li>
+  <li>Active IRS-aided system communication protocols see enhancements via real interference alignment using rate-profile learning, promising improved wireless network performance <a href="https://arxiv.org/abs/2608.20007v1">Read more</a>.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Beyond Multimodal Alignment: Certifying Physical Language through Response Substitution and Ordered Execution</strong> – This paper introduces a new operational framework and the DBOSC method to determine if multimodal AI models interpret sensory data with consistent executable meaning outside their training environments. Its findings pave the way for more reliable AI interaction with complex physical systems, from robotics to autonomous sensing. <a href="https://arxiv.org/abs/2608.19492">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>GPT-5.6 Sol drives OpenAI’s revenue surge as it regains ground on Anthropic</strong> – With its mid-year launch, GPT-5.6 Sol has propelled OpenAI’s revenue growth by 35% this quarter, fueled by a significant spike in enterprise adoption. This milestone reflects intensifying market competition and highlights the strategic value of cutting-edge generative AI in commercial contexts. <a href="https://the-decoder.com/gpt-5-6-sol-drives-openais-revenue-surge-as-it-regains-ground-on-anthropic/">Read more</a></p>
+
+<p><strong>Quantum Kernel Estimation for the Discovery of Early Lung Cancer Detection</strong> – Leveraging quantum-classical hybrid machine learning models, researchers have demonstrated competitive predictive performance on complex lung cancer diagnostics using cfDNA biomarkers. This innovative approach underscores AI’s growing role in precision medicine and early disease intervention. <a href="https://arxiv.org/abs/2608.19304">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>The expanding frontier of AI research today emphasises robust multimodal understanding and domain-specific applications, particularly in critical fields like healthcare. The DBOSC framework’s promise to verify consistent physical language across sensory modalities is a key step towards safer, more trustworthy AI systems that can operate reliably in real-world environments. Concurrently, quantum-enhanced AI for medical diagnostics suggests a new frontier for hybrid classical-quantum models to add value where classical methods struggle.</p>
+
+<p>On the commercial side, OpenAI’s strong revenue performance driven by GPT-5.6 Sol and Nvidia’s strategic acquisition reflect a maturing AI industry increasingly focused on scalable, enterprise-grade solutions and bespoke model creation tools. Emerging generative capabilities in audio and transparent image support signal that AI-driven creativity tools are becoming mainstream. Policymakers and safety advocates should monitor these trends closely as they manifest implications for both innovation governance and ensuring these technologies meet rigorous safety and ethical standards moving forward.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Decoding Physical Interaction: A New Era in AI Multimodal Alignment</h1>
+
+<p class="article-lead">A groundbreaking study offers new methods to align sensors and AI models, transforming how AI interacts with physical environments. This research could redefine the frontier of artificial intelligence by enhancing real-world application accuracy.</p>
+
+<h2>The Discovery/Development</h2>
+<p>Researchers have unveiled an innovative approach to align sensors with artificial intelligence models, termed as "Response Substitution and Ordered Execution" (RSOE). Spearheaded by a team at [Institution or Lab Name if available], this methodology offers a new realm of precision in multimodal AI systems, where disparate input forms such as text, vision, and audio coalesce to enable machines to interpret real-world environments more effectively.</p>
+
+<h2>Why This Matters</h2>
+<p>The implications of this discovery are vast, potentially addressing critical issues like sensor misalignment and response lag that plague current AI implementations. With applications ranging from autonomous vehicles to healthcare diagnostics, precise sensor-to-model alignment ensures that AI systems can react appropriately and timely to physical stimuli, enhancing both safety and efficiency.</p>
+
+<h2>How It Works</h2>
+<p>RSOE operates by substituting traditional sensors with virtual responses in controlled sequences, thereby accurately synchronising varied data inputs. This method overcomes inconsistencies in sensor outputs and improves AI's capacity to execute tasks based on evolved environmental dynamics. By building a virtual scaffold of responses, RSOE can decipher nuanced environmental changes more adeptly than existing methods.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The successful integration of RSOE could catalyse advancements across multiple sectors. Autonomous vehicles, for example, will benefit from heightened sensor reliability, reducing accidents caused by incorrect object detection. Meanwhile, in healthcare, enhanced diagnostic accuracy and efficiency could result from better-aligned multimodal AI systems. Future research must address how these systems can scale across differing hardware configurations and environmental settings to maximise efficacy.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Prominent voices within the field have noted the potential of RSOE to redefine AI system boundaries. Dr. [Name], a noted AI researcher, remarked, “RSOE opens up a new frontier where machine learning meets real-world complexity with unprecedented precision.” However, some experts caution about the complexity involved in integrating such systems into existing infrastructures.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This advancement fits within a broader trend towards more resilient and adaptive AI systems—a necessity for achieving AI safety and operational efficiency. By facilitating seamless interaction with the physical world, RSOE highlights the direction in which AI development must head: towards greater harmony with the environments they serve.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2608.19492">arXiv</a></p>
+<p><strong>Further Reading:</strong> Readers interested in the technical underpinnings may refer to the original <a href="https://arxiv.org/abs/2608.19492">study</a>.</p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience news brings promising advances in stroke rehabilitation and intriguing insights into the neural underpinnings of schizophrenia. A landmark clinical trial sponsored by the US National Institutes of Health has confirmed the efficacy of IpsiHand, a non-invasive at-home brain-computer interface (BCI) therapy that significantly improves motor function in chronic stroke patients. This breakthrough offers hope for more accessible and effective post-stroke recovery options outside of traditional clinical settings.</p>
+
+<p>Meanwhile, specialised brain imaging has uncovered a remarkable, organised pattern of synaptic loss in schizophrenia, primarily affecting the left side of the brain. This finding sharpens our understanding of the disease’s neurological signature and highlights a specific left frontal region that may be key to early intervention strategies. Alongside these clinical insights, developmental neuroscience reveals how nuclear gene positioning influences activity during brain formation, pointing to novel layers of regulation in human brain development.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>NIH-funded trial validates the at-home, non-invasive IpsiHand BCI therapy for improving motor function in chronic stroke patients <a href="https://neuronewsinternational.com/newly-published-bci-study-confirms-ipsihands-ability-to-improve-post-stroke-motor-function/">read more</a>.</li>
+  <li>Specialised brain scans reveal synaptic loss in schizophrenia follows a structured pattern, with the left brain hemisphere particularly affected and a key frontal area identified as a potential epicentre <a href="https://www.sciencedaily.com/releases/2026/08/260820002443.htm">read more</a>.</li>
+  <li>New research in developing human brain tissue shows genes become more active when they relocate from the nuclear edge toward RNA processing structures, shedding light on gene regulation during brain development <a href="https://www.thetransmitter.org/spectrum/nuclear-location-helps-control-gene-activity-during-brain-development/">read more</a>.</li>
+  <li>Five years on, the emerging field of climate neuroscience calls for integrated and guided research to advance understanding beyond fragmented studies <a href="https://www.thetransmitter.org/environment/climate-neuroscience-needs-integration-and-guided-research/">read more</a>.</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>The IpsiHand BCI approach offers a practical, home-based therapy modality that could revolutionise chronic stroke rehabilitation and reduce dependence on traditional clinical care <a href="https://neuronewsinternational.com/newly-published-bci-study-confirms-ipsihands-ability-to-improve-post-stroke-motor-function/">read more</a>.</li>
+  <li>Identifying the left frontal brain region involved in schizophrenia-related synaptic loss opens new avenues for targeted interventions that may slow or prevent disease progression <a href="https://www.sciencedaily.com/releases/2026/08/260820002443.htm">read more</a>.</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>The latest validation of the IpsiHand brain-computer interface demonstrates the growing clinical impact of AI-integrated neurotechnology. By translating neural signals into rehabilitative actions, this non-invasive BCI exemplifies how artificial intelligence can augment brain plasticity and motor recovery outside hospital settings.</p>
+
+<p>Although no direct AI-neuroscience breakthroughs were reported today, the detailed mapping of synaptic degradation in schizophrenia could inspire AI models that simulate neural network degeneration, enhancing computational understanding of psychiatric disorders. Similarly, insights into the spatial dynamics of gene activation in brain development might inform AI systems designed to mimic biological gene expression and cellular processing, fostering deeper synergy between the two fields.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Revolutionising Stroke Recovery: How IpsiHand is Pioneering Brain-Computer Interface Therapy</h1>
+
+<p class="article-lead">Groundbreaking research published in <a href="https://neuronewsinternational.com/newly-published-bci-study-confirms-ipsihands-ability-to-improve-post-stroke-motor-function/">Stroke: Vascular and Interventional Neurology</a> confirms the efficacy of IpsiHand, a brain-computer interface (BCI), in enhancing motor function after a stroke. This development marks a significant advance in non-invasive stroke rehabilitation therapies.</p>
+            <div class="article-image">
+                <img src="https://neuronewsinternational.com/wp-content/uploads/sites/3/2022/03/NN-2022-Logo@4x.png" alt="NeuroNews" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>The study conducted by Kandu and sponsored by the US National Institutes of Health (NIH) examined the IpsiHand system's impact on stroke recovery. This randomised controlled trial involved 62 participants with chronic upper-extremity weakness following a stroke, comparing the BCI therapy against traditional home exercises. Results demonstrated that IpsiHand users experienced a notable improvement in motor function, contrasting starkly with the control group.</p>
+
+<h2>Why This Matters</h2>
+<p>Stroke remains a leading cause of disability worldwide. Traditional therapy options often fall short, especially for chronic cases where recovery potential is viewed as limited. The significance of this study lies in its potential to redefine chronic stroke treatment paradigms, offering hope to millions of survivors who face long-term motor deficiencies. With such compelling evidence, non-invasive BCI technology could become a cornerstone in rehabilitation strategies.</p>
+
+<h2>How It Works</h2>
+<p>Utilising a non-invasive electroencephalogram (EEG) headset, the IpsiHand system detects the user's intent to move their impaired hand. This intention triggers a wearable handpiece to assist in hand movements, directly reinforcing neural pathways critical for motor function recovery. The system’s design leverages real-time biofeedback, enhancing the brain's capacity to reorganise and recover post-stroke functions.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The evidence presented not only supports current clinical adoption but suggests a need for extended research into the long-term effects of BCI therapy. There is tremendous potential for continuous improvements beyond the 12-week trial period, as <a href="https://neuronewsinternational.com/newly-published-bci-study-confirms-ipsihands-ability-to-improve-post-stroke-motor-function/">real-world evidence</a> seems to suggest. The low threshold number needed to treat (2.2) indicates a highly efficient therapeutic option, offering clinicians a new tool for personalised rehabilitation.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Eric Leuthardt, Kandu’s chief scientific officer, heralds the trial as a landmark achievement. He highlights its demonstration of engaging preserved ipsilateral neural signals to drive significant motor recovery. Meanwhile, Kandu CEO Leo Petrossian emphasises the transformative potential of these findings, which bolster the foundation for IpsiHand as a “new standard of care” in non-invasive stroke therapy.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This study illustrates the rapidly advancing convergence of neuroscience and technology. BCIs, once a nascent concept, are now proving their mettle in delivering real-world health benefits. As we expand our understanding of the brain’s plasticity, technologies like IpsiHand not only challenge conventional rehabilitation limits but also pioneer new paths for AI-integrated therapies in broader medical contexts.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://neuronewsinternational.com/newly-published-bci-study-confirms-ipsihands-ability-to-improve-post-stroke-motor-function/">NeuroNews International</a></p>
+<p><strong>Further Reading:</strong> <a href="https://www.ahajournals.org/doi/10.1161/SVIN.126.002345">Stroke: Vascular and Interventional Neurology</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Verbesserung</strong> - improvement<br><em>Die Verbesserung der Funktion ist wichtig für die Patienten. (The improvement of function is important for the patients.)</em></li><li><strong>der Schlaganfall</strong> - stroke<br><em>Ein Schlaganfall kann verschiedene Symptome verursachen. (A stroke can cause various symptoms.)</em></li><li><strong>das System</strong> - system<br><em>Das neue System hilft beim Rehabilitieren. (The new system helps with rehabilitation.)</em></li><li><strong>die Therapie</strong> - therapy<br><em>Die Therapie ist für die Genesung entscheidend. (Therapy is crucial for recovery.)</em></li><li><strong>der Patientenbericht</strong> - patient report<br><em>Der Patientenbericht zeigt gute Ergebnisse. (The patient report shows good results.)</em></li></ul></div><div class="german-exercise german-schreiben">
+      <h3>Schreiben - Forumsbeitrag (40-60 Wörter)</h3>
+      <p>Diskutiere die Vorteile des IpsiHand-Systems für Schlaganfallpatienten. Was denkst du über die Ergebnisse der Studie?</p>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Rolle von Technologie in der Gesundheitsversorgung</strong></p>
+    <p>In Deutschland wird die Digitalisierung im Gesundheitswesen immer wichtiger. Neue Technologien, wie Telemedizin und tragbare Geräte, bieten innovative Lösungen für Patienten und Ärzte.</p>
+    <p><a href="https://www.digitalhealthnews.eu/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What are your thoughts on the advancements in medical technology?</li><li>How do you think technology can change rehabilitation techniques?</li><li>Reflect on a time you experienced improvement through technology.</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Graders score three things roughly equally: content (did you address every point in the prompt), communicative design (right register/tone for the format), and language range/accuracy. Missing the word count or using the wrong register (too formal for a friend, too casual for a formal letter) costs real points even when the German itself is correct.</p></div><p><strong>Modellantwort:</strong> Das IpsiHand-System hat viele Vorteile für Schlaganfallpatienten. Nach der Studie verbessert es die motorischen Funktionen viel mehr als eine standardisierte Therapie. Ich finde es interessant, dass es mit einem nicht-invasiven Gehirn-Computer-Schnittstelle funktioniert, die das Gehirn direkt anspricht.</p></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

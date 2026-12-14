@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | September 1, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">23°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">27°C / 17°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Tuesday, September 1, 2026</span>
+            <span>No. 58</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/genetic-neuroscience-human-brain-dna-mutation.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the latest advancements in neuroscience, researchers have discovered a human-only gene that may hold the key to understanding the extraordinary complexity and cognitive abilities of our brains. This gene influences the maturation of human microglia, which shape developing brain circuits over many years, unlike the rapid development seen in mice.</p><p>Another pivotal study challenges the long-held belief in the 'lizard brain' theory of evolution, revealing a more nuanced perspective on brain organisation. Instead of simply stacking newer rational layers on top of ancient parts, evolution balances competing wiring styles to suit survival needs.</p><p>In health news, mindfulness practices have shown promise in significantly lowering blood pressure in as little as eight weeks. This finding highlights the potential for psychological well-being techniques as tools to enhance cardiovascular health and overall wellness.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Emerging Frontiers in AI Alignment and Outcome-Based AI Services Mark Today’s Advances</h1>
+
+<p>Today’s AI developments showcase a noteworthy surge in research focused on improving AI reasoning efficiency and alignment without heavy reliance on supervised data. Cutting-edge methodologies aiming to unify latent representations and optimise reasoning paths underscore a trend towards more autonomous and interpretable AI systems. Meanwhile, in the commercial sphere, leading AI providers pivot towards innovative pricing models that directly link cost to AI performance outcomes, signalling a shift in how AI services will be monetised and consumed.</p>
+
+<p>Alongside technological strides, AI safety and alignment research maintains strong momentum, exploring human-centred frameworks and new theoretical principles. Efforts to enhance reproducibility and reduce opaque decision-making processes in AI models promise to strengthen trust in AI deployment. At the same time, regulatory initiatives, notably in California, gain critical backing, focusing on youth AI safety with balanced safeguards that encourage responsible innovation among younger users.</p>
+
+<h2>Key Developments</h2>
+
+<p>Two dominant themes emerge from today’s news: optimisation of latent space alignment and reasoning efficiency in AI models, combined with innovative economic models for AI services. Research papers present sophisticated geometric and entropy-based techniques that reduce dependency on explicit training anchors and refine model decision paths, opening new avenues for scalable and interpretable AI. This aligns well with industrial shifts exemplified by OpenAI’s new outcome-based pricing, reflecting a maturing market that values measurable results over traditional flat-fee arrangements.</p>
+
+<p>Another theme is the increasing emphasis on ethical and human-centred AI evaluation frameworks. From proposals advocating for perspective-aware reproducibility in machine learning to discussions on the philosophical challenges of encoding human values into AI, there is a clear drive toward sustainability, transparency, and alignment in AI’s societal integration.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2608.30842v1">A human-centred, perspective-aware framework for reproducible ML evaluation and AI alignment</a> proposes novel ways to enhance transparency and repeatability in AI safety research.</li>
+  <li><a href="https://www.lesswrong.com/posts/Kg3Ch7xNnbaZiWebG/an-anthropic-principle-for-formulations-of-ai-alignment">An “Anthropic Principle” for AI alignment formulations</a> examines how to tackle alignment without formalising humans, exploring agent computational power as the foundation for safety.</li>
+  <li><a href="https://openai.com/index/supporting-california-bill-advance-ai-youth-safety">OpenAI endorses California’s SB 1119</a>, advocating for robust and age-appropriate AI safeguards for youth while maintaining creative and educational freedom.</li>
+  <li>New research <a href="https://arxiv.org/abs/2608.28840">introduces unsupervised hyperspherical geodesic matching</a> to align latent spaces without requiring paired data, potentially reducing risks of data mismatch and improving model fusion safety.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>California’s AI youth safety bill gains OpenAI’s notable support, signalling growing industry-regulator convergence around protecting younger users in AI environments. <a href="https://openai.com/index/supporting-california-bill-advance-ai-youth-safety">Read more</a>.</li>
+  <li>No other major AI regulatory updates or GDPR-related news emerged in today’s briefings.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2608.28840">Hyperspherical Gaussian Alignment (HGA)</a> offers a geometric approach for unsupervised alignment of independently trained neural networks, promising better interoperability.</li>
+  <li>Research on <a href="https://arxiv.org/abs/2608.28859">the “Halt Vector”</a> introduces causal mechanisms to efficiently shorten reasoning chains in AI, enhancing speed without losing accuracy.</li>
+  <li><a href="https://the-decoder.com/openai-starts-charging-some-customers-only-when-its-ai-actually-works/">OpenAI shifts to outcome-based pricing</a> for select customers, tying cost directly to AI task success—a fresh approach enticing firms like Salesforce and Adobe.</li>
+  <li><a href="https://arxiv.org/abs/2608.28771">ERR+</a> methodology improves large language model reasoning by rewarding entropy resolution, enabling more decisive and accurate CoT generation.</li>
+  <li>Innovations in off-policy evaluation for semantic ID recommenders <a href="https://arxiv.org/abs/2608.28905">highlight hierarchical action abstraction</a> to enhance recommendation accuracy without costly testing.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Unsupervised Latent Space Alignment with Hyperspherical Geodesic Matching</strong> – This breakthrough research demonstrates a technique to align the latent spaces of independently trained neural networks using geometric principles rather than requiring paired data. The method has implications for multilingual NLP, model stitching, and improving interoperability between AI systems. <a href="https://arxiv.org/abs/2608.28840">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>OpenAI Supports California’s Bill to Advance Youth AI Safety</strong> – OpenAI publicly endorses California’s SB 1119, a legislative effort to implement robust, age-appropriate safeguards for the use of AI by teenagers. This support highlights a growing trend of responsible innovation aligning with government policies to protect vulnerable populations. <a href="https://openai.com/index/supporting-california-bill-advance-ai-youth-safety">Read more</a></p>
+
+<p><strong>OpenAI Starts Charging Some Customers Only When Its AI Actually Works</strong> – In a novel shift, OpenAI begins offering some clients outcome-based pricing models, charging fees contingent on successful task completion by its AI. This models a broader industry movement towards performance-driven billing, potentially changing how AI value is perceived commercially. <a href="https://the-decoder.com/openai-starts-charging-some-customers-only-when-its-ai-actually-works/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s reports underscore AI’s intensifying focus on more efficient, interpretable, and aligned models. The advent of unsupervised geometric alignment techniques and entropy-resolving frameworks signal a future where AI systems can independently refine their latent representations and decision pathways. This could reduce reliance on costly labelled data and enhance cross-model compatibility, crucial for large-scale deployment and integration.</p>
+
+<p>Simultaneously, OpenAI’s pioneering move toward outcome-based pricing reflects rising commercial maturity and better alignment between customer success and AI service costs. This shift could incentivise providers to optimise reliability and accuracy aggressively. From a governance perspective, the bold policy endorsement for youth AI safety in California exemplifies an emerging partnership model between regulators and industry stakeholders, promising balanced frameworks that protect users without stifling innovation. Collectively, these trends suggest a nuanced evolution of AI that prioritises safety, accountability, and performance in tandem.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Revolutionising AI with Hyperspherical Geodesic Matching</h1>
+
+<p class="article-lead">In a pioneering effort, researchers have introduced Hyperspherical Geodesic Matching (HGA), a breakthrough in unsupervised machine learning. This new method promises to enhance model integration and multilingual embedding alignment, paving the way for more adaptable AI systems.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The concept of <em>Hyperspherical Geodesic Matching</em> emerged from the collaborative efforts of researchers focused on refining the efficacy of unsupervised machine learning. The team introduced a novel technique that maps data from different domains onto a shared hyperspherical latent space. By employing geodesic distances—a concept borrowed from differential geometry—they synchronise the latent spaces of disparate datasets, enabling alignment without needing labelled data.</p>
+
+<h2>Why This Matters</h2>
+<p>Traditionally, aligning different data representations has been a challenge, particularly when data lacks supervision or is unlabelled. HGA's capacity to enhance tasks such as model stitching—a process that connects different machine learning models—and multilingual word embeddings is especially significant. These tasks form the backbone of creating versatile AI systems capable of operating across languages and data forms, a critical step as AI continues to evolve in complexity and utility.</p>
+
+<h2>How It Works</h2>
+<p>This method employs hyperspheres to address the challenges of aligning latent spaces. By mapping data points onto a sphere, the HGA technique uses geodesic distances to maintain the intrinsic geometry of each dataset. This preservation allows data from varied sources to be analysed together without losing pivotal structural information. The hyperspherical model ensures that the various dimensionalities of input data can converge on a common, comprehensible format, facilitating more robust unsupervised learning.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The introduction of HGA could redefine how AI systems learn and integrate uncertified data. This method promises to democratise AI development by reducing dependence on large, labelled datasets, which are often costly and time-consuming to produce. Future research may explore enhancements to HGA, such as improving computational efficiency and extending its application to more complex, non-linear relationships between datasets, thus broadening its usability in diverse AI applications.</p>
+
+<h2>Expert Perspectives</h2>
+<p>While HGA sets a new standard in unsupervised learning, experts urge caution. The technique largely hinges on the quality of initial data mapping and the curvature constraints of hyperspheres. Ongoing discussions encourage transparency in methodological enhancements, stressing the importance of iterative evaluation. As one researcher noted, "The potential is vast, but so are the challenges—it’s a call to our community to innovate responsibly."</p>
+
+<h2>The Bigger Picture</h2>
+<p>This development aligns with broader themes in AI safety and transparency, emphasising the need for models that can learn and adapt with minimal human intervention while ensuring ethical use. In the realm of <a href="https://arxiv.org">unsupervised learning</a>, where the unknowns often outnumber the knowns, methods like HGA offer a promising avenue towards creating AI systems that are not only smarter but more human-aligned and socially aware.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2608.28840">arXiv</a></p>
+<p><strong>Further Reading:</strong> <a href="https://arxiv.org">arXiv Machine Learning Papers</a></p>
+</div>
+```
+
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience landscape reveals fascinating insights into what makes the human brain uniquely powerful. Researchers have discovered that microglia—the brain’s immune and sculpting cells—mature over four to eight years in humans, a pace vastly slower than in mice. This prolonged development likely contributes to the brain’s exceptional complexity and advanced cognitive abilities, shedding light on the biological roots of human intelligence.</p>
+
+<p>Challenging a decades-old myth, scientists have reshaped our understanding of brain evolution. Rather than a simple ‘lizard brain’ layered underneath newer cognitive regions, evolution appears to balance competing wiring styles, dynamically expanding or shrinking brain areas depending on survival needs. These findings invite a fresh perspective on how brains adapt over millions of years.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+<li>Human microglia take years—rather than weeks—to mature, possibly explaining the extraordinary complexity of human brain circuits (<a href="https://www.sciencedaily.com/releases/2026/08/260831015141.htm">source</a>).</li>
+<li>New research disputes the traditional ‘lizard brain’ model, showing brain evolution balances competing wiring styles rather than layering older regions beneath newer ones (<a href="https://www.sciencedaily.com/releases/2026/08/260829235958.htm">source</a>).</li>
+<li>A roundup of recent advances explores the disentanglement of genetic and environmental factors in autism, highlighting ongoing efforts to clarify complex developmental influences (<a href="https://www.thetransmitter.org/spectrum/unconfounding-genetic-and-environmental-factors-and-more/">source</a>).</li>
+<li>The molecular organisation of proteasomes in the human sperm nucleus reveals intricate spatial architecture, expanding understanding of cellular machinery with potential implications for fertility research (<a href="https://www.nature.com/articles/s41594-026-01870-z">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+<li>Mindfulness, gratitude, and optimism training over 8 to 12 weeks show promise in lowering blood pressure and inflammation, pointing to psychological well-being as a tool for cardiovascular health (<a href="https://www.sciencedaily.com/releases/2026/09/260901010721.htm">source</a>).</li>
+<li>A study of people over 90 reveals that dementia risk remains influenced by sex, race, and genetics, but some individuals resist cognitive decline despite major risk factors, offering potential insights into brain resilience (<a href="https://www.sciencedaily.com/releases/2026/08/260829235953.htm">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>While today’s research articles do not report direct AI-neuroscience collaborations, the discoveries about human microglia’s extended maturation period and dynamic brain wiring evolution can inspire AI development. For instance, prolonged neural cell maturation might parallel training regimes in artificial neural networks that favour slow, gradual refinement for improved complexity and adaptability.</p>
+
+<p>The new model of brain evolution, balancing competing circuitry rather than simple layering, may also provide fresh frameworks for designing AI architectures. Computational models that mimic this dynamic wiring balance could yield more flexible and efficient intelligent systems, illustrating how insights from brain science continually catalyse progress in artificial intelligence.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Unveiling the Secrets of Human Brainpower: The Role of a Unique Gene</h1>
+
+<p class="article-lead">In a groundbreaking discovery, scientists have identified a human-only gene that plays a pivotal role in enhancing our cognitive abilities. This gene, by influencing the development of brain cells like microglia and neurons, may hold the key to understanding the exceptional complexity of the human brain.</p>
+            <div class="article-image">
+                <img src="https://www.sciencedaily.com/images/1920/genetic-neuroscience-human-brain-dna-mutation.webp" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery</h2>
+<p>Researchers at the <a href="https://zuckermaninstitute.columbia.edu">Zuckerman Institute at Columbia University</a> have uncovered that human microglia, which are crucial immune cells in the brain, mature significantly slower than those in other species, such as mice. This slow maturation process is regulated by a human-specific gene, SRGAP2. Under the guidance of Dr. Carlos Diaz-Salazar, the study reveals that SRGAP2 is more abundant in microglia than in neurons, offering insights into how this gene contributes to brain complexity. The team published their findings in the journal <a href="http://dx.doi.org/10.1016/j.neuron.2026.07.007">Neuron</a>.</p>
+
+<h2>Why This Matters</h2>
+<p>Understanding the unique genetic makeup that differentiates human brains from those of other animals addresses fundamental questions in cognitive sciences. The prolonged maturation of microglia may be a cornerstone of human brain development, potentially explaining our advanced cognitive abilities. These insights can improve our understanding of various neurodevelopmental and neurodegenerative diseases, providing a foundation for novel therapeutic strategies.</p>
+
+<h2>How It Works</h2>
+<p>SRGAP2 is a gene duplicated exclusively in humans. This duplication has been shown to increase the number of synapses between neurons, essential for information processing and storage. The unique role of SRGAP2 extends to microglia, where it synchronises their slow development with that of neurons, suggesting a coordinated evolution that supports brain complexity. Typically, human microglia require four to eight years to mature, compared to merely three weeks in mice.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This discovery paves the way for deeper exploration into the mechanics of human brain development. Researchers aim to unravel how SRGAP2 orchestrates neoteny—a term for the extended developmental phase characteristic of humans—across various brain cell types. This understanding could revolutionise approaches to conditions like autism and Alzheimer’s, where microglial dysfunction is implicated.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Dr. Franck Polleux, a principal investigator on the project, emphasises the evolutionary significance of such discoveries, stating, "Our findings bring us closer to deciphering the unique elements that contribute to human brain specialisation and its implications in diseases."</p>
+
+<h2>The Bigger Picture</h2>
+<p>The study of human-specific genes like SRGAP2 is crucial in the continuous quest to understand the complexities underlying human intelligence and consciousness. As neuroscience progresses, findings such as this illuminate the intricate interplay between genetics and brain function, offering parallels with the field of <a href="https://scitechdaily.com">AI development</a>. Just as AI systems are designed to simulate cognitive processes, understanding the natural templates of intelligence could inform more sophisticated algorithms, advancing both science and technology.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/08/260831015141.htm">The Zuckerman Institute at Columbia University</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1016/j.neuron.2026.07.007">Human-specific SRGAP2 paralogs study in Neuron</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>der Mensch</strong> - human<br><em>Der Mensch hat viele Fähigkeiten. (Humans have many abilities.)</em></li><li><strong>die Genetik</strong> - genetics<br><em>Die Genetik spielt eine große Rolle in der Entwicklung. (Genetics plays a big role in development.)</em></li><li><strong>die Gehirnzelle</strong> - brain cell<br><em>Die Gehirnzellen sind wichtig für das Lernen. (Brain cells are important for learning.)</em></li><li><strong>die Entwicklung</strong> - development<br><em>Die Entwicklung des Gehirns dauert Jahre. (The development of the brain takes years.)</em></li><li><strong>die Komplexität</strong> - complexity<br><em>Die Komplexität des menschlichen Gehirns ist erstaunlich. (The complexity of the human brain is astonishing.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Nebensätze (subordinate clauses)</h3>
+    <p>Nebensätze sind Sätze, die von einem Hauptsatz abhängig sind. Sie beginnen oft mit einer Konjunktion wie 'dass', 'weil' oder 'ob'. Nebensätze können zusätzliche Informationen geben. Beispiel: 'Ich glaube, dass die Forschung wichtig ist.' (I believe that the research is important.)</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Zuordnen) - Ordne die Meinungen den passenden Texten zu.</h3><div class="lesen-texts"><p><strong>Text 1:</strong> Die Forschung zeigt, dass menschliche Mikrogliakörper vier bis acht Jahre brauchen, um sich zu entwickeln.</p><p><strong>Text 2:</strong> Ein besonderes Gen in der menschlichen Genetik könnte eine Rolle bei der Gehirnentwicklung spielen.</p><p><strong>Text 3:</strong> Die komplexe Struktur des menschlichen Gehirns stellt hohe Anforderungen an die Entwicklung.</p></div><ol><li>Die menschlichen Gehirnzellen entwickeln sich langsamer als die von Mäusen. <span class="match-blank">Text: ____</span></li><li>Eine spezifische Genetik macht den Menschen einzigartig. <span class="match-blank">Text: ____</span></li><li>Das menschliche Gehirn hat erstaunliche Fähigkeiten. <span class="match-blank">Text: ____</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Gene in der Kunst</strong></p>
+    <p>In der modernen Kunst wird oft das Thema Genetik behandelt. Künstler zeigen die Verbindung zwischen Wissenschaft und menschlicher Identität.</p>
+    <p><a href="https://www.artsy.net/article/artsy-editorial-6-artists-exploring-genetics-field" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What are your thoughts on the role of genetics in human abilities?</li><li>How do you think slow development of brain cells affects learning?</li><li>In what ways do you believe understanding genetics can impact our future?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> This mirrors selective reading (Lesen Teil 3/4): finding the one specific detail or opinion that matches, not overall comprehension. Precision on keywords matters more than understanding every sentence.</p></div><ol><li>Item Die menschlichen Gehirnzellen entwickeln sich langsamer als die von Mäusen. &rarr; Text 1</li><li>Item Eine spezifische Genetik macht den Menschen einzigartig. &rarr; Text 2</li><li>Item Das menschliche Gehirn hat erstaunliche Fähigkeiten. &rarr; Text 3</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

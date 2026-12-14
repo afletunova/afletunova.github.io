@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | July 10, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">26°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">30°C / 20°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">No. 5</span>
+            <span>Friday, July 10, 2026</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://res.cloudinary.com/lesswrong-2-0/image/upload/f_auto,q_auto/v1/mirroredImages/pFzctpJBat95SrCyC/shjlbfcxevvhypuzopl4" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In Neuroscience, a groundbreaking development in MRI technology promises to revolutionise medical imaging. Scientists have redesigned key MRI hardware using metamaterials, enhancing image clarity and opening new avenues for diagnosis and treatment. This could significantly impact how various medical conditions are diagnosed and treated, making scans more accessible and comfortable for patients.</p><p>Meanwhile, an extensive study is illuminating the long-term effects of professional football on neurological health. A study involving 19,824 NFL players reveals a striking fourfold increase in neurodegenerative mortality, highlighting the urgent need for targeted interventions and policy changes in sports health management.</p><h2>Scientific Breakthroughs</h2><p>Research has also revealed a potential master switch for anxiety within the brain. The discovery of C1 neurons in the brainstem could lead to new therapies for anxiety disorders, providing hope for those affected by these debilitating conditions.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI Futures, Safety, and Innovation: Charting a Careful Course to 2040</h1>
+
+<p>Today’s AI news highlights a growing focus on long-term safety planning, alongside groundbreaking technological strides and competitive advances in AI modelling. Central to the discourse is the release of “AI 2040: Plan A,” a detailed roadmap advocating for a deliberate delay of superintelligence development until 2040 through international government cooperation. This ambitious vision is a call for measured action to avoid premature deployment of transformative AI systems, framing safety as a global, policy-driven endeavour.</p>
+
+<p>Concurrently, researchers offer new insights into the ever-evolving landscape of AI safety, shedding light on the diverse trajectories that have shaped the field from 2005 to today. On the innovation front, the rewriting of the JavaScript runtime Bun from Zig to Rust, crediting Anthropic’s Claude Fable 5 AI for massive code contributions, signals the increasing role of AI as a software co-developer. OpenAI’s public rollout of the GPT-5.6 family—including the competitively priced Sol model—and a new AI workflow agent further underscore rapid commercial and technological progress.</p>
+
+<h2>Key Developments</h2>
+
+<p>Major themes evident across today’s stories include a strategic focus on responsible AI timelines and safety research, paired with accelerated AI capabilities and cost-efficient solutions. The interplay between deliberate safety foresight and market-driven innovation reflects growing maturity within the AI ecosystem. Notably, AI governance efforts, epitomised by “Plan A,” are gaining traction as key multinational powers shape the landscape urgently yet cautiously.</p>
+
+<p>Technological advances in large language models (LLMs), showcased in benchmark competitions between OpenAI’s GPT-5.6 Sol and Anthropic’s Fable 5, illustrate a fierce race for industry leadership with attention to performance-cost balance. Meanwhile, exploration into inner model mechanics—such as Anthropic’s “Jacobian lens” revealing hidden conceptual processing—offers vital transparency for AI interpretability and alignment research.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.alignmentforum.org/posts/pFzctpJBat95SrCyC/ai-2040-plan-a">AI 2040: Plan A</a> presents a comprehensive scenario recommending international efforts to delay superintelligence to 2040, prioritising safety and detailed policy steps over speculative extremes.</li>
+  <li><a href="https://www.lesswrong.com/posts/k4i6AibKLT54h5Syr/a-genealogy-of-ai-safety-how-directions-are-born-and-how">A Genealogy of AI Safety (2005-2026)</a> maps 323 documented events and 18 research directions, revealing the complex, non-linear evolution of AI safety research and funding trends.</li>
+  <li><a href="https://www.lesswrong.com/posts/bnMKw3DQetyuDKPw7/toward-a-public-science-of-model-behavior">Toward A Public Science of Model Behaviour</a> advocates for systematic measurement of AI behaviour to address unintended, sometimes dangerous, outcomes as systems gain widespread deployment.</li>
+  <li><a href="https://arxiv.org/abs/2607.08561v1">Contravariance Theory</a> proposes a framework for strong alignment of minimal solutions to hard tasks, advancing theoretical grounding for safely guiding AI capabilities.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No significant regulatory or governance updates were reported today. The AI governance discourse remains focused on long-term strategic proposals like AI 2040 rather than immediate legislative changes.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/bun-ditches-zig-for-rust-with-help-from-claude-fable-5-writes-over-a-million-lines-of-code-in-11-days/">Anthropic’s Claude Fable 5</a> helped rewrite the JavaScript runtime Bun from Zig to Rust by generating over one million lines of code within 11 days, demonstrating AI’s expanding role in software development.</li>
+  <li><a href="https://the-decoder.com/gpt-5-6-sol-nearly-matches-fable-5-on-aggregated-benchmarks-at-one-third-the-cost/">OpenAI’s GPT-5.6 Sol</a> matches Anthropic’s Fable 5 on aggregate benchmarks at one-third the cost, intensifying pricing and performance competition in high-end AI models.</li>
+  <li><a href="https://the-decoder.com/openai-pairs-its-gpt-5-6-public-rollout-with-chatgpt-work-a-new-agent-that-handles-entire-workflows/">OpenAI launches ChatGPT Work</a>, an agent able to autonomously manage complex workflows across productivity apps, powered by GPT-5.6 and Codex, reflecting growing integration of AI in enterprise environments.</li>
+  <li><a href="https://www.technologyreview.com/2026/07/09/1140293/anthropic-found-a-hidden-space-where-claude-puzzles-over-concepts/">Anthropic’s Jacobian lens</a> unveils a new method to visualise internal representations within LLMs, providing deeper insight into AI decision-making and alignment challenges.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>AI 2040: Plan A</strong> – The AI Futures Project’s scenario details how co-ordinated US-China government action could reliably delay the arrival of superintelligence until 2040, enabling safer AI development and deployment. Emphasising stepwise, evidence-based policy, it serves as a vital blueprint for governments and researchers. <a href="https://www.alignmentforum.org/posts/pFzctpJBat95SrCyC/ai-2040-plan-a">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>Bun Ditches Zig for Rust With Help From Claude Fable 5</strong> – In a striking example of AI-assisted software engineering, Anthropic’s latest LLM overhauled the Bun JavaScript runtime codebase in just 11 days. This achievement highlights the burgeoning role of AI tools augmenting human programmers and accelerating innovation cycles. <a href="https://the-decoder.com/bun-ditches-zig-for-rust-with-help-from-claude-fable-5-writes-over-a-million-lines-of-code-in-11-days/">Read more</a></p>
+
+<p><strong>OpenAI’s GPT-5.6 Sol Nearly Matches Fable 5 at One-Third the Cost</strong> – OpenAI’s newest model asserts its competitiveness by offering near-state-of-the-art performance while significantly lowering operational costs. Paired with ChatGPT Work, the rollout signals intensified commercialisation of AI agents capable of managing complex tasks autonomously. <a href="https://the-decoder.com/gpt-5-6-sol-nearly-matches-fable-5-on-aggregated-benchmarks-at-one-third-the-cost/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s coverage underscores a pivotal juncture where AI safety advocacy and practical innovation are converging. The AI 2040 initiative exemplifies growing recognition that unchecked race dynamics risk premature superintelligence development, urging systemic, internationally co-ordinated governance. At the same time, breakthroughs in AI tooling and deployment, particularly as demonstrated by Anthropic and OpenAI, push technological frontiers forward rapidly, intensifying pressure on safety frameworks to keep pace.</p>
+
+<p>Emerging patterns suggest a dual-track approach: sustained, rigorous research into AI alignment and model transparency paired with ambitious, yet cautious, commercialisation of new AI capabilities. For policymakers, the challenge will be to build flexible, enforceable guardrails that balance innovation incentives with robust safety and ethical standards. Readers should watch for how these dynamic tensions play out in both regulatory responses and industry strategies over the coming years.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Charting the Course to AI 2040: Plan A</h1>
+
+<p class="article-lead">In a groundbreaking vision, "AI 2040: Plan A" proposes a comprehensive strategy to delay the advent of superintelligence until 2040. This ambitious scenario, crafted by the AI Futures Project, outlines a roadmap for global cooperation to responsibly manage AI development, sparking vital conversations on the future of artificial intelligence.</p>
+            <div class="article-image">
+                <img src="https://res.cloudinary.com/lesswrong-2-0/image/upload/f_auto,q_auto/v1/mirroredImages/pFzctpJBat95SrCyC/gh3st7ylg2j6decax8sh" alt="Article image" />
+                
+            </div>
+            
+
+<h2>The Development</h2>
+<p>"AI 2040: Plan A" is the latest venture from the AI Futures Project team, including Daniel Kokotajlo and several collaborators. It offers a detailed hypothetical strategy, proposing international efforts, primarily led by the US and China, to responsibly postpone the emergence of superintelligence. This scenario is not merely speculative fiction but a methodical framework designed to inspire practical action today.</p>
+
+<h2>Why This Matters</h2>
+<p>As concerns about the potential risks of unchecked AI development grow, this scenario tackles one of the 21st century’s most pressing challenges: ensuring that the rise of superintelligent AI is aligned with human values. By setting a target of 2040, "Plan A" serves as a blueprint for nations to collaborate on AI safety, addressing existential risks and laying the groundwork for sustainable technological advancement.</p>
+
+<h2>How It Works</h2>
+<p>The core of "Plan A" is built around strategic collaboration between global powers, particularly the US and China, to enforce policies that slow the rush towards superintelligence. This includes strict regulation of AI research, sharing of safety technologies, and mutual agreements to divert resources towards understanding AI alignment. The scenario envisions a series of regulatory frameworks and incentives that make cooperative delay a rational choice for all parties involved.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>Should this plan be enacted, the implications for international policy, AI research, and global security are profound. It suggests new pathways for diplomatic engagement on AI issues and may redefine the role of international bodies in technology governance. However, questions remain about enforcement, the reliability of mutual trust among nations, and how new technological developments might affect these plans.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Though widely discussed, "Plan A" has prompted mixed reactions. Critics, like Chris Leong, express concerns over the feasibility of complete research transparency, fearing it might unintentionally enhance the capabilities of existing AI models. Additionally, some argue that the framework possibly underestimates the commercial and competitive pressures driving AI development.</p>
+
+<h2>The Bigger Picture</h2>
+<p>"AI 2040: Plan A" aligns with broader themes in AI safety, pushing the dialogue beyond fear-based rhetoric to structured, achievable outcomes. Its emphasis on cooperation and regulation could influence how we navigate other emerging technologies. Ultimately, this scenario contributes significantly to the understanding and governance of AI, highlighting that global cooperation is not just aspirational but necessary for a prosperous future.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.alignmentforum.org/posts/pFzctpJBat95SrCyC/ai-2040-plan-a">AI Alignment Forum</a></p>
+<p><strong>Further Reading:</strong> <a href="https://www.ai-2040.com/">AI 2040 Project</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s spotlight is on a remarkable breakthrough in MRI technology that promises to transform medical imaging for neurology and ophthalmology. By redesigning MRI hardware components with metamaterials, researchers have enabled existing scanners to capture clearer images of the brain and eye in less time. This advance not only enhances diagnostic precision but also improves patient comfort and opens new avenues for both clinical practice and research.</p>
+
+<p>Complementing this hardware innovation are large-scale studies leveraging technology to track brain health in real-world settings. The ambitious TAH-DA trial, a collaboration between UCSF’s Neuroscape and Samsung, uses consumer wearables to remotely monitor cognitive decline across adulthood, exemplifying modern neuroscience’s turn towards continuous, naturalistic assessment. Together, these developments illustrate a dynamic fusion of cutting-edge engineering, massive data collection, and neuroscience to better understand—and eventually treat—the ageing brain.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Scientists have rebuilt an essential MRI component with metamaterials, enabling faster and clearer imaging of challenging brain and eye regions, potentially revolutionising diagnostics (<a href="https://www.sciencedaily.com/releases/2026/06/260626125712.htm">source</a>).</li>
+  <li>A 1,000-subject remote longitudinal study launched by UCSF and Samsung uses wearable tech to track cognitive changes over the lifespan, offering real-world insights into brain ageing (<a href="https://neurosciencenews.com/brain-aging-cognition-neurotech-31028/">source</a>).</li>
+  <li>Research reveals that modern architectural geometry can cause visual stress and overload brain networks, providing a neurological basis for discomfort in man-made environments (<a href="https://neurosciencenews.com/neuroarchitecture-geometry-visual-stress-31026/">source</a>).</li>
+  <li>New findings identify epinephrine-producing C1 neurons in the brainstem as key modulators of long-term anxiety, potentially opening new therapeutic targets (<a href="https://neurosciencenews.com/c1-neurons-brainstem-anxiety-trauma-31025/">source</a>).</li>
+  <li>A study demonstrates that random sound stimuli during sleep disrupt the brain’s ability to consolidate memories, emphasising the importance of quiet rest for cognitive health (<a href="https://neurosciencenews.com/auditory-stimulation-sleep-memory-disruption-31023/">source</a>).</li>
+  <li>Researchers show that shifts in astrocyte subtypes destabilise emotional brain circuits, driving mood disorders such as depression, anxiety, and bipolar disorder (<a href="https://neurosciencenews.com/astrocyte-dynamics-mood-disorders-31021/">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>UCSF’s ATP platform trial begins testing a combination of donanemab and AADvac1 vaccine in pre-symptomatic Alzheimer’s, accelerating efforts to prevent disease progression (<a href="https://neurosciencenews.com/combination-trial-amyloid-tau-alzheimers-31027/">source</a>).</li>
+  <li>New evidence confirms that former NFL players face a fourfold increase in neurodegenerative mortality, reinforcing urgent need for protective strategies in contact sports (<a href="https://neurosciencenews.com/nfl-dementia-neurology-31029/">source</a>).</li>
+  <li>Discovery that loss of the TDP-43 protein impairs microglia’s brain-cleaning role hints at novel intervention points for neurodevelopmental disorders (<a href="https://neurosciencenews.com/tdp43-microglia-myelin-31020/">source</a>).</li>
+  <li>A fresh perspective on auditory hallucinations advocates for patient autonomy and collaborative care to reduce distress and improve psychiatric outcomes (<a href="https://neurosciencenews.com/auditory-hallucination-suicide-psychology-31022/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>Innovative research combining virtual reality eye-tracking with large language models has established that individual gaze patterns form a unique “gaze fingerprint,” offering promising new pathways for biometric identification and brain-computer interfaces. This intersection of AI and neuroscience highlights how sophisticated algorithms can decode subtle neurological signals to reveal stable patterns of behaviour.</p>
+
+<p>Moreover, the metamaterial-enhanced MRI breakthrough exemplifies how engineered materials and AI-driven image reconstruction techniques could jointly optimise brain imaging, improving both resolution and speed. Such synergy promises to accelerate diagnosis and treatment planning, illustrating a future where AI and neuroscience co-develop technologies that deepen our understanding of the brain and its disorders.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Revolutionising MRI: A New Era in Brain and Eye Imaging</h1>
+
+<p class="article-lead">A breakthrough in MRI technology promises to transform medical imaging by offering faster and sharper visuals, particularly of the brain and eye. This advancement utilises metamaterials to revolutionise how we see inside the human body.</p>
+            <div class="article-image">
+                <img src="https://www.sciencedaily.com/images/1920/high-resolution-eye-mri.webp" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Led by Nandita Saha from the Max Delbrück Center, a team of researchers has developed a novel MRI antenna that significantly improves image quality and scanning speed. This innovation leverages metamaterials to enhance radiofrequency signal transmission and reception, resulting in more detailed images. Importantly, this advancement integrates seamlessly with existing MRI systems, potentially broadening its impact across medical practices.</p>
+
+<h2>Why This Matters</h2>
+<p>The significance of this breakthrough lies in its potential to address current limitations in MRI technology. Traditional MRI machines often struggle to capture clear images of complex anatomical regions, such as deep brain structures and the eye's delicate tissues. This development is particularly promising for improving diagnostic accuracy and patient comfort during lengthy scanning procedures, which could transform how clinicians diagnose and treat conditions.</p>
+
+<h2>How It Works</h2>
+<p>The new MRI antenna incorporates metamaterials, which are artificial structures designed to manipulate electromagnetic waves efficiently. Unlike conventional materials, metamaterials can enhance radiofrequency fields, resulting in stronger signal reception. This enhancement allows for higher spatial resolution and more refined image sharpness, all while reducing the time required for scanning.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>Beyond ophthalmology, the technology holds promise for various clinical areas, potentially facilitating advances in MRI-guided cancer treatments and reducing unwanted heating near medical implants. The research team plans to adapt the antenna for imaging other organs, such as the heart and kidneys, which could further propel advancements in personalised medicine and metabolic monitoring.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Professor Oliver Stachs from University Medicine Rostock notes, "Our findings open a window into previously inaccessible physiological processes." This sentiment is echoed by Dr. Ebba Beller, who emphasises the technology's transformative potential for future diagnostics.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This development fits within a broader trend of innovation in medical imaging and diagnostics. By improving MRI capabilities, researchers are also paving the way for advancements in neuroscience, particularly in understanding complex brain functions and disorders. Such improvements could eventually influence AI-driven analysis and safety measures in diagnostic practices.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/06/260626125712.htm">Max Delbrück Center for Molecular Medicine in the Helmholtz Association</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1002/adma.202517760">Journal Article in Advanced Materials</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Erkenntnis</strong> - the insight<br><em>Die Erkenntnis ist wichtig für die Wissenschaft. (The insight is important for science.)</em></li><li><strong>das Gerät</strong> - the device<br><em>Das Gerät verbessert die Bildqualität. (The device improves image quality.)</em></li><li><strong>der Fortschritt</strong> - the progress<br><em>Der Fortschritt in der Medizin ist beeindruckend. (The progress in medicine is impressive.)</em></li><li><strong>die Entwicklung</strong> - the development<br><em>Die Entwicklung der Technik verändert unser Leben. (The development of technology is changing our lives.)</em></li></ul></div><div class="german-exercise german-schreiben">
+      <h3>Schreiben - Forumsbeitrag (40-60 Wörter)</h3>
+      <p>Schreibe einen kurzen Beitrag über die Bedeutung von neuen Technologien in der Medizin, inspiriert von den heutigen Artikeln über MRI-Technologie und KI. Was denkst du über den Fortschritt? Welche Rolle spielt die Technologie in der Gesundheit?</p>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Faszination für digitale Medizin in Deutschland</strong></p>
+    <p>In Deutschland gibt es viele Initiativen, die digitale Technologien in die Medizin integrieren, um die Patientensicherheit zu erhöhen und Behandlungen zu verbessern.</p>
+    <p><a href="https://www.digitalepraxis.de/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Hard</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What are your thoughts on the impact of technology in healthcare?</li><li>How do you think new technologies can improve diagnosis?</li><li>Have you or someone you know experienced a significant medical advancement?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">5</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Graders score three things roughly equally: content (did you address every point in the prompt), communicative design (right register/tone for the format), and language range/accuracy. Missing the word count or using the wrong register (too formal for a friend, too casual for a formal letter) costs real points even when the German itself is correct.</p></div><p><strong>Modellantwort:</strong> Neue Technologien in der Medizin sind sehr wichtig. Die Fortschritte bei MRI-Scans helfen Ärzten, besser zu diagnostizieren. Auch die KI wird eine große Rolle spielen, um Behandlungen zu verbessern. Technologien machen unsere Gesundheit sicherer.</p></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

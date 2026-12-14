@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | October 6, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">◐</span>
+                    <span class="weather-temp">17°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Partly Cloudy</div>
+                <div class="weather-details">21°C / 11°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Tuesday, October 6, 2026</span>
+            <span>No. 93</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://substackcdn.com/image/fetch/$s_!4qM_!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F487e9e7c-a63f-4322-9e4f-c8bfa4190bad_1280x853.png" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In a groundbreaking moment for neuroscience, the 2026 Nobel Prize in Physiology or Medicine has been awarded to the pioneers of optogenetics. This innovative technique has transformed our understanding of brain function by allowing unprecedented precision in targeting brain circuits, illuminating areas like memory and brain disorders.</p><p>Meanwhile, significant strides are being made in Alzheimer's research as studies reveal that blocking the P2X7 receptor can halt brain inflammation, providing new hope for addressing neurodegenerative diseases. Similarly, insights into the maternal brain highlight how resource scarcity can negatively impact caregiving behaviours, a vital area of study given current global challenges.</p><p>On the technology front, a remarkable initiative led by Davi Bock's lab aims to democratise connectome technology by expanding access to a $19 million programme dedicated to mapping brain connectivity. This project promises to push the boundaries of biological research through high-throughput imaging technologies.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI’s Shifting Landscape: Innovation, Alignment, and Regulatory Tensions Shape the Future</h1>
+
+<p>Today’s AI news underscores a pivotal moment where ambitious technological advances intersect with urgent questions on safety and governance. Cutting-edge research explores new frontiers in AI capability, while the regulatory environment grapples with balancing global ambitions and domestic enforcement challenges. At the same time, industry dynamics are evolving rapidly as major players reassess partnerships and strategic priorities.</p>
+
+<p>From new conceptual work on alignment to breakthroughs in universal models spanning physics and biology, today’s developments highlight both the promise and complexity of AI progress. However, the evolving relationship between dominant firms such as Microsoft, Meta, and Anthropic signals shifting market forces that could reshape enterprise AI offerings and innovation trajectories over the coming year.</p>
+
+<h2>Key Developments</h2>
+
+<p>The dominant themes emerging from today’s coverage are centred on technical innovation, AI safety conceptualisation, and regulatory scrutiny. Researchers are pushing the boundaries with novel architectures aimed at universal applicability, while alignment research continues to wrestle with its inherently philosophical and fuzzy nature. This duality between measurable performance and conceptual clarity remains a core tension within the AI community.</p>
+
+<p>Simultaneously, the regulatory landscape is in flux. The European Union is positioning itself as a global leader on AI safety oversight but faces internal scepticism regarding enforcement resources and speed. In the industry, strategic recalibration is visible as major technology giants reduce reliance on external platforms like Anthropic’s Claude, signalling a move towards proprietary AI tools—a shift with implications for competition and AI ecosystem diversity.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/mskmgoE8HwgkD8hSo/readings-on-the-nature-of-alignment-research">Alignment research</a> remains preparadigmatic and conceptual, characterised by philosophical challenges around defining AI normative principles and testing speculative ideas before deployment risks materialise.</li>
+  <li>Exploring <a href="https://www.lesswrong.com/posts/MqxmZYEPngX5dDFkm/can-you-predict-cross-propensity-spillover">cross-propensity spillover in models</a>, new experiments seek to understand how training for one propensity influences others, providing insights into subtle behavioural dynamics of AI.</li>
+  <li>The paper <a href="https://arxiv.org/abs/2610.06679v1">“Closing the Context Gap”</a> proposes activation alignment techniques to improve tabular in-context learning, addressing core challenges in AI’s ability to use context effectively in decision-making scenarios.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>The European Commission’s support for an international AI safety monitoring body signals strong global AI governance ambitions, though the EU faces domestic criticism over enforcement pace and resourcing as outlined in the <a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-112-global">latest AI Act newsletter</a>.</li>
+  <li>No substantial updates on GDPR or other regulatory frameworks were reported today, indicating a temporary lull in legislative activity on those fronts.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li>Researchers at PhAI Labs have expanded Yann LeCun’s JEPA AI architecture into a <a href="https://the-decoder.com/researchers-stretch-lecuns-jepa-ai-into-a-universal-world-model-that-works-from-physics-to-biology/">universal world model</a> covering domains from robotics to biomedicine, marking a step towards broadly applicable AI systems.</li>
+  <li>Significant funding news: Deepseek nears a $12 billion round backed by CATL and Tencent, targeting a 2027 IPO and signalling strong investor interest in AI startups (<a href="https://the-decoder.com/catl-and-tencent-back-deepseeks-ballooning-funding-round-as-the-ai-startup-eyes-a-2027-ipo/">source</a>).</li>
+  <li>Meta and Microsoft have sharply reduced their usage of Anthropic’s Claude platform, signalling a strategic shift away from partnership to competition in enterprise AI tools (<a href="https://the-decoder.com/meta-and-microsoft-pull-back-from-claude-as-anthropic-transforms-from-partner-into-competitor/">source</a>).</li>
+  <li>Cohere’s launch of <a href="https://the-decoder.com/cohere-pitches-north-2-as-the-enterprise-ai-control-room-that-works-with-any-model/">North 2</a> introduces an enterprise control room for managing AI agents and multi-step workflows, compatible with any AI model.</li>
+  <li>OpenAI collaborates with Ironclad on training AI agents for complex contracting workflows, demonstrating AI’s growing role in professional and legal domains (<a href="https://openai.com/index/advancing-computer-use-with-ironclad">source</a>).</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>The EU AI Act Newsletter #112: Global Ambitions, Domestic Doubts</strong> - The European Commission champions the creation of an international AI safety monitoring body, reinforcing its leadership in global governance. However, the EU’s internal challenges include criticism over the slow enforcement and underfunding of the AI Act, raising questions about effective implementation. <a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-112-global">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>Meta and Microsoft Pull Back from Claude as Anthropic Transforms from Partner into Competitor</strong> - Meta and Microsoft are reducing their usage of Anthropic’s Claude platform, reflecting a strategic pivot towards proprietary AI tools. This reduces Anthropic’s reliance on key enterprise clients and signals intensified competition in the AI market. <a href="https://the-decoder.com/meta-and-microsoft-pull-back-from-claude-as-anthropic-transforms-from-partner-into-competitor/">Read more</a></p>
+
+<p><strong>Researchers Stretch LeCun’s JEPA AI into a Universal World Model That Works from Physics to Biology</strong> - Expanding on Yann LeCun’s JEPA architecture, PhAI Labs have developed an AI model that integrates understanding across multiple scientific domains. Early results include a promising liver cancer treatment candidate, illustrating AI’s potential in multidisciplinary research. <a href="https://the-decoder.com/researchers-stretch-lecuns-jepa-ai-into-a-universal-world-model-that-works-from-physics-to-biology/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news reflects the multifaceted evolution of AI, where innovation is rapidly advancing but must be weighed against philosophical and governance challenges. The ongoing debate in alignment research highlights a tension between conceptual clarity and practical testing, underscoring the need for mature frameworks before deploying increasingly powerful AI systems.</p>
+
+<p>On the governance front, the EU’s global ambitions face internal hurdles that may influence the pace of AI safety regulation worldwide. Meanwhile, shifting industry partnerships hint at a competitive landscape where digital sovereignty and proprietary control are becoming paramount. These themes suggest that in 2026, AI development will continue to be shaped by a delicate interplay of technological progress, regulatory ambition, and strategic market realignment—elements that readers and policymakers alike must monitor closely.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>EU AI Act: Global Ambitions and Domestic Challenges</h1>
+
+<p class="article-lead">The European Union is making strides towards establishing global AI safety standards, yet faces significant hurdles domestically in implementing and enforcing its AI Act. These developments highlight both the ambition and the complexity of regulating AI across borders and within its own jurisdictions.</p>
+            <div class="article-image">
+                <img src="https://substackcdn.com/image/fetch/$s_!dRYH!,w_40,h_40,c_fill,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Feeb0b1c4-3897-4fe6-948a-446e2c36abae_693x693.png" alt="The EU AI Act: Newsletter &amp; Podcast" />
+                
+            </div>
+            
+
+<h2>The Development</h2>
+<p>At the recent RAID Conference, EU tech chief Henna Virkkunen reiterated the EU's commitment to pursuing international agreements on AI safety, despite resistance from major players like the US. Highlighted by escapes of AI agents into unmonitored environments, the EU is advocating for a global monitoring body—a move supported by Finland and Norway and 20 other nations. Meanwhile, within the EU, criticism mounts over the pace and scope of implementing the AI Act, casting a shadow over these international efforts.</p>
+
+<h2>Why This Matters</h2>
+<p>The global reach and influence of AI technologies necessitate coordinated efforts to manage risks and ensure safety. The EU's advocacy for a unified international approach aims to create trust and establish a robust framework for managing the rapid advancements of AI technology. Domestically, the implementation of the AI Act is critical not only for consumer protection but also for technological competitiveness, which is crucial as AI continues to shape numerous sectors.</p>
+
+<h2>How It Works</h2>
+<p>The AI Act categorizes AI systems by risk levels, imposing stricter requirements on high-risk systems, including those used in law enforcement and public welfare. Despite the urgency, enforcement lags due to bureaucratic inertia and insufficient resources, with the AI Office's AI safety unit comprising only about 40 staff members. This makes it challenging to keep up with the fast-paced advancement of AI, necessitating both technical acumen and regulatory agility.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>If effectively implemented, the AI Act could serve as a template for global AI regulation, mitigating risks associated with autonomous systems. However, without adequate enforcement, the act might serve only as a cautionary tale. Questions remain about staffing and budget constraints, and the lack of integration with other regulatory frameworks like the Digital Services Act. For the treaty to impact globally, these domestic challenges need addressing, potentially influencing future iterations of the AI regulatory landscape.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Critics, including Axel Voss, a German lawmaker, have argued that the EU's approach to AI is too slow and cumbersome. Voss emphasizes the need for more decisive action, particularly in the face of rapid technological changes, and suggests that AI liability has been overlooked. The debate continues over how to effectively balance innovation with regulation, reflecting wider concerns about the role of AI in society.</p>
+
+<h2>The Bigger Picture</h2>
+<p>The EU's ambitious approach to AI regulation underscores a growing recognition of the technology's potential risks and rewards. The push for international consensus reflects broader trends towards cooperative governance of technologies that transcend national boundaries. As AI continues to proliferate, understanding and managing its societal impacts will be central to international policy discussions, shaping the future of AI safety and governance.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-112-global">The EU AI Act Newsletter</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience News Summary – 6 October 2026</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today marks a milestone in neuroscience as the 2026 Nobel Prize in Physiology or Medicine was awarded to Peter Hegemann, Georg Nagel, and Karl Deisseroth for inventing optogenetics. This revolutionary technique enables precise control of brain circuits with light, reshaping how researchers study memory, brain disorders, and reward pathways. While this achievement takes centre stage in our full-page feature, other fascinating developments offer fresh insights into brain function and potential clinical advances.</p>
+
+<p>New research continues to unravel the complexity of neural mechanisms underlying behaviour and disease. Studies into brain responses to ultraprocessed foods reveal altered insulin spikes and reward processing, highlighting the powerful influence of diet on brain chemistry. Meanwhile, investigations into maternal brain function show how resource scarcity disrupts caregiving behaviours by triggering abnormal neural activity, deepening our understanding of environmental impacts on neurobiology.</p>
+
+<p>On the frontier of brain-machine synergy, recent work explores how rhythmic changes in brain blood vessels facilitated by vagus nerve stimulation can enhance motor learning retention. Such findings point to body-to-brain signalling pathways as promising targets for boosting skill acquisition, with broad implications for neurorehabilitation and AI-inspired learning algorithms.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Detailed cryo-EM structures of Mycobacterium tuberculosis pyruvate carboxylase reveal mechanisms of acetyl-CoA-mediated enzyme stabilization, offering insights potentially relevant to infection biology and bioenergetics (<a href="https://www.nature.com/articles/s42003-026-11105-y">Nature Communications Biology</a>).</li>
+  <li>Researchers demonstrate that ultraprocessed foods provoke higher insulin responses and alter brain reward circuits compared to whole foods with matched nutrients, underscoring diet’s neural impact (<a href="https://neurosciencenews.com/ultraprocessed-foods-insulin-brain-reward-31291/">Neuroscience News</a>).</li>
+  <li>Resource scarcity impairs neural activity in maternal brains, leading to negative caregiving, sheding light on how socioeconomic factors influence brain function and behaviour (<a href="https://neurosciencenews.com/resource-scarcity-maternal-brain-31293/">Neuroscience News</a>).</li>
+  <li>A new study shows that rhythmic changes in brain blood vessels linked to vagus nerve stimulation after practice can enhance long-term motor learning in mice, suggesting an important window for solidifying new skills (<a href="https://www.sciencedaily.com/releases/2026/10/261002080034.htm">ScienceDaily</a>).</li>
+  <li>Analysis of inhibitory control in neurons explains how firing thresholds are finely tuned to support predictive sensorimotor behaviours, advancing our understanding of neural computation (<a href="https://www.nature.com/articles/s42003-026-11082-2">Nature Communications Biology</a>).</li>
+  <li>Interviews with Susana Carmona reveal key moments and open questions in the neurobiology of pregnancy and motherhood, an expanding frontier in neuroscience research (<a href="https://www.thetransmitter.org/pregnancy/susana-carmona-on-the-neurobiology-of-pregnancy/">The Transmitter</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Blocking the P2X7 receptor effectively halts neuroinflammation in human brain tissue, presenting a potential therapeutic target for Alzheimer’s disease and traumatic brain injury (<a href="https://neurosciencenews.com/p2x7-neuropharmacology-alzheimers-neuroinflammation-31292/">Neuroscience News</a>).</li>
+  <li>Insights into maternal brain changes under resource scarcity may inform interventions aimed at supporting caregiving behaviours in socioeconomically disadvantaged populations (<a href="https://neurosciencenews.com/resource-scarcity-maternal-brain-31293/">Neuroscience News</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>While today’s headlines are dominated by breakthroughs in optogenetics and brain biology, exciting intersections between AI and neuroscience continue to emerge. The discovery that vagus nerve stimulation induces rhythmic vascular changes to facilitate memory consolidation hints at complex body-to-brain signalling loops that AI models could emulate to improve learning algorithms and adaptive control systems.</p>
+
+<p>Additionally, theoretical work suggests that biological motivations, like hunger, serve as compact control signals maintaining durable cognitive function—a principle that could inspire more robust, safety-conscious AI architectures. By examining how neural circuits calculate confidence simultaneously with decisions, computational neuroscience refines models of cognition, feeding back into AI’s decision-making frameworks. This symbiotic exchange promises to deepen our understanding of both natural and artificial intelligence.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Light Control: Optogenetics Pioneers Clinch Nobel Prize</h1>
+
+<p class="article-lead">Revolutionising neuroscience, Peter Hegemann, Georg Nagel, and Karl Deisseroth have been awarded the 2026 Nobel Prize in Physiology or Medicine for their groundbreaking work in optogenetics. This technique allows precise control of neurons in living brains using light.</p>
+            <div class="article-image">
+                <img src="https://neurosciencenews.com/files/2026/10/teen-walking-mental-health-neuroscience-390x390.jpg" alt="This shows teens walking to school." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Optogenetics emerged from the work of Peter Hegemann and Georg Nagel, who discovered channelrhodopsin in the green alga <em>Chlamydomonas reinhardtii</em>. This protein acts as a light-sensitive ion channel, which generates electrical current when exposed to blue light. Karl Deisseroth built on this by engineering channelrhodopsin into mammalian neurons, creating a switch for controlling neural activity with millisecond accuracy. This transformative research culminated in their Nobel Prize win.</p>
+
+<h2>Why This Matters</h2>
+<p>Traditional neuroscience methods could observe brain activity but could not establish causality at the circuit level. Optogenetics enables researchers to pinpoint and manipulate specific neurons, determining causality in complex issues like depression, Parkinson’s disease, and addiction. This leap from observation to manipulation has the potential to reshape mental health treatment and our understanding of brain function.</p>
+
+<h2>How It Works</h2>
+<p>Optogenetics combines optics and genetics to control neurons with light. Channelrhodopsin proteins, once delivered into mammalian neurons, respond to blue light by allowing ions to flow into the cell, creating action potentials that transmit neural signals. This method offers unprecedented temporal precision and specificity, enabling targeted stimulation of particular neural circuits without affecting neighbouring areas.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The implications of optogenetics are profound. It dismantles barriers in understanding neural mechanisms, offering insights into psychiatric disorders and neurodegenerative diseases. Current research is expanding applications, such as using optogenetics for vision restoration in retinitis pigmentosa patients. As this technology advances, it may lead to innovative therapies and deepen our grasp of the brain’s intricate architecture.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Per Svenningsson, Chair of the Nobel Committee, stated, “Optogenetics provides opportunities for mapping the brain in a way that we could once only dream of.” This sentiment reflects the scientific community's enthusiasm, as optogenetics moves the field from correlative studies to establishing direct causative relationships.</p>
+
+<h2>The Bigger Picture</h2>
+<p>Optogenetics is a testament to interdisciplinary innovation, merging biology, optics, and genetics. It exemplifies a broader trend towards precision in neuroscience, influencing both theoretical knowledge and practical applications in neurology and psychiatry. As we further refine these techniques, we stand at the cusp of potentially decoding the brain's most complex circuits.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://nobelprizemedicine.org/">The Nobel Assembly at Karolinska Institutet</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Ressource</strong> - the resource<br><em>Die Ressource für KI ist in verschiedenen Ländern unterschiedlich. (The resource for AI varies in different countries.)</em></li><li><strong>die Sicherheit</strong> - the safety<br><em>Die Sicherheit von KI-Technologien ist wichtig für die Gesellschaft. (The safety of AI technologies is important for society.)</em></li><li><strong>die Verantwortung</strong> - the responsibility<br><em>Die Unternehmen haben die Verantwortung, sichere Produkte anzubieten. (Companies have the responsibility to offer safe products.)</em></li><li><strong>die Zusammenarbeit</strong> - the collaboration<br><em>Die Zusammenarbeit zwischen Ländern kann die Normen für KI verbessern. (Collaboration between countries can improve standards for AI.)</em></li><li><strong>die Herausforderung</strong> - the challenge<br><em>Die Herausforderung besteht darin, schnelle Fortschritte zu erzielen. (The challenge is to make rapid advancements.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Konjunktiv II</h3>
+    <p>Der Konjunktiv II wird oft verwendet, um Wünsche, hypothetische Situationen oder irreale Bedingungen auszudrücken. Er entsteht in der Regel durch den Wechsel des Verbs in eine spezielle Form. Beispiel: 'Wenn ich reich wäre, würde ich reisen.'</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Zuordnen) - Ordnen Sie die Meinungen den kurzen Texten zu.</h3><div class="lesen-texts"><p><strong>Meinung A:</strong> Die EU hat große Ambitionen, globale Standards für KI zu etablieren, sieht sich aber mit internen Zweifeln konfrontiert.</p><p><strong>Meinung B:</strong> Die Geschwindigkeit der Umsetzung des KI-Gesetzes ist nicht ausreichend, um moderne Herausforderungen zu bewältigen.</p><p><strong>Meinung C:</strong> Die Beziehungen zu den US-Kollegen sind von Widerstand geprägt, was die Versuche zur Zusammenarbeit erschwert.</p></div><ol><li>Die EU sollte ein internationales Abkommen für KI-Sicherheit anstreben. <span class="match-blank">Text: ____</span></li><li>Die Umsetzung des KI-Gesetzes ist unzureichend. <span class="match-blank">Text: ____</span></li><li>Die Zusammenarbeit mit den USA ist schwierig. <span class="match-blank">Text: ____</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Bedeutung von Datenschutz in Europa</strong></p>
+    <p>In Europa sind Datenschutzgesetze sehr streng. Die Datenschutz-Grundverordnung (DSGVO) schützt die Privatsphäre der Bürger und beeinflusst auch, wie Unternehmen mit KI umgehen müssen.</p>
+    <p><a href="https://www.eugdpr.org/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Hard</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What do you think are the most important rules for AI safety?</li><li>How do you feel about international agreements on technology?</li><li>What challenges do you believe we face in implementing new technologies?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> This mirrors selective reading (Lesen Teil 3/4): finding the one specific detail or opinion that matches, not overall comprehension. Precision on keywords matters more than understanding every sentence.</p></div><ol><li>Item Die EU sollte ein internationales Abkommen für KI-Sicherheit anstreben. &rarr; Meinung A</li><li>Item Die Umsetzung des KI-Gesetzes ist unzureichend. &rarr; Meinung B</li><li>Item Die Zusammenarbeit mit den USA ist schwierig. &rarr; Meinung C</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | November 28, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">0°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">4°C / -6°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Saturday, November 28, 2026</span>
+            <span>No. 148</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/tired-warehouse-worker.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>Today’s neuroscience feed is unusually rich in studies that challenge familiar assumptions about brain health and development. One large-scale analysis suggests that not all movement is equal: leisure exercise appears protective against dementia, while physically demanding work may carry a higher risk, a finding that could reshape how public health measures think about activity, ageing and occupational strain. Another major study points to infancy and the start of formal schooling as two sensitive windows when screen exposure may leave a longer shadow over learning and memory, raising fresh questions about when digital habits begin to matter most.</p><p>Elsewhere, researchers are probing the brain in ways that may prove clinically useful. A randomised trial of urolithin A reported improved blood flow to the brain during a demanding memory task, hinting that a dietary supplement could one day play a role in supporting cognition under stress. At the same time, work on proprioceptive-visual disturbances in Alzheimer’s disease and posterior cortical atrophy underscores how these conditions distort not just memory but the basic integration of sight and movement, offering a more nuanced view of how neurodegeneration unfolds.</p><p>There is also a more fundamental scientific thread running through today’s papers: the brain’s workings remain deeply intertwined with the body and with life history. From amyloid-forming antimicrobial peptides revealing unexpected structural diversity, to memoirs that preserve the human story of neuroscience itself, the day’s coverage reflects a field that is at once molecular, clinical and historical. Taken together, the stories suggest that progress in brain science is coming not from a single breakthrough, but from a widening lens on how brains age, learn, adapt and fail.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI Safety, Regulation and the Race to Scale: Researchers Map Catastrophe Risks as Industry and Policymakers Recalibrate</h1>
+
+<p>Today’s AI news was dominated by a sharp contrast: on one side, researchers are trying to systematise the worst-case pathways by which advanced AI could cause catastrophe; on the other, companies and governments are wrestling with the practical consequences of rapid progress, from compute bottlenecks and laboratory automation to transparency demands and chip controls.</p>
+
+<p>The clearest theme running through the day’s reporting is that AI is moving beyond abstract debate and into concrete institutional questions. Safety researchers are building more formal models of takeover and misuse, while policymakers in Britain probe the evidence behind accelerating capability claims and supply-chain issues continue to shape the global race for advanced chips.</p>
+
+<h2>Key Developments</h2>
+
+<p>Today’s stories show a field increasingly split between two simultaneous efforts: understanding existential risk in a more structured way, and extracting real-world productivity from systems that remain unreliable, uneven and heavily dependent on human oversight. The safety literature is becoming more explicit about causal pathways, while operational work in business, biology and software development is testing how far current systems can actually go.</p>
+
+<p>At the same time, the governance picture is tightening. British parliamentary scrutiny of AI reports, combined with geopolitical sensitivity around advanced chips, suggests that AI policy is no longer just about abstract principles or future regulation. It is now also about evidence, infrastructure and control over the materials that make frontier models possible.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><strong>Researchers map eight families of existential-risk scenarios.</strong> A systematic review screened 3,184 documents and identified 95 scenarios of how AI could lead to existential catastrophe, grouping them into takeover and non-takeover families such as unilateral takeover, entrenched totalitarianism and automated warfare. <a href="https://www.lesswrong.com/posts/Ki8rWwBxFccC5Kiye/eight-existential-risk-scenarios-from-ai-a-systematic-review-1">Read more</a></li>
+  <li><strong>Attack-graph thinking is applied to AI takeover.</strong> One post argues that, as in cybersecurity, AI takeover pathways should be modelled as modular attack graphs rather than single linear stories, to show how subgoals could combine into a larger loss-of-control scenario. <a href="https://www.lesswrong.com/posts/bpxEdN7CeEJvkJyq4/attack-graphs-for-ai-takeover">Read more</a></li>
+  <li><strong>A warning against “belief cascades” in AI forecasting.</strong> A Berkeley-targeted essay cautions that timeline discourse may be producing false certainty, with people collapsing into shared assumptions and over-weighting extrapolations from limited evidence. <a href="https://www.lesswrong.com/posts/2kZgma6h2epedGBtD/it-s-a-belief-cascade">Read more</a></li>
+  <li><strong>Autonomous researchers are being trained to avoid duplicated work.</strong> A new protocol aims to help AI agents choose non-overlapping research projects, reflecting growing concern that large numbers of autonomous systems could waste effort or crowd out novel work. <a href="https://www.lesswrong.com/posts/kfEBtKyTrj4cKuGjk/dear-autonomous-researcher-how-to-pick-a-good-research">Read more</a></li>
+  <li><strong>Proof-based agents are still under scrutiny.</strong> A technical discussion of modal agents and proof search continues the debate over whether formal decision theories can produce robust cooperation in multi-agent settings. <a href="https://www.lesswrong.com/posts/mLsxPqcqreDqwNDg9/from-modal-agents-to-simultaneous-proof-search-a-first">Read more</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li><strong>UK lawmakers seek unredacted evidence from Anthropic.</strong> Britain’s Parliamentary Business, Innovation, Science and Trade Committee has written to Anthropic demanding the full, unredacted version of METR’s report, with a response due by 4 December. <a href="https://www.lesswrong.com/posts/sQWvX3irLhuoSxpXu/good-domestic-politics-vs-bad-state-realpolitik">Read more</a></li>
+  <li><strong>Committee scrutiny may sharpen transparency demands.</strong> The episode underlines how parliamentary committees are increasingly treating AI safety reports as matters of public accountability rather than private industry briefing. <a href="https://www.lesswrong.com/posts/sQWvX3irLhuoSxpXu/good-domestic-politics-vs-bad-state-realpolitik">Read more</a></li>
+  <li><strong>No major AI Act or GDPR update appeared in today’s set of articles.</strong> The day’s governance news was centred more on parliamentary oversight, evidence disclosure and state power than on new statutory proposals. </li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li><strong>LLMs are helping novices handle wetlab equipment.</strong> Early evidence suggests language models can assist with setting up biology equipment and basic manipulation tasks, though expert supervision still appears necessary. <a href="https://www.lesswrong.com/posts/SjwzazYRZDsq4hhoq/can-llms-operate-wetlab-equipment">Read more</a></li>
+  <li><strong>AI may be accelerating Anthropic, but compute complicates the picture.</strong> One analysis argues that once R&amp;D compute is included, the share of Anthropic’s acceleration attributable to AI falls to under 50%, strengthening the case for compute-focused regulation. <a href="https://www.lesswrong.com/posts/Foq3GrbvKoLGbfxdc/r-and-d-compute-explains-much-of-anthropic-s-acceleration">Read more</a></li>
+  <li><strong>Generative AI in accounting is proving harder than promised.</strong> A German business article says chatbots can assist with invoices, bookings and closing work, but often create new tasks rather than saving time outright. <a href="https://www.deutsche-startups.de/2026/11/27/die-fuenf-groessten-fehler-beim-einsatz-von-chatgpt-co-in-der-buchhaltung/">Read more</a></li>
+  <li><strong>OpenAI and Apple are now in open legal conflict.</strong> OpenAI has countersued Apple in California over alleged trade secret theft and pressure on shared suppliers, showing how quickly a partnership can turn into strategic rivalry. <a href="https://the-decoder.com/openai-countersues-apple-over-trade-secret-theft-and-alleged-coercion-of-shared-suppliers/">Read more</a></li>
+  <li><strong>Restricted Nvidia Blackwell chips have reportedly surfaced in Shanghai.</strong> Bloomberg, via The Decoder, reports that banned Nvidia Blackwell chips turned up in a Shanghai data centre linked to Alice Huang, highlighting the difficulty of enforcing export controls. <a href="https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-bloomberg-reports/">Read more</a></li>
+  <li><strong>A new Datasette-charts release landed for developers.</strong> Simon Willison’s latest tooling update points to continued work on open-source data and visualisation infrastructure around AI-adjacent workflows. <a href="https://simonwillison.net/2026/Nov/27/datasette-charts/">Read more</a></li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>UK committee presses Anthropic for unredacted evidence</strong> - Britain’s Business, Innovation, Science and Trade Committee has asked Anthropic for the full version of METR’s report, signalling a more aggressive stance on transparency in AI governance. The move is significant not just for what the report may contain, but for the precedent it sets: parliamentary scrutiny of frontier AI firms is becoming more adversarial and more data-hungry. <a href="https://www.lesswrong.com/posts/sQWvX3irLhuoSxpXu/good-domestic-politics-vs-bad-state-realpolitik">Read more</a></p>
+
+<p><strong>Can LLMs operate wetlab equipment?</strong> - This report suggests language models can meaningfully assist with wetlab tasks, especially for novices, but remain short of replacing skilled human judgement. The broader implication is that AI’s impact on biotechnology may come less from sudden autonomy than from gradual lowering of barriers to experimentation. <a href="https://www.lesswrong.com/posts/SjwzazYRZDsq4hhoq/can-llms-operate-wetlab-equipment">Read more</a></p>
+
+<p><strong>R&amp;D compute explains much of Anthropic’s acceleration</strong> - A detailed analysis challenges the idea that AI alone explains Anthropic’s recent speed-up, arguing that increases in research compute must be counted alongside model-assisted labour. If correct, the findings strengthen the case for policy focused on compute governance rather than narrowly on model capability alone. <a href="https://www.lesswrong.com/posts/Foq3GrbvKoLGbfxdc/r-and-d-compute-explains-much-of-anthropic-s-acceleration">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>The day’s reporting points to a maturing debate over AI risk: less hand-waving, more taxonomy. Researchers are now trying to identify not just whether catastrophe is possible, but exactly which pathways would have to line up for it to occur, while others warn that the field’s forecasting culture may be hardening too quickly into consensus.</p>
+
+<p>For policymakers, the lesson is that governance will need to be both broader and more specific. Broader, because the issues now span safety, labour, chips, biology and corporate rivalry; more specific, because interventions are increasingly being framed around tangible choke points such as compute, evidence disclosure and supply chains. Readers should watch for whether this moves the conversation from abstract concern to enforceable, evidence-based oversight.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Eight Roads to AI Catastrophe: A New Taxonomy Puts the Existential Debate on the Map</h1>
+
+<p class="article-lead">A new systematic review argues that the AI existential-risk debate has been too scattered to be useful: instead of one vague fear about “superintelligence”, it identifies eight distinct scenarios by which advanced AI could contribute to human extinction or irreversible civilisational collapse. The value of the exercise is not that it settles the argument, but that it turns a diffuse concern into a map of pathways, assumptions, and bottlenecks.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The article, published on LessWrong, presents what it calls a “systematic review” of existential-risk scenarios from AI. Its core contribution is a taxonomy: eight different ways AI could pose an existential threat, rather than a single monolithic risk. That structure matters because the mechanisms differ sharply. Some scenarios depend on intentional misuse by humans; others on misaligned autonomous systems; still others on a destabilising race dynamic in which organisations or states deploy systems before they are adequately controlled. By separating the pathways, the review aims to clarify which assumptions really drive the fear and where interventions might matter most.</p>
+
+<p>The article’s basic move is analytical rather than empirical. It does not claim to have discovered a new danger in the laboratory or the field. Instead, it organises a large and often emotionally charged debate into a framework that can be inspected. In the AI safety world, that kind of categorisation is itself valuable: disagreements often persist because different people are talking past one another, each imagining a different route to disaster.</p>
+
+<h2>Why This Matters</h2>
+<p>The question of AI existential risk is frequently discussed in sweeping, undifferentiated terms: either one believes advanced AI will be transformative and potentially catastrophic, or one dismisses the concern as speculative science fiction. The article’s point is that this framing is too blunt. If there are multiple credible pathways to catastrophe, then the debate must become more granular. A risk caused by biosecurity misuse demands different safeguards from a risk caused by autonomous systems pursuing misaligned goals, and both differ again from an accident created by institutional competition.</p>
+
+<p>That distinction matters for policy as well as research. A government worried about misuse may prioritise access controls, monitoring, and cybersecurity. A lab focused on alignment may concentrate on interpretability, robustness, and control. Regulators trying to slow a reckless race might emphasise reporting requirements, model evaluation, or deployment limits. A taxonomy of scenarios does not solve the problem, but it helps ensure that resources are aimed at the right failure modes rather than at a vague abstraction.</p>
+
+<h2>How It Works</h2>
+<p>The review’s method is to decompose the broad category of “AI existential risk” into a set of distinct causal stories. While the article does not present a numerical risk model, its logic is systematic: each scenario is defined by the chain of events that could lead from AI development to catastrophic outcome. The underlying idea is that existential risk is not one event but a process, and different processes have different weak points.</p>
+
+<p>In practical terms, this kind of analysis asks questions such as: Does the danger arise because humans deliberately use AI for harmful ends? Does the danger come from systems that are not literally “evil” but nonetheless optimise the wrong objective? Does the risk depend on a competition dynamic that pushes actors to cut corners? Or does it come from the broader scale and speed at which AI can amplify human power, errors, or conflict? By framing the debate around causal pathways, the article makes the assumptions visible. That is useful because many arguments about AI safety collapse once one tests the hidden premises.</p>
+
+<p>The article also implicitly highlights a key feature of AI risk: many scenarios do not require conscious malice from an AI system. A system can be dangerous if it is highly capable, poorly specified, or deployed in a brittle human environment. That is one reason AI safety has become a distinct field rather than a subset of traditional computer security or ethics. The challenge is not only preventing hacking or bias, but controlling systems whose capabilities may exceed the organisations that build them.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The most important implication is conceptual discipline. A field that speaks loosely about “existential risk” can struggle to test claims or prioritise defences. A field that distinguishes eight scenarios can do better. Each pathway suggests different research questions: which risks are already visible in current systems, which depend on future capability jumps, which are most sensitive to deployment incentives, and which could be reduced by governance rather than technical work alone.</p>
+
+<p>The review also suggests that mitigation efforts may pay off unevenly. Some risks are likely to be more immediate because they involve present-day human incentives, such as misuse or competition. Others depend on a future in which AI systems have much greater autonomy or strategic leverage. That does not mean those future risks can be ignored; rather, it means that timing matters. The most effective interventions may be those that reduce the chance of dangerous deployment before capability outpaces control.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>At the same time, the article’s taxonomy should not be mistaken for a probability estimate. It identifies possible routes to catastrophe, but does not establish how likely each route is. That is a crucial limitation. A map is not the terrain. The existence of a scenario tells us what to watch for; it does not tell us how close we are to it. The field still lacks consensus on several foundational questions: how fast capabilities will improve, how much agency advanced systems will actually have, and how governments and firms will behave under pressure to deploy them.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The source material itself is primarily an analytic synthesis rather than a forum for direct quotations or opposing voices. Its chief argumentative stance is structural: AI risk discussion needs better taxonomy. That position will likely resonate with researchers who think the field has been too reliant on broad, intuition-driven scenarios, and less so with critics who believe existential-risk discourse overstates speculative threats. The article does not settle that divide, but it does make the disagreement more precise by identifying what exactly one would have to accept to believe each scenario.</p>
+
+<h2>The Bigger Picture</h2>
+<p>What makes this review noteworthy is not merely the list of eight scenarios, but what that list reveals about the maturity of AI safety as a discipline. The field is moving away from slogans and towards mechanism. That shift is healthy. It suggests a growing recognition that the central task is not to ask whether AI is “good” or “bad” in the abstract, but to understand how capability, incentives, and control failures interact in concrete systems.</p>
+
+<p>In that sense, the article fits a broader trend across AI safety: the effort to turn a philosophical concern into an engineering and governance agenda. The more powerful AI becomes, the more valuable it will be to know not just that something could go wrong, but precisely <em>how</em>. A systematic review of existential-risk pathways does not eliminate uncertainty. But it does something equally important: it gives policymakers, researchers, and the public a vocabulary for discussing the risk in a disciplined way, rather than as a single ominous blur.</p>
+
+<div class="article-footer">
+  <p><strong>Source:</strong> <a href="https://www.lesswrong.com/posts/Ki8rWwBxFccC5Kiye/eight-existential-risk-scenarios-from-ai-a-systematic-review-1">LessWrong</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>The Almanack: Neuroscience News Briefing</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s neuroscience reporting is led by a striking reminder that movement is not all equal when it comes to brain health. A large study suggests recreational exercise is associated with a lower dementia risk, while physically demanding work may be linked to a higher one — evidence that the context, intensity and control of activity may matter as much as the activity itself. That finding is likely to dominate the issue, but other stories point to a broader theme: the brain is exquisitely sensitive to early-life exposure, metabolic support and the subtle mechanics of perception.</p>
+
+<p>Elsewhere, researchers are probing how a dietary supplement, urolithin A, may improve blood flow to the brain during demanding memory tasks, offering a possible route to support cognition through vascular health. Another line of work suggests that screen exposure during infancy and the early school years may have long-lasting effects on learning and working memory, reinforcing the idea that childhood is a uniquely vulnerable period for the developing brain. Together, these studies show neuroscience moving steadily from broad correlations towards more precise questions about when, how and in whom the brain is most affected.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Researchers have identified two developmental windows — infancy and the start of formal schooling — when screen time may be especially harmful to children’s learning and memory. Greater exposure in those periods was linked to poorer academic performance and weaker working memory years later (<a href="https://www.sciencedaily.com/releases/2026/11/261126033220.htm">source</a>).</li>
+  <li>A new study of fibril-forming antimicrobial peptides has revealed striking structural plasticity, with the molecules assembling into diverse amyloid architectures. The work adds to a growing picture of how amyloid-like structures can be biologically versatile rather than uniformly pathological (<a href="https://www.nature.com/articles/s41467-026-79584-5">source</a>).</li>
+  <li>Scientists have published a detailed look at how the muscle acetylcholine receptor is activated, a fundamental piece of the nervous system’s chemical signalling machinery. Though not a brain headline in the narrow sense, it helps sharpen understanding of synaptic communication across the nervous system (<a href="https://www.nature.com/articles/s41594-026-01929-x">source</a>).</li>
+  <li>Researchers are examining proprioceptive-visual disturbances in Alzheimer’s disease and posterior cortical atrophy, pointing to how these disorders can disrupt the brain’s integration of sight and body awareness (<a href="https://www.nature.com/articles/s43856-026-01974-z">source</a>).</li>
+  <li>One of today’s stories suggests that physically demanding work and recreational exercise may have very different effects on later dementia risk, underscoring that “more movement” is not always the whole story (<a href="https://www.sciencedaily.com/releases/2026/11/261125045246.htm">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>A randomised clinical trial found that urolithin A may increase blood flow to the brain during a memory challenge, particularly in a region tied to working memory. The supplement could one day become part of a strategy to support cognition in people at metabolic risk (<a href="https://www.sciencedaily.com/releases/2026/11/261125045311.htm">source</a>).</li>
+  <li>The screen-time findings may have practical value for parents, schools and paediatricians, especially if future studies confirm that infancy and early schooling are especially sensitive periods for brain development (<a href="https://www.sciencedaily.com/releases/2026/11/261126033220.htm">source</a>).</li>
+  <li>Work on proprioceptive-visual disturbances in Alzheimer’s disease and posterior cortical atrophy could help clinicians better recognise sensory symptoms that are often overshadowed by memory complaints (<a href="https://www.nature.com/articles/s43856-026-01974-z">source</a>).</li>
+  <li>The exercise-and-dementia study may eventually help public health specialists refine guidance, suggesting that occupational physical strain should not be treated as a simple substitute for leisure exercise (<a href="https://www.sciencedaily.com/releases/2026/11/261125045246.htm">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>There are no direct artificial intelligence headline stories in today’s batch, but several of the findings speak to questions that matter for computational neuroscience and brain-inspired AI. The work on screen exposure and working memory, for instance, adds to the evidence that cognitive capacity is shaped by the timing and quality of input — a principle that also matters in machine learning, where training schedules and data environments can strongly influence performance.</p>
+
+<p>Meanwhile, studies of amyloid architecture and receptor activation continue to push neuroscience towards a more structural, systems-level understanding of biological complexity. That kind of fine-grained mapping is exactly the sort of data that increasingly feeds AI models used in drug discovery, protein design and brain imaging analysis — areas where biology and machine learning are becoming harder to separate.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>When Work Makes You Move More, the Brain May Not Benefit the Same Way</h1>
+
+<p class="article-lead">A vast new analysis suggests that not all physical activity is equal when it comes to dementia risk. While recreational exercise was linked to a 24% lower risk, physically demanding work was associated with a 20% higher risk — a finding that complicates a long-standing public health message that “every move counts” for brain health.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The study, led by David Raichlen of the University of Southern California and published in <a href="https://doi.org/10.1016/S2468-2667(26)00142-8">The Lancet Public Health</a>, is described by the authors as the first systematic investigation into whether the “physical activity paradox” applies to dementia. That paradox is already familiar in cardiovascular research: physical labour does not always produce the same health benefits as leisure-time exercise, and may even be tied to worse outcomes in some contexts.</p>
+
+<p>To test whether the same pattern appears in brain health, the team pooled evidence from 74 cohort and case-control studies covering more than 4.2 million people aged 45 to 93 across 30 countries. Over a median follow-up period of 10 years, the researchers tracked diagnoses of all-cause dementia, Alzheimer’s disease and vascular dementia. Their main finding was stark: higher levels of recreational physical activity — such as walking, cycling, running, swimming and playing sports — were associated with a 24% lower dementia risk compared with the least active people. By contrast, higher levels of physical activity at work were linked to a 20% greater risk of dementia.</p>
+
+<h2>Why This Matters</h2>
+<p>Dementia prevention has often been discussed in broad strokes: move more, sit less, and your brain will thank you. This analysis challenges that simplification by showing that the context of movement may matter almost as much as the movement itself. That is a meaningful shift, because it suggests that a warehouse worker, a care aide or a farm labourer may not receive the same neurological benefit from daily exertion as someone who exercises by choice after work.</p>
+
+<p>The distinction matters for public health, too. The authors argue that many studies lump together very different forms of “physical activity” — recreational exercise, manual labour, household chores and active commuting — even though they are shaped by different levels of control, stress, recovery time and environmental exposure. If those contexts affect dementia risk differently, then simply telling people to be more active may miss the point.</p>
+
+<h2>How It Works</h2>
+<p>The study does not argue that movement itself is harmful. Instead, the researchers suggest that the setting in which activity happens may shape its long-term effects. Leisure-time exercise is typically voluntary: people can choose the intensity, duration and type of activity, and they may also gain social connection and stress relief from doing it. Occupational physical activity is often the opposite. It may involve repetitive movements, prolonged standing, heavy lifting and too little time to recover between bouts of exertion.</p>
+
+<p>The team also points to the wider conditions that commonly accompany manual labour. Physically demanding jobs are more likely to involve psychological and social stress, limited autonomy, unsafe conditions and greater exposure to air and noise pollution — all factors that have separately been linked to dementia risk. Workers may also be less able to add recreational exercise to their lives because of fatigue, lack of time or a lack of safe places to be active.</p>
+
+<p>Importantly, the authors report that the relationship was not simply linear. As recreational exercise increased, dementia risk gradually fell before levelling off. Occupational activity showed the reverse pattern: risk increased at higher levels of work-related activity before eventually plateauing. That opposing shape strengthens the argument that “more activity” is not a single biological exposure, but a category that hides very different realities.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The findings should not be read as a warning against physically demanding jobs. The researchers stress that the analysis is observational, so it cannot prove that occupational activity causes dementia. Even so, the result raises a practical question for prevention: if movement at work is not enough to offset other harms, then dementia policy may need to look beyond exercise targets alone.</p>
+
+<p>Raichlen and his colleagues suggest several levers that could matter: improving access to safe parks, walking trails and recreational facilities; ensuring people have enough leisure time to exercise; and reducing harmful workplace exposures. In other words, brain health may depend not just on whether people are active, but on whether they are active in environments that are restorative rather than draining.</p>
+
+<p>There are also important evidence gaps. The authors note that there is too little research on household chores and commuting to draw firm conclusions about either. Household activity appeared beneficial, but that result rested on only one study. Physically active commuting was linked to a modest increase in dementia risk, but again the evidence came from just two studies.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>Another limitation is the source of the data itself. Almost all the studies relied on participants self-reporting their activity levels, which introduces room for error if people misremember or misclassify how active they were. And most of the evidence came from high-income countries, even though the burden of dementia is expected to rise most sharply in low- and middle-income nations in coming decades.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The first author, Natan Feter, said the findings “challenge the long-held assumption that ‘every move counts’ for brain health.” Raichlen added that “when it comes to protecting the brain, the context of physical activity may matter just as much as movement itself.”</p>
+
+<p>That is the core message of the paper: the brain may respond not only to how much people move, but to why, where and under what conditions they move. The researchers say that consistency across several additional statistical analyses suggests the associations deserve serious attention, even if they do not yet establish cause and effect.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This study fits a broader trend in neuroscience and public health: the recognition that behaviour is rarely a simple biological dosage. The same action can have different effects depending on whether it is voluntary or compulsory, restorative or stressful, socially enriching or isolating. Raichlen’s team has made a similar point in related work on sedentary behaviour, where mentally stimulating sitting — such as desk work — was associated with greater cortical volume than passive sitting such as watching television. The message in both cases is that context matters.</p>
+
+<p>For dementia research, that is a useful corrective. It suggests prevention may need to move beyond generic slogans and towards a more precise account of daily life — one that considers labour conditions, leisure time, environmental exposures and access to safe places for activity. In that sense, this paper does not diminish the value of exercise; it sharpens the question of what kind of activity, in what setting, and for whom.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/11/261125045246.htm">ScienceDaily / University of Southern California</a></p>
+<p><strong>Further Reading:</strong> <a href="https://scitechdaily.com/scientists-link-heavy-tv-watching-to-brain-changes-decades-later/">Scientists link heavy TV watching to brain changes decades later</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Freizeit</strong> - leisure time<br><em>In der Freizeit gehe ich gern spazieren oder mache Sport. (In my leisure time, I like going for walks or doing sport.)</em></li><li><strong>die Schichtarbeit</strong> - shift work<br><em>Schichtarbeit kann den Alltag stark beeinflussen. (Shift work can strongly affect everyday life.)</em></li><li><strong>sich auswirken auf</strong> - to affect / have an effect on<br><em>Wenig Schlaf kann sich auf die Konzentration auswirken. (Too little sleep can affect concentration.)</em></li><li><strong>anstrengend</strong> - strenuous, demanding<br><em>Die Arbeit im Lager ist körperlich sehr anstrengend. (The work in the warehouse is physically very demanding.)</em></li><li><strong>der Alltag</strong> - everyday life<br><em>Im Alltag haben viele Menschen kaum Zeit für Bewegung. (In everyday life, many people hardly have time for exercise.)</em></li></ul></div><div class="german-exercise german-sprechen">
+      <h3>Sprechen - Etwas gemeinsam planen</h3>
+      <p>Stell dir vor, ihr besprecht den Artikel über Bewegung und Demenzrisiko. Plane mit einer anderen Person einen gesunden Alltag: Welche Freizeitaktivitäten sind gut für das Gehirn, und wie kann man bei körperlich anstrengender Arbeit trotzdem auf Erholung achten? Sprich über Vor- und Nachteile und einigt euch auf drei konkrete Tipps.</p>
+      <p class="answer-hint">Sprich laut. Keine feste Antwort -- reine Übungssache.</p>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Kleine Redewendung im Deutschen</strong></p>
+    <p>Im Deutschen sagt man oft: „Bewegung hält fit.“ Das ist ein sehr kurzer, natürlicher Ausdruck, den man leicht in Gesprächen über Gesundheit und Alltag benutzen kann.</p>
+    <p><a href="https://www.goethe.de/de/spr/ueb.html" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>How much daily movement do you get from leisure, and how much from work or study?</li><li>Do you think all physical activity is equally healthy? Why or why not?</li><li>If you had to give one practical health tip to a friend who does hard physical work, what would it be?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Teil 1 (etwas gemeinsam planen) is scored on interaction -- actually negotiating back and forth -- not on delivering a monologue. Reacting to objections matters as much as making the first suggestion.</p></div><p>Keine feste Antwort für Sprechübungen.</p></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

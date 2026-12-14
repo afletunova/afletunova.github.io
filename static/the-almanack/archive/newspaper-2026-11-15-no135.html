@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | November 15, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">☼</span>
+                    <span class="weather-temp">2°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Clear</div>
+                <div class="weather-details">6°C / -4°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Sunday, November 15, 2026</span>
+            <span>No. 135</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/alzheimers-brain-atrophy.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>Today’s neuroscience feed is led by a potentially important Alzheimer’s breakthrough: Johns Hopkins researchers report that two memory- and emotion-related brain regions may begin shrinking years before the hippocampus, suggesting a window for diagnosis far earlier than the point at which memory loss becomes obvious. A second Alzheimer’s story from Stanford points in a related direction, describing hidden brain-activity patterns that may predict risk years before symptoms and perhaps reveal why some brains age more gracefully than others.</p><p>Beyond dementia, the most striking neural finding is more fundamental: a Nature paper on volitional stopping suggests that the brain may signal the decision to stop through a brief beta oscillation in motor cortex, sharpening a long-running debate about how voluntary control is encoded in neural activity. Another study takes a more everyday tack, linking regular daily routines with less pain and depression in older adults, a reminder that brain health is shaped not only by disease mechanisms but by behaviour, sleep, and rhythm.</p><p>On the AI and technology front, there are no dedicated AI-tagged articles in today’s feed, but the broader pattern is clear: the most consequential work is moving towards earlier detection, better prediction, and mechanisms that can be translated into practical tools. Whether the subject is Alzheimer’s, decision-making, or mood, today’s stories all point to the same question — how much can we learn about the brain before symptoms tell us something is wrong?</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Model Race Heats Up as Safety Debates and Regulation Momentum Converge</h1>
+
+<p>Today’s AI news was dominated by a familiar but increasingly consequential pattern: rapid model progress, rising costs, and a growing unease about what frontier systems may mean for safety, governance, and commercial strategy. Google’s Gemini 4 Carbon has taken the lead on the MathArena benchmark, edging past OpenAI’s GPT-6.1 Sol, while Anthropic’s latest model work continues to attract attention for both technical performance and price.</p>
+
+<p>Yet the day’s headlines were not just about benchmark bragging rights. Across the AI safety community, writers debated alignment difficulty, incident response, digital security, and public protest, underscoring how quickly concern is moving from abstract theory to practical policy questions. Meanwhile, Anthropic’s chief executive acknowledged major uncertainty in the company’s outlook days before a potentially record-setting IPO, a reminder that the economics of frontier AI remain as volatile as the technology itself.</p>
+
+<h2>Key Developments</h2>
+
+<p>The strongest theme today is the widening gap between capability gains and the costs, risks, and operational complexity that accompany them. On one side are frontier models pushing benchmark ceilings higher; on the other are researchers and commentators asking whether the field is adequately prepared for misuse, misalignment, and the scale of investment now required to stay competitive.</p>
+
+<p>There is also a clear shift from technical optimism to institutional seriousness. Posts on AI safety, digital security, and public regulation suggest that the conversation is moving beyond model demos and towards the infrastructure needed to govern deployment, detect failures, and reduce harm. Even the more technical stories — from prompting guidance to compute multipliers — point to a sector still searching for stable norms.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/JbJXu3LzN7RxmnFpG/visualizing-the-difficulty-of-ai-alignment">Visualizing the Difficulty of AI Alignment</a> – A long-form LessWrong post tries to map the alignment debate onto a landscape of competing views, reflecting how unsettled the field remains about the difficulty of steering powerful systems safely.</li>
+  <li><a href="https://www.lesswrong.com/posts/pzdfkxeG2CMsDWixs/wargames-inform-present-policy-not-future-incident-response">Wargames inform present policy, not future incident response</a> – The post argues that tabletop exercises and “catching AIs red-handed” discussions are better suited to shaping current policy than to handling tomorrow’s real-world incidents.</li>
+  <li><a href="https://www.lesswrong.com/posts/WgG5M9ZZ2C5KawYP5/protesting-for-ai-regulation">Protesting For AI Regulation</a> – A personal account of an AI protest day frames public mobilisation as necessary to make extinction-risk concerns visible beyond internet debates.</li>
+  <li><a href="https://www.lesswrong.com/posts/oCX2KjEL6mLDCsq77/a-digital-security-checklist-for-the-ai-age">A digital security checklist for the AI age</a> – The author warns that faster AI progress will likely bring more serious cybersecurity threats and urges stronger personal and organisational precautions.</li>
+  <li><a href="https://www.lesswrong.com/posts/bMsQ44sKqrFWjuHPb/on-the-brutality-of-amdahl-s-law">On the Brutality of Amdahl's Law</a> – A sceptical essay questions assumptions behind explosive AI-driven transformation, highlighting a live debate inside the safety community over timelines and bottlenecks.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/WgG5M9ZZ2C5KawYP5/protesting-for-ai-regulation">Protesting For AI Regulation</a> – While not a policy document, the article shows public pressure for regulation gaining visibility, with demonstrations taking place in multiple cities.</li>
+  <li><a href="https://www.lesswrong.com/posts/oCX2KjEL6mLDCsq77/a-digital-security-checklist-for-the-ai-age">A digital security checklist for the AI age</a> – The piece reflects a broader governance concern: as AI systems spread, digital security standards may need to tighten across consumer and enterprise services.</li>
+  <li><a href="https://www.lesswrong.com/posts/pzdfkxeG2CMsDWixs/wargames-inform-present-policy-not-future-incident-response">Wargames inform present policy, not future incident response</a> – The discussion implicitly raises the question of whether current oversight frameworks are adequate for future model behaviour and incident management.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/gemini-4-carbon-takes-the-matharena-crown-but-costs-15-times-more-than-gpt-6-1-sol/">Gemini 4 Carbon takes the MathArena crown but costs 15 times more than GPT-6.1 Sol</a> – Google’s Gemini 4 Carbon has overtaken OpenAI on the MathArena benchmark, though the result comes with a steep cost premium and testing quirks that complicate direct comparisons.</li>
+  <li><a href="https://the-decoder.com/anthropic-says-outdated-prompting-habits-are-slowing-down-claude-opus-5-5/">Anthropic says outdated prompting habits are slowing down Claude Opus 5.5</a> – Anthropic has made Claude Opus 5.5 the default on paid plans and is urging users to abandon old prompting habits, including the familiar “think hard” instruction.</li>
+  <li><a href="https://the-decoder.com/anthropic-ceo-amodei-admits-theres-a-huge-uncertainty-in-whats-going-to-happen-next-year-days-before-a-record-ipo/">Anthropic CEO Amodei admits "there's a huge uncertainty in what's going to happen next year" days before a record IPO</a> – The company’s chief executive acknowledged deep uncertainty around future revenues and compute spending as Anthropic heads towards a potential blockbuster listing.</li>
+  <li><a href="https://www.lesswrong.com/posts/WKt2mqJrsFuMiszed/trying-to-understand-that-compute-multiplier-graph">Trying to understand that compute multiplier graph</a> – A detailed reading of Anthropic’s IPO roadshow materials suggests the company may have achieved an enormous pretraining compute multiplier, though the interpretation remains highly uncertain.</li>
+  <li><a href="https://simonwillison.net/2026/Nov/14/datasette-llm/">datasette-llm 0.1a11</a> – Simon Willison’s latest release points to continued tooling work around local and database-integrated LLM workflows.</li>
+  <li><a href="https://simonwillison.net/2026/Nov/14/datasette-vega/">datasette-vega 0.7</a> – Another small release extends visualisation capabilities in the Datasette ecosystem, illustrating the steady maturation of developer tooling around AI-adjacent data work.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Anthropic CEO Amodei admits "there's a huge uncertainty in what's going to happen next year" days before a record IPO</strong> - Anthropic’s leadership is signalling caution even as the company prepares for a high-stakes public offering. The comments highlight a central tension in frontier AI: enormous capital commitments, uncertain returns, and a technology cycle that can shift faster than business planning can absorb. <a href="https://the-decoder.com/anthropic-ceo-amodei-admits-theres-a-huge-uncertainty-in-whats-going-to-happen-next-year-days-before-a-record-ipo/">Read more</a></p>
+
+<p><strong>Anthropic says outdated prompting habits are slowing down Claude Opus 5.5</strong> - Anthropic is not only shipping a new default model but also revising the user playbook around it. The company’s advice to move away from older prompting rituals suggests that model interaction norms are changing quickly, and that users may need clearer guidance as capabilities and interfaces evolve. <a href="https://the-decoder.com/anthropic-says-outdated-prompting-habits-are-slowing-down-claude-opus-5-5/">Read more</a></p>
+
+<p><strong>Trying to understand that compute multiplier graph</strong> - A close reading of Anthropic’s investor materials raises questions about how much efficiency gains have actually improved model training. If the interpretation is correct, it points to a dramatic reduction in compute required for comparable performance; if not, it is a reminder that AI finance narratives can outpace the underlying evidence. <a href="https://www.lesswrong.com/posts/WKt2mqJrsFuMiszed/trying-to-understand-that-compute-multiplier-graph">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s coverage suggests that the AI sector is entering a more mature but less comfortable phase. The frontier is still advancing, but the questions are changing: not just which model tops a benchmark, but what it costs, what it breaks, and who is accountable when things go wrong. That is why technical progress, safety anxiety, and regulatory agitation are now appearing in the same news cycle.</p>
+
+<p>Readers should watch for two developments in particular. First, whether benchmark leadership can translate into economically sustainable products rather than costly demonstrations of capability. Second, whether the growing safety and governance conversation leads to concrete standards — around security, evaluation, and incident response — rather than remaining confined to specialist circles and protest movements.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Gemini 4 Carbon wins the math crown — but its lead comes with an eye-watering price tag</h1>
+
+<p class="article-lead">Google’s Gemini 4 Carbon has climbed to the top of the MathArena benchmark, overtaking OpenAI’s GPT-6.1 Sol and becoming the first non-OpenAI model in some time to lead the test. But the result comes with a stark caveat: in the reasoning settings used for evaluation, Carbon costs roughly 15 times as much as GPT-6.1 Sol, raising a familiar question in advanced AI — is better performance worth the bill?</p>
+            <div class="article-image">
+                <img src="https://the-decoder.com/wp-content/uploads/2026/11/gemini-4_carbon_logo.png" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>According to a benchmark summary shared by <a href="https://x.com/j_dekoninck/status/2121263753006374997">Jasper Dekoninck on X</a> and reported by <a href="https://the-decoder.com/gemini-4-carbon-takes-the-matharena-crown-but-costs-15-times-more-than-gpt-6-1-sol/">The Decoder</a>, Gemini 4 Carbon, in its “high” setting, scored first on MathArena with an expected performance of 85.4% ±3.0%. That put it ahead of Anthropic’s Claude-Fable-5.2 (82.8% ±5.3%) and OpenAI’s GPT-6.1 Sol (80.6% ±2.7%).</p>
+<p>The ranking is notable not just because Google took the top spot, but because OpenAI models have dominated recent public discussion around elite reasoning systems. The article also notes that OpenAI’s most recent models — including ones said to be tackling demanding equations such as the Navier-Stokes equations and the Hodge conjecture — are not publicly available yet, making the benchmark one of the few visible comparative windows into the state of the art.</p>
+
+<h2>Why This Matters</h2>
+<p>Math benchmarks matter because they are often treated as proxies for a model’s ability to reason carefully, persist through multi-step problems, and avoid brittle mistakes. In practice, success on these tests can influence which models enterprises choose for high-stakes use cases ranging from research support to technical analysis. A model that leads on a respected benchmark can therefore carry real market weight — especially when the task is symbolic reasoning rather than casual conversation.</p>
+<p>But this result also highlights a growing tension in AI development: performance gains increasingly arrive with steep computational costs. On the figures reported here, Gemini 4 Carbon’s lead over GPT-6.1 Sol comes at roughly 15 times the price, while Anthropic’s Claude-Fable-5.2 is said to cost around 40 times as much as GPT-6.1 Sol under the same testing conditions. That gap matters because cost is not a side issue; it shapes whether a model can be deployed broadly, iterated on quickly, or reserved for elite workflows only.</p>
+
+<h2>How It Works</h2>
+<p>The benchmark numbers reflect models run with particular reasoning settings, which is important: these systems can be tuned to spend more time thinking, checking, and exploring candidate solutions. In other words, the headline scores are not simply a measure of raw model ability, but of ability under a specific level of deliberation. That distinction helps explain why a model can outperform rivals on accuracy while still being dramatically more expensive to operate.</p>
+<p>The article flags a key characteristic of Gemini 4 Carbon in this setting: its most common failure mode is exceeding the time limit. That suggests the model often keeps working rather than stopping early, and the piece notes that it “almost never gives up on a task.” In one striking example, it reportedly launched a script that ran for more than eleven hours without checking its progress. Depending on one’s perspective, that persistence is either a sign of useful determination or a warning sign of inefficient, poorly bounded behaviour.</p>
+<p>This matters because advanced reasoning models are increasingly judged not only by whether they arrive at the right answer, but by how they manage the process of getting there. A system that persistently explores may solve more hard problems — yet it may also spend vast amounts of compute chasing marginal gains, with obvious implications for latency, cost and reliability.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The immediate implication is that benchmark leadership does not automatically translate into practical dominance. A model that is 4.8 percentage points ahead of GPT-6.1 Sol on the reported MathArena score may look superior on paper, but the operational burden is substantial. For organisations thinking in terms of total cost of ownership — not just accuracy — a 15-fold price premium can erase much of the appeal.</p>
+<p>The pricing spread also suggests a wider strategic divide in the market. Some labs may pursue maximum benchmark performance even when the marginal gains are expensive, betting that the prestige of being “best” will justify the spend. Others may optimise for efficiency, aiming for a more deployable model that is only slightly behind on score but vastly cheaper to run. Claude-Fable-5.2’s position in the table, with strong performance but even higher reported cost than Carbon, illustrates how quickly the frontier can become economically strained.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<h2>The Bigger Picture</h2>
+<p>The MathArena result reflects a broader trend in frontier AI: capability gains are increasingly tied to infrastructure, inference strategy and willingness to spend compute at run time. That has clear implications for AI safety as well as product design. If a model’s behaviour changes significantly when given more time to reason, then controlling when and how long it reasons becomes part of the safety and governance problem — not merely an engineering detail.</p>
+<p>The article’s note that Gemini 4 Carbon “almost never gives up” points to this tension. Persistence can improve problem-solving, but it can also produce runaway processes that are hard to supervise. In that sense, the benchmark is a small example of a larger issue in advanced AI: the systems we build are becoming more capable of extended autonomous work, yet the cost and control trade-offs are becoming harder to ignore.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://the-decoder.com/gemini-4-carbon-takes-the-matharena-crown-but-costs-15-times-more-than-gpt-6-1-sol/">The Decoder</a></p>
+<p><strong>Further Reading:</strong> <a href="https://x.com/j_dekoninck/status/2121263753006374997">Jasper Dekoninck’s benchmark post on X</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>The Almanack: Neuroscience News Summary</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s neuroscience news is dominated by a striking Alzheimer’s theme: researchers are uncovering warning signs that may appear years before memory loss, including subtle changes in brain activity and structural shrinkage in regions beyond the hippocampus. One Johns Hopkins study suggests two memory- and emotion-related regions may begin to thin long before doctors would usually expect to see clear disease, sharpening the hunt for earlier diagnosis and intervention.</p>
+<p>That Alzheimer’s work is likely the day’s biggest story, but the broader picture is equally important: scientists are also probing how the brain initiates voluntary action, how daily routines shape mood and pain, and how hidden neural signatures might reveal who is resilient to ageing. Together, these studies point to a neuroscience field moving steadily from description towards prediction — using brain scans, electrical signals and computational methods to spot change before symptoms become obvious.</p>
+<p>There is also a quiet but important thread running through the day’s findings: measurement. Whether it is EEG beta activity, brain-structure loss, or patterns in large imaging datasets, modern neuroscience is increasingly about extracting meaningful signals from noise. That is where neuroscience and AI continue to converge, with machine learning helping to detect patterns too subtle for the human eye and, in turn, with brain research offering clues for building more adaptable intelligent systems.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Researchers at Johns Hopkins say Alzheimer’s may begin shrinking two brain regions years before memory loss sets in, suggesting a new early warning sign that appears before the hippocampus is noticeably affected. The changes are linked to abnormal tau protein build-up, which could help identify at-risk people sooner than current practice (<a href="https://www.sciencedaily.com/releases/2026/11/261114202130.htm">source</a>).</li>
+  <li>Scientists reported that voluntary stopping is preceded by a brief beta oscillation in the motor cortex, offering a fresh look at how the brain initiates the decision to halt an action (<a href="https://www.nature.com/articles/s42003-026-11331-4">source</a>).</li>
+  <li>Stanford researchers say hidden brain activity patterns can predict Alzheimer’s risk years before memory problems appear, while also highlighting brains that seem unusually resistant to ageing. The work raises the possibility of using neural signatures as a kind of early forecast for cognitive decline (<a href="https://www.sciencedaily.com/releases/2026/11/261112230444.htm">source</a>).</li>
+  <li>A University of Missouri study found that older adults with more consistent daily routines reported less pain and fewer symptoms of depression, even when insomnia was present. The findings reinforce the idea that regular sleep and meal timing may support the brain’s internal clock and emotional wellbeing (<a href="https://www.sciencedaily.com/releases/2026/11/261113231624.htm">source</a>).</li>
+  <li>Researchers reported that repeatedly forcing a smile can backfire, with a larger study suggesting the emotional lift from a fake smile fades when the behaviour is sustained. It is a small but telling reminder that brain and body feedback loops can shape mood in surprisingly delicate ways (<a href="https://www.sciencedaily.com/releases/2026/11/261112025536.htm">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>The most immediate clinical promise today lies in Alzheimer’s research, where earlier structural brain changes could eventually improve screening and treatment timing. Detecting disease before major memory loss would give doctors a larger window to intervene (<a href="https://www.sciencedaily.com/releases/2026/11/261114202130.htm">source</a>).</li>
+  <li>Stanford’s work on predictive brain activity patterns may help clinicians identify who is at risk long before symptoms emerge, and who may be naturally protected from age-related decline. That could support more targeted prevention strategies in the future (<a href="https://www.sciencedaily.com/releases/2026/11/261112230444.htm">source</a>).</li>
+  <li>The daily-routine study offers a low-cost, everyday angle on mental health: maintaining regular habits may reduce pain and depressive symptoms in older adults. While not a treatment in the conventional sense, it points to a practical behavioural prescription with potential clinical value (<a href="https://www.sciencedaily.com/releases/2026/11/261113231624.htm">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>Although none of today’s top stories are explicitly about artificial intelligence, the research trend is unmistakably aligned with AI-driven neuroscience. Studies that detect hidden signatures in brain scans or EEG traces increasingly depend on computational tools that can identify patterns too complex for conventional analysis, especially in disorders such as Alzheimer’s where early biomarkers are notoriously elusive.</p>
+<p>There is also a reciprocal lesson for AI researchers: the brain’s ability to stop an action, regulate mood through routine, and preserve function despite ageing may offer inspiration for more adaptive and resilient machine systems. In that sense, today’s neuroscience is not just about understanding the brain better — it is helping define the next generation of intelligent tools for medicine and beyond.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Alzheimer’s may be visible in the brain a decade before memory loss begins</h1>
+
+<p class="article-lead">A Johns Hopkins University study suggests Alzheimer’s disease may start eroding two brain regions long before the hippocampus shows the changes doctors traditionally look for. By tracking hundreds of MRI and PET scans, researchers found that the entorhinal cortex and amygdala begin shrinking earlier — a pattern linked to abnormal tau protein and potentially detectable up to 10 years before symptoms appear.</p>
+
+<h2>The Discovery/Development</h2>
+<p>Researchers at Johns Hopkins University report that Alzheimer’s-related brain atrophy may first show up in the entorhinal cortex and amygdala, rather than in the hippocampus, which has long been a central reference point in the disease. The team analysed hundreds of brain scans from two independent research efforts: the Alzheimer’s Disease Neuroimaging Initiative and the Biomarkers of Cognitive Decline Among Normal Individuals study. The scans followed people across the Alzheimer’s spectrum, including those without symptoms, those with cognitive impairment, and patients who later died from the disease.</p>
+<p>Across both datasets, the same pattern emerged: the entorhinal cortex and amygdala showed greater early tissue loss than the hippocampus. The study, published in <a href="https://doi.org/10.1016/j.ynirp.2026.100392">NeuroImage: Reports</a>, was also presented at Neuroscience 2026, the annual meeting of the Society for Neuroscience.</p>
+
+<h2>Why This Matters</h2>
+<p>Alzheimer’s disease is the most common cause of dementia worldwide, but it does not begin when memory problems become obvious. Its biological changes can accumulate for decades before a person starts forgetting names, appointments or familiar routes. That long silent period is precisely what makes the new findings important: if doctors can spot structural changes earlier, there may be a much wider window in which treatment could slow damage before it becomes entrenched.</p>
+<p>“We have found that there are early changes in the brain manifesting the clinical biomarkers of atrophy as much as a decade before there are clinical symptoms,” said senior author Michael Miller, a biomedical engineer at Johns Hopkins. He added that the critical promise lies in moving treatment forward by years, rather than waiting until memory symptoms are fully established. Co-author Marilyn Albert, director of the Johns Hopkins Alzheimer’s Disease Research Center, framed the goal plainly: to treat people before symptoms develop so the disease may be delayed, or even stopped.</p>
+
+<h2>How It Works</h2>
+<p>The hippocampus has traditionally been the star of Alzheimer’s imaging, because it is central to memory and is often affected as the disease advances. But the Johns Hopkins team found that two nearby structures may offer earlier warning signals. The entorhinal cortex helps retrieve previously stored memories, while the amygdala helps process emotional memory — the way emotionally charged experiences are encoded and recalled. Both sit close to the hippocampus, and both began losing tissue earlier in the disease process.</p>
+<p>The researchers did not rely on MRI alone. They paired structural imaging with PET scans and digital pathology to examine whether tissue shrinkage tracked with tau, the protein strongly associated with Alzheimer’s. In the disease, tau can accumulate abnormally and form tangles that disrupt neuronal function. The study found that areas of grey matter shrinkage overlapped with tau-related changes, strengthening the case that these regions are not merely adjacent bystanders but part of the disease’s earliest visible footprint.</p>
+<p>Grey matter — the part of the brain rich in nerve cell bodies — is essential for processing information. The authors argue that measuring tissue loss in the entorhinal cortex and amygdala together, rather than focusing mostly on the hippocampus, could improve early prediction of who is likely to develop cognitive decline.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>If the findings hold up in further work, they could reshape the timing of Alzheimer’s care. Researchers envision a future in which doctors use these scans to stratify risk and identify people likely to develop cognitive decline soon, potentially even in their 30s or 40s for those with a family history or other risk factors. As Meaghan Morris, a neuropathologist and co-author, put it, better biomarkers could help identify who is likely to decline “in the near future” and allow treatment to begin earlier and earlier.</p>
+<p>There is also a broader practical implication: as brain imaging becomes more accessible and less expensive, the threshold for using it as a screening or risk-assessment tool may fall. But the current work is still a research finding, not a ready-made clinical test. The study identifies candidate early biomarkers; it does not yet establish a validated diagnostic tool that can reliably predict Alzheimer’s years in advance for individual patients.</p>
+<p>The next step, according to Miller, is to probe the molecular “neighbourhoods” around these tau-linked changes at a much smaller scale. Understanding the biology behind the atrophy could reveal new therapeutic targets — in other words, not just better ways to see the disease, but better ways to interrupt it.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<h2>Expert Perspectives</h2>
+<p>The study’s authors emphasise both urgency and caution. Miller described the disease as a “5-to-10-year play” in which the brain is changing long before memory symptoms appear, arguing that the value of the new findings lies in shifting intervention to a much earlier stage. Albert, meanwhile, underscored the underlying clinical aim: to treat people before symptoms begin, rather than after significant damage has already accumulated.</p>
+<p>Those statements are encouraging, but they also highlight the gap between discovery and practice. The researchers themselves stop short of claiming that the new regions can yet be used in routine diagnosis. Instead, they present them as promising biomarkers that need further validation and mechanistic explanation before they can be translated into care.</p>
+
+<h2>The Bigger Picture</h2>
+<p>In neuroscience, Alzheimer’s research has increasingly moved from asking <em>whether</em> the disease is present to asking <em>when</em> and <em>where</em> its earliest detectable changes emerge. This study fits that shift. It also reflects a wider trend towards biomarker-based medicine: using measurable biological signals — imaging, proteins, pathology — to catch disease before symptoms become irreversible.</p>
+<p>That matters far beyond Alzheimer’s. The central lesson is that complex brain disorders rarely announce themselves at the moment patients notice them. By the time memory fails, the disease may have been at work for years. Earlier detection, if reliable and ethically deployed, could change trial design, treatment timing and family planning. In a field where late diagnosis has long limited what medicine can do, even a modestly earlier window could make a meaningful difference.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/11/261114202130.htm">ScienceDaily / Johns Hopkins University</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1016/j.ynirp.2026.100392">“Rostral associations of MRI atrophy of the amygdala and entorhinal cortex across the spectrum”</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>der Maßstab</strong> - benchmark<br><em>Der Maßstab hilft dabei, Modelle fair zu vergleichen. (The benchmark helps to compare models fairly.)</em></li><li><strong>die Rechenleistung</strong> - computing power<br><em>Für schwere Aufgaben braucht das System viel Rechenleistung. (For demanding tasks, the system needs a lot of computing power.)</em></li><li><strong>die Hirnregion</strong> - brain region<br><em>Bei der Untersuchung waren zwei Hirnregionen besonders auffällig. (In the study, two brain regions were especially noticeable.)</em></li><li><strong>der Hinweis</strong> - clue, indication<br><em>Die Scans liefern erste Hinweise auf die Krankheit. (The scans provide first clues about the disease.)</em></li><li><strong>nachlassen</strong> - to weaken, decline<br><em>Wenn das Gedächtnis nachlässt, sollte man genauer hinschauen. (If memory declines, you should take a closer look.)</em></li></ul></div><div class="german-exercise german-recall">
+      <h3>Wiederholung (Recall)</h3>
+      <p>der Maßstab, die Rechenleistung, die Hirnregion, der Hinweis</p>
+      <p>Welches Wort passt besser zu welchem Artikel, wenn du über die Artikel heute sprichst: der Maßstab, die Rechenleistung, die Hirnregion oder der Hinweis? Erkläre kurz, warum.</p>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Warum Benchmarks in der KI-Welt so wichtig sind</strong></p>
+    <p>In der KI-Szene werden Modelle oft mit Benchmarks wie MathArena verglichen. Solche Ranglisten sind in Deutschland und international beliebt, weil sie komplexe Technik für ein breites Publikum greifbarer machen. Gleichzeitig diskutieren viele, ob ein hoher Platz in einem Test auch wirklich zeigt, wie nützlich ein Modell im Alltag ist.</p>
+    <p><a href="https://the-decoder.com/artificial-intelligence-news/short-news/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>Which of the new words would help you describe the AI article best, and why?</li><li>What do you think is more important: a model’s benchmark result or its real-world usefulness?</li><li>Which detail from the Alzheimer’s article feels most surprising or worrying to you?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> No direct exam equivalent -- this is just a self-check for whether a word survived a few days without being prompted.</p></div><p>Open-ended: Eine mögliche Antwort ist, dass der Maßstab ein Vergleichskriterium ist, die Rechenleistung die Stärke eines Computers beschreibt, die Hirnregion einen Bereich im Gehirn meint und der Hinweis ein Zeichen oder eine erste Spur ist.</p></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

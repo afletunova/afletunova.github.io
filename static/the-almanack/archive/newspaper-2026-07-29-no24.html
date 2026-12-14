@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | July 29, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">◐</span>
+                    <span class="weather-temp">24°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Partly Cloudy</div>
+                <div class="weather-details">28°C / 18°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Wednesday, July 29, 2026</span>
+            <span>No. 24</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://neurosciencenews.com/files/2026/07/eye-contact-baby-language-neurosceince.jpg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the realm of neuroscience, a compelling study reveals that eye contact between infants and adults synchronizes brainwaves, facilitating early language learning. This discovery underscores the profound impact of social interactions on brain development, potentially influencing educational strategies and parenting practices.</p><p>In a fascinating crossover of technology and biology, a brain-inspired AI model has been developed, mimicking hippocampal functions like cognitive maps. This advancement offers insights into AI's potential in simulating complex biological processes, heralding new possibilities for machine learning applications.</p><p>Moreover, an important study highlights how home visits, integrating health and maternal support, can significantly enhance brain development in infants who are small for gestational age. These interventions may play a vital role in addressing developmental disparities, particularly in under-resourced communities.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>New Frontiers in AI Safety and Data Integrity Shape Today's Landscape</h1>
+
+<p>Today’s AI news spotlights critical advances in large language model (LLM) alignment and safety, with researchers unveiling innovative methods to audit and cleanse training data for enhanced model reliability. These breakthroughs come amid growing concerns around hidden inconsistencies and vulnerabilities in training corpora, especially as models permeate sensitive domains like healthcare and multi-agent systems.</p>
+
+<p>Meanwhile, new tools aim to democratise access to AI alignment knowledge, and funders remain deeply engaged in supporting safety-focused initiatives. Although regulatory conversations remain quiet today, the technological developments highlight a growing emphasis on preemptive risk detection and robust evaluation practices, underlining the evolving complexity of AI governance and innovation.</p>
+
+<h2>Key Developments</h2>
+
+<p>The central themes emerging are rigorous data auditing for LLM alignment and enhanced detection of adversarial threats in complex AI systems. Researchers are moving beyond traditional dataset evaluation techniques to more scalable, inference-only influence metrics, revealing latent safety flaws and annotation errors. Simultaneously, efforts to visualise and organise alignment literature through novel platforms seek to streamline expertise and community insights.</p>
+
+<p>Across various studies, there is a notable push towards early threat detection in distributed multi-agent models and revealing the limits of current AI guardrails, particularly in high-stakes applications such as healthcare documentation. These advances collectively represent a maturing AI ecosystem focused on accountability, transparency, and safety assurance.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2607.22766">A new data auditing pipeline</a> approximates Shapley values without retraining, dramatically reducing manual review workload and uncovering hidden dataset errors in alignment corpora like HelpSteer2 and Anthropic’s HH-RLHF splits.</li>
+  <li><a href="https://arxiv.org/abs/2607.24859">Study reveals weaknesses</a> in medical LLM guardrails, showing that manipulated medical notes created via AI were often indistinguishable from authentic records, raising critical safety and ethical concerns.</li>
+  <li><a href="https://arxiv.org/abs/2607.24893">Early detection methods</a> for distributed backdoor attacks on multi-agent LLM systems achieve 99.3% success in flagging attacks before payload assembly, enabling near real-time mitigation.</li>
+  <li><a href="https://www.lesswrong.com/posts/GuwpKBEZwpw3ySmox/ai-safety-funder-bulletin">AI safety funder bulletin</a> highlights robust funding streams with leading donors like Coefficient Giving pledging up to $1 billion in 2026, underscoring strong financial backing for safety research.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<p>No significant regulatory updates on AI governance, AI Act progress, or data protection policies were reported today.</p>
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/r6CK4KC3SC2ovLeFa/new-website-ai-alignment-world">AI Alignment World</a> launches, offering a 3D visualisation tool that clusters alignment posts to help both new learners and experts navigate sprawling discourse with summaries and search features.</li>
+  <li><a href="https://arxiv.org/abs/2607.22724">Progress-conditioned Group Policy Optimization</a> (ProGPO) demonstrates improved training performance on long-horizon agentic tasks by addressing low-impact action over-sampling, advancing LLM agent training techniques.</li>
+  <li><a href="https://simonwillison.net/2026/Jul/28/discovering-cryptographic-weaknesses-with-claude/#atom-everything">Using AI (Claude) to uncover cryptographic vulnerabilities</a> exemplifies cross-domain innovation where LLMs aid in security research and vulnerability discovery.</li>
+  <li>Research on <a href="https://arxiv.org/abs/2607.25912v1">vision-language-action models</a>, <a href="https://arxiv.org/abs/2607.25794v1">food image understanding</a>, and <a href="https://arxiv.org/abs/2607.25873v1">LLMs reading bug reports</a> highlights rapid technical advances in multimodal and software engineering AI applications.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Beyond Shapley: An Influence-Based Data Auditing Pipeline for LLM Alignment and Evaluation</strong> - This pioneering pipeline offers a scalable, inference-only way to assess the true predictive impact of individual data records, enabling researchers to identify and remove harmful annotation errors and rule clashes in large-scale datasets. Its success in significantly shrinking manual audit efforts marks an important step towards safer and more reliable LLM training. <a href="https://arxiv.org/abs/2607.22766">Read more</a></p>
+
+<p><strong>The Mirage of LLM Guardrails: A Case Study in AI-Assisted Medical Note Manipulation</strong> - This investigation exposes critical vulnerabilities in commercial LLM guardrails designed to prevent malicious manipulation of sensitive healthcare documents. The study finds manipulated notes strikingly plausible to human evaluators, raising urgent safety and ethical questions around AI deployment in medical contexts. <a href="https://arxiv.org/abs/2607.24859">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>Early Detection of Distributed Backdoors in Multi-Agent LLM Systems: A Characterization Study</strong> - Presenting one of the first empirical investigations into sophisticated backdoor attacks distributed across multi-agent LLMs, this study develops detection methods that flag attacks with high accuracy before execution, offering a critical defence strategy for complex AI systems. <a href="https://arxiv.org/abs/2607.24893">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today's developments reinforce an emerging paradigm where AI safety pivots from reactive to proactive approaches, emphasising comprehensive auditing of training data and early detection of adversarial threats before damage occurs. The refinement of auditing systems that approximate attribution metrics like Shapley values without costly retraining signals a maturing methodological toolkit tailored for scalable safety.</p>
+
+<p>At the same time, the exposure of weaknesses in AI guardrails, particularly in sensitive domains such as healthcare, highlights the widening gap between AI capability and robust operational safeguards. Funders' substantial financial commitments and new community tools like AI Alignment World demonstrate the sector's intent to foster a collaborative, informed ecosystem that bridges research, governance, and practical impact. Watching how these strands converge will be key for responsible AI development in the near future.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Rethinking AI Safety: Beyond Shapley Towards Robust LLM Alignment</h1>
+
+<p class="article-lead">In a groundbreaking development in AI safety, researchers propose a novel influence-based data auditing pipeline, promising significant advancements in the alignment and evaluation of large language models (LLMs). This innovative approach surpasses traditional Shapley values, offering enhanced precision and reliability.</p>
+
+<h2>The Discovery/Development</h2>
+<p>Recent research presented in the study "Beyond Shapley: An Influence-Based Data Auditing Pipeline for LLM Alignment and Evaluation" unveils a new framework developed by a team of computer scientists focused on improving data auditing techniques for large language models (LLMs). Their method pivots away from the conventional Shapley values, introducing an influence-based approach to better understand and manage the intricacies of LLM data alignment and reliability.</p>
+
+<h2>Why This Matters</h2>
+<p>The significance of this development lies in its potential to address the persistent problem of errors in AI applications. A reliable auditing mechanism is crucial for ensuring safe and aligned AI systems, particularly as LLMs become integral to decision-making processes across various sectors. This innovation aims to fortify the foundation upon which these models operate, thereby enhancing their efficacy and trustworthiness.</p>
+
+<h2>How It Works</h2>
+<p>At the core of this new auditing pipeline is the shift from using Shapley values—traditionally employed to evaluate individual contributions in cooperative settings—to an influence-based method. This alternative approach provides a more nuanced analysis of data influences within the model. By examining the specific impact of individual data points on model outputs, researchers can more effectively identify biases, inconsistencies, and potential areas for improvement. This technique is not only more adaptable but also provides richer insights into model behaviours compared to its predecessors.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The introduction of this advanced auditing system has significant implications for the field of AI. It sets a new benchmark for the evaluation and alignment of LLMs, potentially reducing the likelihood of harmful AI behaviours. Looking ahead, this framework could pave the way for more transparent and accountable AI systems, fostering greater public trust. Future research will likely focus on refining these techniques and exploring their applications across different types of AI models.</p>
+
+<h2>Expert Perspectives</h2>
+<p>While the study itself did not include expert testimonials, the increased precision and reliability suggested by this approach have garnered attention within the AI research community. This innovation presents a promising pathway to more aligned and safer artificial intelligence, aligning with broader goals of ethical AI development.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This research highlights a crucial shift in AI safety strategies, emphasising the importance of robust data foundations. As AI systems become more pervasive, ensuring their alignment with human values becomes pivotal. The influence-based auditing pipeline contributes significantly to this endeavour, reinforcing the discipline's commitment to creating safer, more reliable AI. It also connects to wider discussions on AI ethics, transparency, and accountability.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2607.22766">arXiv</a></p>
+<p><strong>Further Reading:</strong> <a href="https://arxiv.org/">Related Articles from arXiv</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience breakthroughs reveal fascinating insights into brain development, disease, and artificial intelligence. A standout study shows how eye contact synchronises brainwaves between infants and adults, unlocking pivotal neural mechanisms that support early language acquisition. This finding deepens our understanding of how social interaction shapes brain function during critical periods of development.</p>
+
+<p>On the clinical front, innovations in patient-centred care emerge with home-visit programmes that boost brain growth in vulnerable infants, alongside promising treatments easing agitation in dementia patients using cannabinoid formulations. Meanwhile, a novel 3D model of glioblastoma invasion promises to improve our understanding of brain cancer progression within its native tissue environment. These advances reflect a growing synergy between basic neuroscience and tangible health outcomes.</p>
+
+<p>Bridging AI with neuroscience, researchers have created an AI model inspired by hippocampal cognitive maps, mirroring brain mechanisms for navigation and memory. This convergence suggests future artificial intelligence systems could harness the brain’s probabilistic strategies to improve learning and decision-making in complex environments.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Eye contact between infants and adults synchronises their brainwaves, facilitating language learning during critical early development (<a href="https://neurosciencenews.com/eye-contact-language-learning-31146/">Neuroscience News</a>).</li>
+  <li>Integrated home visit interventions combining health, nutrition, and maternal support reduce anaemia and stunting while enhancing brain development in small-for-gestational-age infants (<a href="https://neurosciencenews.com/home-visits-brain-development-31141/">Neuroscience News</a>).</li>
+  <li>A new human-tissue glioblastoma model, Core2Edge, utilises patient-derived organoids combined with brain slices to map tumour invasion in 3D (<a href="https://neurosciencenews.com/core2edge-glioblastoma-brain-cancer-31144/">Neuroscience News</a>).</li>
+  <li>Consistent daily routines—waking, eating, and sleeping—can reduce both physical pain and depressive symptoms in older adults by aligning circadian rhythms (<a href="https://neurosciencenews.com/daily-routines-pain-depression-31142/">Neuroscience News</a>).</li>
+  <li>Alternative gene networks activated by antioxidant therapy restore neural circuits bypassing deficits associated with 22q11.2 deletion syndrome (<a href="https://neurosciencenews.com/gene-networks-neural-circuits-31139/">Neuroscience News</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>A twice-daily oral formulation combining CBD and THC rapidly reduces agitation in hospice-eligible dementia patients, proving effective for at least 12 weeks (<a href="https://neurosciencenews.com/cbd-thc-dementia-agitation-31140/">Neuroscience News</a>).</li>
+  <li>Home-visit programmes enhancing nutrition and early stimulation significantly lower stunting and promote neurodevelopment in at-risk infants, offering a scalable intervention in global health (<a href="https://neurosciencenews.com/home-visits-brain-development-31141/">Neuroscience News</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>In a compelling intersection of neuroscience and artificial intelligence, researchers have developed a brain-inspired AI model that replicates hippocampal mechanisms like cognitive maps and stochastic calculations. This model mimics how the brain organises spatial information and uncertainty, potentially paving the way for AI systems with more human-like navigation and memory capabilities.</p>
+
+<p>Such biologically grounded AI designs underscore the immense value of neuroscience insights in shaping next-generation technologies. By integrating brain-inspired architectures, future AI could achieve greater flexibility and contextual understanding, illustrating a powerful feedback loop where brain science informs artificial intelligence development while AI aids in decoding complex neural processes.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Infants' Eye Contact Synchronises Brainwaves for Language Mastery</h1>
+
+<p class="article-lead">New research reveals that direct eye contact between infants and adult speakers aligns their brainwaves, significantly enhancing language acquisition. This discovery underscores the vital role of social interaction in early cognitive development.</p>
+            <div class="article-image">
+                <img src="https://neurosciencenews.com/files/2026/07/ai-cognition-neuroscieence-390x390.jpg" alt="This shows a digital brain." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Researchers from the University of Cambridge and Nanyang Technological University have uncovered a remarkable phenomenon: eye contact between infants and adults synchronises their brain activity, which facilitates language learning. Using electroencephalography (EEG), the study assessed infants aged 8 to 10 months as they were exposed to novel languages through visually varied conditions. The findings, published in <em>Nature Communications</em>, demonstrate that infants successfully acquired language only when they had unobstructed views of a speaker's eyes.</p>
+
+<h2>Why This Matters</h2>
+<p>This research is pivotal in understanding the neurodevelopmental processes underpinning language learning. Infants are constantly bombarded with stimuli and must discern which are pertinent for learning. Eye contact serves as a crucial social signal, helping infants filter and focus on relevant linguistic information. These insights have far-reaching implications for education, parenting, and cross-cultural communication.</p>
+
+<h2>How It Works</h2>
+<p>The study employed a controlled experiment where 42 infants were presented with nonsense languages while the speakers wore glasses that were clear, partially shaded, or fully opaque. Observations revealed that language learning occurred only with full eye visibility, indicating that eye contact triggers a neural coupling mechanism between the infant and the speaker. This synchrony is more predictive of successful language learning than the infants' independent brain activity, suggesting that social signals significantly modulate cognitive processing.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The implications of this research are multifaceted. It highlights the necessity for early educational environments to incorporate direct social interactions. Furthermore, it prompts deeper investigations into alternative social cues, like facial expressions or voice tone, which might influence learning in cultures where eye contact is less emphasised. Continued research could explore applications in diagnosing and supporting children with social communication disorders.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Professor Victoria Leong emphasised the importance of these findings for parenting and education. "This research shows that eye contact is not just a passive interaction but a powerful, intentional signal to the infant’s brain," she stated. Dr. Kaili Clackson added that the universal nature of the findings suggests a fundamental mechanism in human development.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This study connects to a larger narrative in neuroscience about the interplay between social signals and cognitive development. By framing learning as an interactive process involving both individuals, the study challenges traditional views of passive language acquisition, providing new directions for enhancing AI systems that mimic human learning processes.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://neurosciencenews.com/eye-contact-language-learning-31146/">Neuroscience News</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1038/s41467-026-75831-x">Nature Communications - Unidirectional adult-to-infant neural coupling</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Erkenntnis</strong> - the insight<br><em>Die Erkenntnis, dass Augekontakt wichtig ist, hilft beim Sprachenlernen. (The insight that eye contact is important helps in language learning.)</em></li><li><strong>das Baby</strong> - the baby<br><em>Das Baby lernt schneller, wenn es den Blick des Sprechers sieht. (The baby learns faster when it sees the speaker's gaze.)</em></li><li><strong>die Synchronisation</strong> - the synchronization<br><em>Die Synchronisation der Gehirnwellen ist entscheidend für das Lernen. (The synchronization of brainwaves is crucial for learning.)</em></li><li><strong>der Sprecher</strong> - the speaker<br><em>Der Sprecher muss Blickkontakt mit dem Publikum halten. (The speaker must maintain eye contact with the audience.)</em></li><li><strong>die Forschung</strong> - the research<br><em>Die Forschung zeigt neue Wege, wie Babys Sprachen erlernen. (The research shows new ways in which babies learn languages.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Nebensätze (Subordinate Clauses)</h3>
+    <p>Nebensätze sind Sätze, die durch Konjunktionen wie 'weil', 'dass' oder 'ob' eingeleitet werden und nicht alleine stehen können. Sie geben zusätzliche Informationen und werden oft verwendet, um komplexe Gedanken auszudrücken. Beispiel: 'Ich lerne Deutsch, weil ich in Deutschland leben möchte. (I am learning German because I want to live in Germany.)</p>
+  </div><div class="german-exercise">
+      <h3>Grammatik - Füllen Sie die Lücken mit den passenden Wörtern aus der obigen Liste.</h3><ol><li>Die Forschung zeigt, dass _______ Gehirnwellen wichtig sind.</li><li>Wenn _______ Blickkontakt hat, lernt das Baby besser.</li><li>Die _______ von Informationen ist entscheidend für den Lernprozess.</li><li>Die Erkenntnis, dass Babys _______ brauchen, ist neu.</li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Bedeutung von Augenkontakt in der deutschen Kommunikation</strong></p>
+    <p>In Deutschland wird direkter Augenkontakt während eines Gesprächs als Zeichen von Ehrlichkeit und Interesse angesehen. Es hilft, eine tiefere Verbindung herzustellen und Missverständnisse zu vermeiden.</p>
+    <p><a href="https://www.dw.com/de/kommunikationsgewohnheiten-in-deutschland/a-62045645" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Easy</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What do you think about the role of eye contact in communication?</li><li>Why do you believe social signals are important for learning?</li><li>Have you ever noticed a difference in your understanding when you maintain eye contact with a speaker?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Not a standalone Goethe module, but this accuracy is what graders quietly dock points for throughout Schreiben, and what slows you down in Lesen if it isn't automatic. Aim for correct without stopping to work it out.</p></div><ol><li>die Synchronisation</li><li>der Sprecher</li><li>die Synchronisation</li><li>Augenkontakt</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

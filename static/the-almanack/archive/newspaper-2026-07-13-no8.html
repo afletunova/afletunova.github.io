@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | July 13, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">◐</span>
+                    <span class="weather-temp">26°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Partly Cloudy</div>
+                <div class="weather-details">30°C / 20°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">No. 8</span>
+            <span>Monday, July 13, 2026</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/hand-holding-glowing-human-brain.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the field of neuroscience, intriguing discoveries have been made regarding the tau protein's unexpected role in memory formation. This revelation offers a dual perspective on Alzheimer's disease, illustrating how tau supports memory creation while its abnormalities might disrupt both new and existing memories.</p><p>Another notable finding highlights the connection between work productivity and early-onset dementia. Researchers have observed significant productivity declines up to 15 years before an official diagnosis, providing a potential early warning system for identifying individuals at risk.</p><p>Together, these studies enhance our understanding of the brain's complexities and underscore the continuous interplay between research advancements and practical health outcomes.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Mapping AI Risks and Innovation Amidst Intensifying Industry Competition</h1>
+
+<p>Today’s AI landscape is marked by a dual focus on understanding existential risks through rigorous epistemic frameworks and technological advancements shaping the frontier of controllable generative models. Researchers introduced a novel “Epistemic Audit” tool designed to map and clarify uncertainties regarding AI-caused existential threats, aiming to better prioritise research and responses. At the same time, innovation continues apace with breakthroughs in molecular design algorithms and adaptable AI coding assistants.</p>
+
+<p>Meanwhile, the AI ecosystem is witnessing heightened competition in model accessibility and pricing, with key players enhancing subscription models and expanding features to attract users. Regulatory momentum persists in the European Union, where calls for strict enforcement of AI rules underscore the urgency of governing increasingly capable, general-purpose AI systems.</p>
+
+<h2>Key Developments</h2>
+
+<p>AI safety research and technology innovation are interweaving more closely today, reflecting a maturing ecosystem that balances rapid capability growth with measured risk assessment. The connection between epistemic audits of existential risks and alignment debates illustrates a sharper focus on refining the intellectual foundations underpinning AI governance and ethics.</p>
+
+<p>Concurrently, competitive pressures are driving companies like Anthropic to maintain free access to flagship models in response to aggressive pricing by rivals such as OpenAI. This dynamic impacts end users and the broader AI market, raising questions about sustainable business models and ethical deployment. On the regulatory front, the EU’s spotlight on general-purpose AI reveals growing recognition that current frameworks must adapt swiftly to systemic risks posed by scalable artificial intelligence.</p>
+
+<h3>AI Safety Updates</h3>
+
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/aHJ8MkPTWPDnuFLRL/an-epistemic-audit-for-existential-risks-from-ai">Epistemic Audit for Existential Risks from AI</a>: A new structured approach enables individuals and organisations to systematically assess and track their confidence and knowledge gaps about AI-related existential risks over time.</li>
+  <li><a href="https://www.alignmentforum.org/posts/vPaXtarnJ37kGfPdJ/independent-alignment-of-language-models">Independent Alignment of Language Models</a> discusses philosophical foundations for AI alignment, emphasising the value of addressing ethical uncertainty with novel metaethical arguments, potentially influencing future training decisions and standards.</li>
+  <li><a href="https://arxiv.org/abs/2607.09179">Malaika Framework for Malware Understanding</a>: Proposes multi-agent agentic reasoning to enhance reliability in identifying malicious behaviour from partial and intertwined data, improving security analysis rooted in robust reasoning processes.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+
+<ul>
+  <li><a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-106-calls">The EU AI Act Newsletter #106</a> highlights expert calls for strong enforcement of rules governing general-purpose AI systems, alongside initiatives addressing advanced AI and cybersecurity challenges.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+
+<ul>
+  <li><a href="https://arxiv.org/abs/2607.08781">Reward Transport for Flow Matching</a> introduces a method to embed controllable molecular properties into generative models’ noise alignment, enabling intuitive steering of outputs without extra guidance mechanisms.</li>
+  <li><a href="https://the-decoder.com/claude-code-now-has-a-built-in-browser-that-lets-the-ai-read-click-and-type-on-external-websites/">Claude Code’s Built-In Browser</a> equips AI with autonomous web interactions directly inside the development environment, enhancing coding assistants’ real-time capabilities with safety screenings for sensitive actions.</li>
+  <li><a href="https://the-decoder.com/anthropic-extends-free-fable-5-access-for-subscribers-as-openais-gpt-5-6-sol-heats-up-the-pricing-war/">Anthropic Extends Free Access to Claude Fable 5</a> as competitive pricing pressures intensify, offering up to half the weekly subscription capacity free through mid-July amidst OpenAI’s GPT-5.6 Sol launch.</li>
+  <li><a href="https://the-decoder.com/sensorfm/">Google’s SensorFM Foundation Model</a> leverages massive wearable data to deliver broad health intelligence, excelling on nearly all benchmarks and hinting at future AI-driven health coach applications.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>An Epistemic Audit for Existential Risks from AI</strong> – Introducing a tool that helps researchers and policymakers track and evaluate their uncertainty about the risks posed by advanced AI systems. By systematically pinpointing where knowledge gaps exist, it aims to focus efforts on the most impactful questions driving existential risk assessments. <a href="https://www.lesswrong.com/posts/aHJ8MkPTWPDnuFLRL/an-epistemic-audit-for-existential-risks-from-ai">Read more</a></p>
+
+<p><strong>Anthropic Extends Free Fable 5 Access amid Pricing War</strong> – In response to OpenAI’s recently launched, aggressively priced GPT-5.6 Sol model, Anthropic has delayed pay-per-use billing on its Claude Fable 5 model for subscribers. This strategic reprieve underscores mounting competition in the commercial AI space as firms battle for user retention and market share. <a href="https://the-decoder.com/anthropic-extends-free-fable-5-access-for-subscribers-as-openais-gpt-5-6-sol-heats-up-the-pricing-war/">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>Reward Transport Advances Molecular Generative Models</strong> – Researchers unveiled a novel technique to align noise vectors in flow matching models with molecular property rewards. This breakthrough approach allows continuous, interpretable control over generated molecules, marking a significant step toward practical AI-driven molecular design. <a href="https://arxiv.org/abs/2607.08781">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news highlights a critical evolution in how AI risk and innovation are being addressed simultaneously. The creation of the Epistemic Audit reflects a more mature risk culture, emphasising transparency and structured uncertainty management in existential threat evaluation. This intellectual groundwork is essential as AI systems become more powerful and autonomous, reinforcing the need to methodically direct research and policy efforts where the unknowns and stakes are clearest.</p>
+
+<p>On the technology front, improvements in controllable generative models and AI assistants with autonomous web interaction capabilities illustrate the rapidly expanding scope and sophistication of AI applications. However, the pricing war between Anthropic and OpenAI signals an increasingly competitive market environment that may influence access and deployment strategies. Regulators, especially in the EU, are not leaving these developments unchecked, reiterating calls for robust enforcement frameworks. Going forward, it will be vital to monitor how these intersecting forces shape AI governance, safety standards, and innovation incentives.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>A New Framework for AI Existential Risk Assessment: The Epistemic Audit</h1>
+
+<p class="article-lead">In a groundbreaking development, Alexander Müller introduces the Epistemic Audit—a tool designed to structurally map and assess existential risks from AI. This framework is set to revolutionise how we understand and address potential AI threats.</p>
+            <div class="article-image">
+                <img src="https://res.cloudinary.com/lesswrong-2-0/image/upload/v1783935342/lexical_client_uploads/zlwniyhl1cdwnqrxgmfn.png" alt="Article image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>The <a href="https://www.lesswrong.com/posts/aHJ8MkPTWPDnuFLRL/an-epistemic-audit-for-existential-risks-from-ai">Epistemic Audit</a> was developed by Alexander Müller, aiming to provide a clear and repeatable method for evaluating beliefs about AI existential risks. This tool categorises uncertainty about the potential for AI to pose existential threats, encouraging users to critically assess their beliefs and uncertainties across various domains. Its key methodology involves breaking down the causal chain of events from AI development to existential risk, using a structured questionnaire and a three-point uncertainty scale. This allows for auditing, prioritisation of research, and improved discourse in the AI community.</p>
+
+<h2>Why This Matters</h2>
+<p>The significance of the Epistemic Audit lies in its potential to address one of the most pressing challenges in AI safety—the uncertainty surrounding existential risks from AI. As AI systems become increasingly sophisticated, the risks associated with their development and deployment also escalate. This tool offers a standardised approach to scrutinise beliefs and assumptions, enabling individuals and organisations to identify and focus on critical areas of uncertainty that hold the greatest potential impact. This structured assessment could guide future research and policy efforts, addressing the growing demand for responsible AI development.</p>
+
+<h2>How It Works</h2>
+<p>The Epistemic Audit operates by allowing users to rate their uncertainty about key questions associated with AI risks as low, medium, or high. Users are prompted to reflect on whether their views are resilient to change or susceptible to new evidence. This helps in forming a radar chart that visually represents each user's uncertainty profile. Users are encouraged to regularly revisit this assessment to track changes in their understanding and trust in their beliefs, fostering a longitudinal approach to risk assessment.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The introduction of the Epistemic Audit has profound implications for both researchers and policymakers. By identifying high-uncertainty areas and focusing efforts on these, the tool can help prioritise research directions and inform evidence-based policymaking. Furthermore, by creating a common framework for discussion, it enables more productive dialogues and cooperative approaches to AI safety. In the future, it could facilitate regular elicitation studies that aggregate individual assessments to gauge community-wide perceptions of AI risks.</p>
+
+<h2>Expert Perspectives</h2>
+<p>While not directly quoted in the source, the broader AI community recognises the value of structured approaches like the Epistemic Audit. By framing existential risks as a series of questions with quantified uncertainties, the tool aligns with ongoing efforts to systematically address the challenges posed by AI. Similar methodologies have informed strategic planning in various domains, underscoring the potential utility of Müller's approach.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This development signals a maturing understanding of AI safety within the broader context of technological risk management. The Epistemic Audit not only aligns with but also enhances existing tools and frameworks, much like Joe Carlsmith’s decomposition of AI risk models. It contributes to a larger narrative within AI safety initiatives, which emphasise empirical grounding and strategic foresight in navigating the uncertain terrain of future AI developments.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.lesswrong.com/posts/aHJ8MkPTWPDnuFLRL/an-epistemic-audit-for-existential-risks-from-ai">LessWrong</a></p>
+<p><strong>Further Reading:</strong> <a href="https://docs.google.com/spreadsheets/d/1e5-52-bjyOtsKnMmQDwkyyI8bFyOZF5AQxyGO1N3Ook/edit?usp=sharing">Epistemic Audit Spreadsheet</a></p>
+</div>
+```
+
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s leading neuroscience breakthroughs offer fresh insights into the intricate workings of memory and dementia. Researchers have uncovered a surprising new role for the tau protein, long known for its involvement in Alzheimer’s disease. Rather than merely being a pathological hallmark, tau is essential for organising the brain cells that store memories, helping turn newly formed experiences into lasting recollections. This could reshape our understanding of Alzheimer’s origins, showing how abnormal tau not only damages but also disrupts both memory formation and recall.</p>
+
+<p>Meanwhile, a compelling new study reveals that the decline in work productivity may be an early warning sign of dementia, emerging up to 15 years before formal diagnosis. This suggests that subtle cognitive impairments creep in far earlier than previously recognised, with serious implications for early detection and intervention strategies. Together, these advances bring hope for earlier diagnosis and novel approaches to treating memory disorders, highlighting the urgent need to bridge fundamental brain research with clinical applications.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Scientists discovered that tau protein is crucial for organising memory-storing brain cells and converting new experiences into permanent memories; dysfunction of tau may impair both memory formation and recall in Alzheimer’s disease (<a href="https://www.sciencedaily.com/releases/2026/07/260710003535.htm">source</a>).</li>
+  <li>A new study finds that significant drops in work productivity can precede an early-onset dementia diagnosis by as much as 15 years, identifying a long preclinical stage of cognitive impairment (<a href="https://neurosciencenews.com/early-onset-dementia-work-productivity-31039/">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Understanding tau’s normal role in memory organisation opens avenues for therapies that target tau dysfunction before irreversible damage occurs in Alzheimer’s, potentially improving memory preservation (<a href="https://www.sciencedaily.com/releases/2026/07/260710003535.htm">source</a>).</li>
+  <li>Workplace productivity metrics could become an early screening tool for dementia risk, enabling earlier clinical assessment and intervention well before conventional diagnoses (<a href="https://neurosciencenews.com/early-onset-dementia-work-productivity-31039/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>Though today’s reports do not highlight direct AI-neuroscience projects, the new findings on tau protein’s role in memory have implications for artificial intelligence. Understanding how the brain organises and stores memories at a molecular level may inspire novel algorithms for memory retention and recall in AI systems. Meanwhile, the lengthy preclinical phase of dementia detected through behavioural changes suggests that AI-driven analytics of productivity and cognitive patterns could emerge as powerful tools for early detection.</p>
+
+<p>As neuroscience continues to reveal the deep complexity of memory formation and cognitive decline, AI models can be refined to better mimic these processes and anticipate dysfunctions. This synergy promises advances in both brain health diagnostics and the development of intelligent, adaptive systems informed by the brain’s own architecture.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>The Hidden Role of Tau Protein: Bridging Memory Formation and Alzheimer's</h1>
+
+<p class="article-lead">In a groundbreaking study, researchers have uncovered that the tau protein, long associated with Alzheimer's disease, is crucial for creating long-lasting memories. This discovery could transform our understanding of memory and provide fresh insights for treating dementia-linked conditions.</p>
+            <div class="article-image">
+                <img src="https://www.sciencedaily.com/images/1920/hand-holding-glowing-human-brain.webp" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery</h2>
+<p>A team led by Flinders University, alongside collaborators from the University of New South Wales and Macquarie University, has revealed the unexpected role of tau protein in memory formation. Published in <a href="http://dx.doi.org/10.1038/s41467-026-73207-9">Nature Communications</a>, the study shows that tau is vital for stabilising memories long term. Using mice, researchers found that tau helps organize memory-storing cells, known as engram cells, ensuring memories endure over time.</p>
+
+<h2>Why This Matters</h2>
+<p>For years, tau has been known for its role in Alzheimer's disease, contributing to neurofibrillary tangles that disrupt brain function. This study shifts the narrative, suggesting tau is not just a pathological agent but a key player in healthy memory processes. Understanding tau's dual role could be crucial in developing therapies that mitigate memory loss without affecting memory retention capabilities.</p>
+
+<h2>How It Works</h2>
+<p>Tau protein appears active during a critical phase of memory formation, where it influences which engram cells are recruited to store an experience. A chemical modification of tau called phosphorylation, which is typically associated with Alzheimer's pathology, is shown to regulate tau's activity in healthy memory processing. This controlled phosphorylation reduces extraneous brain activity, enhancing memory clarity and durability.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This discovery opens up new avenues for Alzheimer's research and treatment strategies. Potential therapies might target tau's regulatory mechanisms to improve memory retention in neurological conditions. However, translating these findings from mice to humans remains a significant challenge. Future studies are needed to confirm these mechanisms in human memory processing and explore therapeutic applications.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Associate Professor Arne Ittner highlighted the implications of tau's role in dementia symptoms: "Understanding how tau supports memory formation and recall can shed light on the fundamental breakdowns in dementia." Co-researcher Renée Kosonen stated, "Our work shows tau not only supports memory formation but shapes it, helping differentiate meaningful memories from noise."</p>
+
+<h2>The Bigger Picture</h2>
+<p>The study adds a new dimension to our understanding of memory in neuroscience, illustrating the nuanced roles proteins can play in both health and disease. It underscores the importance of studying phenomena like tau in their entirety, rather than focusing solely on their pathological aspects. This approach reflects broader themes in neuroscience, encouraging a holistic view of brain function that may reveal new therapeutic targets.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/07/260710003535.htm">ScienceDaily</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1038/s41467-026-73207-9">Nature Communications Study</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>der Risikofaktor</strong> - risk factor<br><em>Der Risikofaktor für Alzheimer ist hoch. (The risk factor for Alzheimer's is high.)</em></li><li><strong>der Gedächtnisverlust</strong> - memory loss<br><em>Gedächtnisverlust ist ein häufiges Symptom. (Memory loss is a common symptom.)</em></li><li><strong>die Erfahrung</strong> - experience<br><em>Neue Erfahrung hilft beim Lernen. (New experience helps in learning.)</em></li><li><strong>das Organisieren</strong> - organising<br><em>Das Organisieren von Informationen ist wichtig. (Organising information is important.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Passiv</h3>
+    <p>Das Passiv wird verwendet, um den Fokus auf die Handlung zu legen, und nicht auf den Handelnden. Es bildet sich mit ‚werden‘ und dem Partizip II. Beispiel: ‚Die Forschung wird geleitet.‘ (The research is conducted.)</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Skim) - Lese den Artikel über den Einfluss des Tau-Proteins auf das Gedächtnis. Beantworte die folgenden Fragen mit ‚richtig‘ oder ‚falsch‘.</h3><ol><li>Das Tau-Protein ist wichtig für das Gedächtnis. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Die Forschung hat gezeigt, dass Tau nur bei älteren Menschen wichtig ist. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Die Studie wurde an Mäusen durchgeführt. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Deutsche Forschungsgemeinschaft (DFG)</strong></p>
+    <p>Die DFG ist eine der größten Förderorganisationen für die Forschung in Deutschland und unterstützt vielfältige Forschungsprojekte.</p>
+    <p><a href="https://www.dfg.de" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Hard</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What did you find most interesting about the role of tau protein in memory?</li><li>How do you think this research could impact future Alzheimer's studies?</li><li>In your opinion, what are the most critical factors to consider in studying memory?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">9</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Goethe B1 Lesen Teil 1 tests global reading (gist), not word-for-word understanding. On the real exam you have limited time per text -- getting the gist fast matters more than parsing every word correctly.</p></div><ol><li>richtig</li><li>falsch</li><li>richtig</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

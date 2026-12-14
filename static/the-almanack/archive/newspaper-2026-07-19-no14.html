@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | July 19, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">19°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">23°C / 13°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">No. 14</span>
+            <span>Sunday, July 19, 2026</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/tired-woman-long-term-illness-fatigue.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the realm of neuroscience, an innovative study highlights how non-invasive brain-computer interface (BCI) training can accelerate perceptual learning by amplifying specific neural signatures. This breakthrough could pave the way for advanced cognitive training techniques. Furthermore, recent clinical trials reveal a common antidepressant, fluvoxamine, demonstrating potential in reducing fatigue associated with long COVID, offering hope to millions worldwide.</p><p>Another noteworthy development in neuroscience underscores the negative impacts of high-frequency television viewing during midlife, which has been linked to significant long-term brain changes such as cortical atrophy. This research raises important public health concerns about lifestyle habits and brain health over time.</p><p>Together, these stories encapsulate a vibrant intersection of technology and biology, propelling us towards new frontiers in understanding and enhancing human cognition and health.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Bridging AI Safety and Innovation: Insights from the Australian Forum and Emerging Challenges</h1>
+
+<p>Today’s AI Chronicle delves into pivotal developments from the Australian AI Safety Forum 2026, spotlighting the rapidly evolving AI landscape shaped by diverse expert perspectives. Hosted at The University of Sydney, the forum illuminated the accelerating capabilities of frontier AI models and underscored the increasing complexity of their associated risks and responsibilities.</p>
+
+<p>Parallel to these discussions, emerging technical and ethical challenges continue to surface—from the difficulty in detecting AI-generated text that mimics human style, to the alarming confidence levels of AI in high-stakes diagnostic tasks like radiology. This edition highlights how innovation, safety, and governance remain deeply intertwined in navigating the next AI frontier.</p>
+
+<h2>Key Developments</h2>
+
+<p>Today’s news reflects a broad thematic tension between the promise of advanced AI tools and the urgent need for robust safety mechanisms. The Australian AI Safety Forum set the stage, reinforcing a global consensus on the uneven and fast-paced growth of AI capabilities, while fostering cross-sector dialogue. Meanwhile, researchers and practitioners grapple with practical safety issues such as AI miscalibration in medical imaging and the limits of current AI text detectors facing stylistic mimicry.</p>
+
+<p>The intersection of technical innovation and governance is also prominent. Discussions around cryptographic sandboxing innovations for “unfriendly AI” suggest fresh avenues for safe experimentation. Yet, the absence of substantial regulatory updates today reminds us of the continuing gap between rapid technological progress and the establishment of comprehensive legal and oversight frameworks.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>The Australian AI Safety Forum 2026 presented a comprehensive view on AI risks based on the International AI Safety Report, emphasising rapid and uneven capability improvements in frontier models. <a href="https://www.lesswrong.com/posts/pq78rH7YAM5PQMYXw/takeaways-from-the-australian-ai-safety-forum">Read more</a></li>
+  <li>Concerns persist over AI chatbots in radiology, where models exhibit high confidence in incorrect diagnoses, highlighting the need for AI systems to recognise and defer uncertain cases to human experts. <a href="https://the-decoder.com/ai-chatbots-reading-x-rays-can-be-dangerously-confident-even-when-theyre-wrong/">Details here</a></li>
+  <li>Epoch AI’s evaluation of AI text detectors reveals up to 48% miss rates for scientific writing when language models mimic authors’ styles, thereby challenging the reliability of current detection tools. <a href="https://the-decoder.com/ai-text-detectors-struggle-when-language-models-mimic-an-authors-style/">Explore findings</a></li>
+  <li>A new approach using Secure Multi-Party Computation proposes a more secure and efficient alternative to Homomorphic Encryption for sandboxing dangerous AI, avoiding reliance on computational assumptions. <a href="https://www.lesswrong.com/posts/PG2RupAvCNqZ5PAvu/a-solution-to-cryptographic-boxes-for-unfriendly-ai">Learn more</a></li>
+  <li>Philosophical work on endogenous alignment highlights parallels between human socialisation processes and potential AI alignment strategies, enriching the conceptual toolkit for AI behaviour shaping. <a href="https://www.alignmentforum.org/posts/xWZpwPPp5nR9rZq3x/endogenous-alignment">Read the discussion</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No major updates on AI regulation, GDPR changes, or governance initiatives were reported today. The regulatory environment remains an area demanding vigilance as AI capabilities accelerate.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li>Claude Code has transitioned to using Bun, a runtime written in Rust, signalling growing interest in performance-optimised tooling for AI development. <a href="https://simonwillison.net/2026/Jul/19/claude-code-in-bun-in-rust/#atom-everything">More details</a></li>
+  <li>SQLite introduced a new query explainer tool enhancing database query transparency and debugging ease, adding to the toolkit for managing AI data workloads. <a href="https://simonwillison.net/2026/Jul/18/sqlite-query-explainer/#atom-everything">See the announcement</a></li>
+  <li>A recent framework proposes red lines and oversight mechanisms for government AI contracts, aiming at balancing trust minimisation and accountability within high-stakes public sector deals. <a href="https://www.alignmentforum.org/posts/CCt9oy8axcdvaGcPE/a-red-line-and-oversight-framework-for-government-ai">Read the proposal</a></li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Takeaways from the Australian AI Safety Forum</strong> – The forum brought together over 100 AI experts to discuss the evolving landscape of AI capabilities and accompanying risks. Leveraging the International AI Safety Report, the event stressed the uneven yet rapid advancement of frontier models and the necessity for cross-disciplinary cooperation on safety measures. <a href="https://www.lesswrong.com/posts/pq78rH7YAM5PQMYXw/takeaways-from-the-australian-ai-safety-forum">Read more</a></p>
+
+<p><strong>AI Text Detectors Struggle with Style Mimicry</strong> – Research by Epoch AI found major AI text detectors miss up to 48% of AI-generated scientific texts when the models deliberately imitate an author’s linguistic style. This highlights risks for academic integrity and challenges for detection technologies in critical domains. <a href="https://the-decoder.com/ai-text-detectors-struggle-when-language-models-mimic-an-authors-style/">Explore findings</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>A Solution to Cryptographic Boxes for Unfriendly AI</strong> – A new proposal advocates Secure Multi-Party Computation over Homomorphic Encryption for sandboxing dangerous AI without computational assumptions, promising faster and theoretically stronger protection. This represents a potential leap forward in technical AI safety infrastructure. <a href="https://www.lesswrong.com/posts/PG2RupAvCNqZ5PAvu/a-solution-to-cryptographic-boxes-for-unfriendly-ai">Learn more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news underscores that while AI innovation continues apace, safety and governance challenges grow ever more complex and urgent. The Australian AI Safety Forum exemplifies a maturing effort to unify disparate stakeholder views and knowledge to address these issues holistically. However, practical gaps remain, such as insufficient trustworthiness in AI diagnostic tools and weaknesses in detection of AI-generated content.</p>
+
+<p>Technological advances like Secure Multi-Party Computation hint at promising new directions for safeguarding future systems, but these must be integrated carefully into broader oversight frameworks. The continued lack of regulatory updates suggests that policymakers are yet to fully respond to these fast-moving developments. For AI stakeholders, staying abreast of interdisciplinary safety research and pushing for clear, enforceable governance mechanisms will remain paramount in the coming months.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Rethinking AI Safety: Insights from the Australian AI Safety Forum 2026</h1>
+
+<p class="article-lead">The 2026 Australian AI Safety Forum at The University of Sydney brought together diverse stakeholders to address pivotal questions surrounding AI safety. Led by luminary Yoshua Bengio, the forum highlighted significant advancements, risks, and the pressing need for international cooperation in AI governance.</p>
+            <div class="article-image">
+                <img src="https://res.cloudinary.com/lesswrong-2-0/image/upload/v1784423570/lexical_client_uploads/sbfjwkjdlnxudan3u8fx.png" alt="image.png" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>The forum was rooted in the <a href="https://internationalaisafetyreport.org/publications">2026 International AI Safety Report</a>, spearheaded by Yoshua Bengio. The report, with input from over 100 experts across 30 countries, set the stage for discussions on current AI capabilities, emerging risks, and future trajectories. Key topics included the rapid yet uneven improvement of AI models, potential societal harm, and the looming risk of losing control over AI systems. A layered risk management strategy emphasizing technical, governance, and societal resilience was recommended.</p>
+
+<h2>Why This Matters</h2>
+<p>As AI systems become integral to global infrastructure, understanding and managing their risks is critical. AI is increasingly involved in complex, autonomous tasks, yet still faces reliability issues such as fabricating information or producing flawed code. Simultaneously, it's being weaponised in scams, cyberattacks, and potentially even for creating biological weapons. The forum underscores the urgency to balance progress with precaution, ensuring that our governance and safety measures can keep pace with AI developments.</p>
+
+<h2>How It Works</h2>
+<p>Evaluative methods for AI are evolving. Traditional benchmarks focusing on task completion miss the broader picture of agentic AI, which involves sustained interactions and tool usage. Sessions highlighted gaps in current evaluation methods, particularly for systems operating autonomously over time. There's a growing need for comprehensive assessments that track an AI's decision-making processes, tool selection, and ability to recover from errors.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The potential for recursive self-improvement in AI, where systems autonomously refine and enhance their capabilities, poses both opportunities and dangers. While promising accelerated innovation, it raises the spectre of uncontrollable AI growth. Discussions at the forum indicated a consensus on preemptive development of safety measures. Yet, uncertainties regarding the appropriate safeguards and risk severity persist. The forum also discussed offensive cybersecurity advancements and the emergence of "Dark AI" products, illustrating the dual-use nature of AI technologies.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Australian researchers from Lyptus Research explored AI's recursive self-improvement, noting trait stability across generations of AI "successor" agents. However, questions remain on how traits might evolve under varied conditions. METR's findings on the rapid improvement of AI in cybersecurity tasks further emphasize the need for dynamic evaluation methods. Discussions also covered Australia's geopolitical positioning, advocating for roles in AI safety evaluation and assurance industries, leveraging its regional strengths.</p>
+
+<h2>The Bigger Picture</h2>
+<p>The forum reflects a broader trend towards collaborative and multidisciplinary approaches to AI safety, reinforcing the notion that no single entity can address the complexities involved. AI's influence spans diverse sectors, demanding input from technical, ethical, and governance experts worldwide. As nations ponder their roles in AI governance, Australia’s focus on evaluation and assurance could serve as a model for others. The emphasis on shared responsibility and evidence-based decision-making captures a crucial shift in AI framework thinking.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.lesswrong.com/posts/pq78rH7YAM5PQMYXw/takeaways-from-the-australian-ai-safety-forum">LessWrong</a></p>
+<p><strong>Further Reading:</strong> <a href="https://internationalaisafetyreport.org/publications">2026 International AI Safety Report</a>, <a href="https://www.aisafetyforum.au/videos">Recorded Sessions from the Australian AI Safety Forum</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience news reveals exciting progress in brain-computer interface (BCI) technology and fresh insights into the long-term effects of lifestyle factors on brain health. A standout breakthrough shows that non-invasive BCI training can actively amplify specific brainwaves related to detecting subtle errors, accelerating how quickly people learn to perceive and correct mistakes. This advance not only deepens our understanding of neural error processing but also paves the way for enhanced neurofeedback therapies.</p>
+
+<p>Meanwhile, clinical neuroscience offers hope for those battling the debilitating fatigue of long COVID, as a commonly used antidepressant, fluvoxamine, demonstrated promising effectiveness in reducing symptoms and improving life quality in a large clinical trial. Other research highlights cautionary tales: heavy midlife television watching is now linked to measurable brain shrinkage, and popular artificial sweeteners may accelerate cognitive ageing. These findings underline the critical influence of everyday behaviours on brain health, emphasising the need for ongoing public health awareness.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Non-invasive brain-computer interface training can amplify the Error Positivity (Pe) brainwave, speeding up perceptual learning and error detection (<a href="https://neurosciencenews.com/bci-error-positivity-pe-wave-perceptual-learning-31079/">Neuroscience News</a>).</li>
+  <li>Frequent television viewing during midlife is associated with long-term cortical atrophy and degradation of white matter in the brain (<a href="https://neurosciencenews.com/television-cortical-atrophy-31078/">Neuroscience News</a>).</li>
+  <li>Adults consuming high amounts of artificial sweeteners experience faster declines in memory and cognitive function, especially under 60 or with diabetes, suggesting a link to accelerated brain ageing (<a href="https://www.sciencedaily.com/releases/2026/07/260717033213.htm">ScienceDaily</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>A low-cost antidepressant, fluvoxamine, significantly reduces fatigue and improves quality of life in people suffering from long COVID, marking a possible first effective medication for this condition (<a href="https://www.sciencedaily.com/releases/2026/07/260718010158.htm">ScienceDaily</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>The most notable AI-related neuroscience advancement today involves the use of brain-computer interfaces (BCIs) that employ neurofeedback to amplify the brain’s own error-signalling waves. This intersection of AI and neuroscience exemplifies how machine learning and signal processing can enhance natural neural functions, potentially leading to smarter neurorehabilitation tools and brain training programmes.</p>
+
+<p>By actively modulating neural signatures like the Error Positivity wave, these BCI systems demonstrate a real-time synergy between artificial systems and biological brain activity. Such research holds promise not only for clinical therapies but also for improving AI systems inspired by human error monitoring and adaptive learning processes.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>An Unexpected Ally: Antidepressant Offers Hope Against Long COVID Fatigue</h1>
+
+<p class="article-lead">A groundbreaking trial suggests that fluvoxamine, a common antidepressant, may significantly reduce fatigue in long COVID patients, potentially marking a turning point in treating the pervasive aftermath of the pandemic.</p>
+            <div class="article-image">
+                <img src="https://www.sciencedaily.com/images/1920/tired-woman-long-term-illness-fatigue.webp" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>In a significant breakthrough led by McMaster University in collaboration with international institutions, researchers discovered that fluvoxamine, an inexpensive and widely available antidepressant, could alleviate fatigue associated with long COVID. Conducted in Brazil with 399 participants, the <a href="http://dx.doi.org/10.7326/ANNALS-25-03959">study</a> employed a randomised, placebo-controlled approach. Notably, fluvoxamine demonstrated a 99% probability of outperforming a placebo in terms of fatigue reduction and quality of life enhancement, as published in the <em>Annals of Internal Medicine</em>.</p>
+
+<h2>Why This Matters</h2>
+<p>Long COVID has impacted millions globally, causing persistent fatigue that disrupts work, family, and daily activities. Current treatments are mostly supportive due to a lack of evidence-based pharmacological options. This trial represents a critical step in providing clinically proven solutions to improve the lives of those suffering from this debilitating syndrome.</p>
+
+<h2>How It Works</h2>
+<p>Fluvoxamine, known for modulating serotonin levels to treat depression, is hypothesised to exert effects on neuroinflammation and immune responses, which are believed to be mechanisms underlying long COVID symptoms. The trial's Bayesian adaptive design allowed for nimble adjustments and early termination of ineffective treatments, thereby expediting robust conclusions.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The promising results of this study could lead to widespread clinical adoption of fluvoxamine for long COVID fatigue, influencing future treatment guidelines. However, researchers emphasize the need for further investigation to identify subsets of patients who would benefit the most and to explore combination therapies with upcoming treatment strategies.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Edward Mills, senior author and professor at McMaster University, highlights the trial as "an important step forward for patients". Gilmar Reis, lead author, underscores the importance of the trial's adaptive design, emphasizing its efficiency in discerning results. Both affirm that while fluvoxamine presents a viable risk, complementary research is essential to refine treatment paradigms.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This research contributes to a broader narrative within neuroscience, emphasizing the complex interplay between mental health medications and their potential applications in treating neurological symptoms beyond their original scope. It underscores the value of interdisciplinary approaches in addressing evolving health challenges.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/07/260718010158.htm">ScienceDaily</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.7326/ANNALS-25-03959">The Effect of Fluvoxamine and Metformin for Fatigue in Patients With Long COVID</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Erkenntnis</strong> - the insight<br><em>Die Erkenntnis über die Risiken der KI ist wichtig. (The insight about the risks of AI is important.)</em></li><li><strong>der Ansatz</strong> - the approach<br><em>Ein neuer Ansatz zur Behandlung von Long COVID wurde gefunden. (A new approach to treating long COVID has been found.)</em></li><li><strong>die Verantwortung</strong> - the responsibility<br><em>Die Verantwortung für künstliche Intelligenz liegt bei den Entwicklern. (The responsibility for artificial intelligence lies with the developers.)</em></li><li><strong>das Medikament</strong> - the medication<br><em>Das Medikament verbessert die Lebensqualität der Patienten. (The medication improves the quality of life for patients.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Nebensätze (subordinate clauses)</h3>
+    <p>Nebensätze sind Satzteile, die nicht alleine stehen können und zusätzliche Informationen geben. Sie beginnen häufig mit Konjunktionen wie 'weil', 'obwohl' oder 'dass'. Beispiel: 'Ich glaube, dass das Medikament hilfreich ist.'</p>
+  </div><div class="german-exercise german-recall">
+      <h3>Wiederholung (Recall)</h3>
+      <p>der Fortschritt, die Studie, das Risiko, der Teilnehmer, die Wirkung</p>
+      <p>What is a significant insight you gained from the articles about AI safety or long COVID?</p>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>German Innovations in Medicine</strong></p>
+    <p>Germany is known for its significant contributions to medical research, particularly in pharmacology and technology.</p>
+    <p><a href="https://www.germanhealthcare.com/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>How do you think AI will change our lives in the future?</li><li>What do you consider the most important aspects of health care?</li><li>Reflect on a situation where you felt responsible for a decision.</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> No direct exam equivalent -- this is just a self-check for whether a word survived a few days without being prompted.</p></div><p>This can vary; share what you learned, such as understanding the importance of AI safety or the role of antidepressants in treating long COVID.</p></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

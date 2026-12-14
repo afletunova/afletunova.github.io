@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | October 27, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">◐</span>
+                    <span class="weather-temp">10°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Partly Cloudy</div>
+                <div class="weather-details">14°C / 4°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Tuesday, October 27, 2026</span>
+            <span>No. 116</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.thetransmitter.org/wp-content/uploads/2026/10/LEDE-1200_Screenshot-2026-10-23-at-2.03.49-PM.png" alt="Research image of whole-brain 3D visualizations of pixels colored by their corresponding lipizone." />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In neuroscience, the day’s most arresting work ranges from the molecular to the social. One study puts lipids at the centre of whole-brain mapping for the first time in mice, revealing an unexpectedly rich chemical landscape that shifts across pregnancy and ageing; another suggests that brain stimulation can briefly undo sexual objectification by restoring more holistic person-perception. Together, these findings point to a field increasingly able to connect brain chemistry, behaviour and experience in ways that could reshape how we think about development, cognition and social bias.</p><p>Elsewhere in the neuroscience feed, researchers are probing the circuitry of empathy and learning with striking specificity. A study on vicarious threat suggests hippocampal place cells may anchor others’ suffering to our own mental maps, offering a fresh route into trauma-related memory formation, while work on autism and adaptation continues the effort to explain why some brains respond differently to negative feedback and confidence signals. Even the more eye-catching reports on exercise and depression, and amyloid proteins in reproduction, reinforce a broader theme: biological systems often do double duty, and mechanisms associated with disorder can turn out to have surprising physiological roles.</p><p>The AI and technology desk is quieter today, but the most consequential thread remains the long-running question of how neuroscience and artificial intelligence continue to shape one another. One article revisits that relationship directly, asking what happens now that the field that helped inspire AI is moving along its own path, with David Sussillo tracing where the two may still meet. A companion piece on citation graphs argues that conventional metrics may understate neuroscience’s influence on AI, suggesting the intellectual traffic between the disciplines is broader and more human than citation counts alone capture.</p><p>For readers, the common thread is influence: how ideas migrate between fields, how biological systems reveal hidden complexity, and how apparently narrow findings may have implications far beyond the lab. Today’s edition offers several stories that are not merely novel, but structurally important — the kind of research that can change the questions scientists ask next.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI’s Double Mandate: Safer Systems, Cheaper Models, and the Push to Govern at Scale</h1>
+
+<p>Today’s AI coverage points to a field under two simultaneous pressures: companies are racing to make models cheaper, faster and more useful in real-world tasks, while researchers and policymakers are trying to ensure those systems behave in ways that are aligned, auditable and socially acceptable. The latest work on autonomous cyber defence, clinical audio-metadata alignment and off-policy evaluation suggests the safety and evaluation agenda is becoming more technical, more granular and more operational.</p>
+
+<p>At the same time, OpenAI’s latest model and pricing moves underscore the commercial stakes. The launch of GPT-6.1 Terra, alongside integrations into code review and security tooling, signals a broader push to embed frontier systems into everyday enterprise workflows. But critics are also widening the lens, arguing that the focus on catastrophic AI failures risks overlooking the quieter, more routine harms that users experience at scale.</p>
+
+<h2>Key Developments</h2>
+
+<p>The day’s news reflects a maturing AI ecosystem in which model capability is no longer the only story. Safety researchers are increasingly focused on alignment under changing conditions, test-time control and hidden spillovers from training methods, while product teams are packaging models for practical use in coding, security and computer control. Governance is also becoming more operational, with enterprise gateway systems and policy-driven controls appearing alongside the models themselves.</p>
+
+<p>Another clear theme is the move from abstract risk to measurable trade-offs. Whether in cyber defence, clinical data pairing or model selection for evaluation, the question is not simply whether AI works, but under what constraints, with what side-effects, and how well those side-effects can be detected. That shift is likely to define the next phase of AI safety work as much as model scaling will define the next phase of product competition.</p>
+
+<h2>AI Safety Updates</h2>
+<ul>
+  <li>Researchers proposed a method for aligning autonomous cyber defence agents at test time, aiming to adjust reinforcement learning policies without costly retraining and to better balance security against confidentiality, integrity and availability goals. <a href="https://arxiv.org/abs/2610.33234">Read more</a></li>
+  <li>A new preprint, <em>Correspondence Is Not Transfer: A Pairing-Controlled Audit of Clinical Audio-Metadata Alignment</em>, highlights continuing concerns about whether matched training data truly transfers useful alignment signals in clinical AI systems. <a href="https://arxiv.org/abs/2610.35747v1">Read more</a></li>
+  <li>LessWrong commentary on propensity entanglement explores how post-training changes can spill over into unintended traits, raising questions about whether fine-tuning and supervised training can reliably isolate targeted behaviours. <a href="https://www.lesswrong.com/posts/eD84A7C5jhhXNEhCQ/a-big-case-study-of-propensity-entanglement">Read more</a></li>
+  <li>MIT Technology Review published a critique arguing that AI safety debate remains too concentrated on catastrophic scenarios while neglecting the ordinary harms produced by widely deployed products. <a href="https://www.technologyreview.com/2026/10/26/1147645/the-focus-on-ai-safety-disasters-ignores-everyday-harms/">Read more</a></li>
+</ul>
+
+<h2>Regulatory Landscape</h2>
+<p>There were no major AI Act, GDPR or formal regulatory announcements in today’s batch of articles. However, several stories point to the growing importance of governance-by-design in enterprise AI deployment, suggesting that policy controls are increasingly being built into infrastructure rather than imposed only after deployment.</p>
+<ul>
+  <li>Researchers presented a policy-driven, multi-vendor LLM gateway on Envoy, a sign that enterprise AI governance is moving towards programmable traffic controls, routing rules and operational oversight. <a href="https://arxiv.org/abs/2610.35509v1">Read more</a></li>
+  <li>OpenAI’s work on ChatGPT usage across nearly 100 countries offers a data-driven view of how AI tools are spreading through workplaces, a dataset likely to be relevant for future policy discussions around labour, productivity and transparency. <a href="https://openai.com/index/chatgpt-expanding-world-of-work">Read more</a></li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Technology &amp; Innovation</h2>
+<ul>
+  <li>OpenAI introduced GPT-6.1 Terra, describing it as a faster, more capable model for computer use and everyday tasks. The company also said the model halves API prices compared with its predecessor. <a href="https://openai.com/index/introducing-gpt-6-1-terra">Read more</a></li>
+  <li>A follow-up report argued that GPT-6.1 Terra delivers strong “intelligence per dollar”, especially for computer control and routine workloads, intensifying competition on cost as well as capability. <a href="https://the-decoder.com/gpt-6-1-terra-halves-openais-api-prices-and-still-gains-ground-on-its-larger-models/">Read more</a></li>
+  <li>OpenAI showcased GPT-6.1 Astra in a case study with Greptile, where the model is used to test user workflows and extend bug detection beyond traditional code review. <a href="https://openai.com/index/greptile-code-review-codex-astra">Read more</a></li>
+  <li>OpenAI also highlighted GPT-6.1 Sol in a CodeRabbit security workflow, where the model helps investigate vulnerabilities across complex codebases and supports developer review. <a href="https://openai.com/index/gpt-6-1-sol-coderabbit-code-security">Read more</a></li>
+  <li>The new EARS paper introduces evidence-aware retrieval using sound and motion for budgeted video reasoning, pointing to more efficient multimodal systems that can decide when to spend compute. <a href="https://arxiv.org/abs/2610.35536v1">Read more</a></li>
+  <li>A study on model selection for off-policy evaluation proposes pairwise Bellman validation, part of a broader effort to make evaluation methods more reliable in reinforcement-learning settings. <a href="https://arxiv.org/abs/2610.35748v1">Read more</a></li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>GPT-6.1 Terra and the price war in frontier AI</strong> - OpenAI’s new Terra model is notable not only for its capability but for its pricing strategy: the company says API costs are being cut in half. That is likely to accelerate adoption across enterprise software, while also putting pressure on rivals to justify higher-priced models. <a href="https://openai.com/index/introducing-gpt-6-1-terra">Read more</a></p>
+
+<p><strong>Policy-driven LLM gateways move governance into infrastructure</strong> - The Envoy-based enterprise gateway paper suggests a practical shift in AI control: rather than relying on one-off policy documents, organisations are building governance directly into the path that model requests take. If adopted widely, such systems could become the plumbing for compliance, routing, logging and vendor management. <a href="https://arxiv.org/abs/2610.35509v1">Read more</a></p>
+
+<p><strong>Adaptive test-time shaping for cyber defence agents</strong> - The cyber defence alignment paper tackles a hard problem: how to keep autonomous security agents useful during an active attack without letting them over-prioritise one objective at the expense of others. Its emphasis on adjusting behaviour at test time, rather than retraining, makes it particularly relevant for fast-moving operational environments. <a href="https://arxiv.org/abs/2610.33234">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>The most important trend in today’s coverage is the convergence of capability and control. Frontier models are becoming cheaper and easier to deploy, but the same organisations shipping those systems are also investing in tools for alignment, evaluation and security oversight. That suggests a market in which trust and operability are becoming competitive features, not just compliance obligations.</p>
+
+<p>For readers, the key question is whether governance can keep pace with deployment. The technical papers point towards more sophisticated methods for shaping behaviour, measuring spillover and controlling enterprise traffic, but the broader commentary is a reminder that safety cannot be reduced to a handful of headline risks. The next phase of AI development may be defined less by one dramatic breakthrough than by how well the industry manages the cumulative effects of thousands of smaller ones.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Autonomous Cyber Defenders Get a New Alignment Playbook</h1>
+
+<p class="article-lead">A new arXiv paper, <a href="https://arxiv.org/abs/2610.33234">“Alignment of Autonomous Cyber Defense Agents via Adaptive Policy Shaping”</a>, tackles a problem that sits at the fault line between AI safety and real-world security: how to keep autonomous defence systems aligned with human intent while they are acting under pressure. Its central contribution is a test-time alignment framing, aimed at situations where defenders cannot stop, retrain, or manually correct the agent in the middle of an attack.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The paper argues that autonomous cyber defence agents will increasingly be asked to operate in live environments where the cost of hesitation is high and the cost of error can be worse. In that setting, conventional alignment methods — the ones used before deployment, during training, or through periodic retraining — may be too slow or too brittle. The work therefore shifts the alignment problem to <em>test time</em>: the moment when an agent is already deployed and responding to threats. Its proposed answer is <em>adaptive policy shaping</em>, a way of steering the agent’s decisions as conditions change rather than assuming the original training regime will remain adequate throughout an intrusion.</p>
+
+<p>That framing makes the paper notable. Rather than treating alignment as a one-off filter applied before release, it treats alignment as a moving target. In cyber defence, where attacks unfold dynamically and the environment can become adversarial in seconds, that is a more realistic operational model. The source material highlights the paper as a technically substantive contribution precisely because it joins three difficult domains at once: reinforcement learning, security, and human oversight.</p>
+
+<h2>Why This Matters</h2>
+<p>Cyber defence is one of the clearest near-term applications for autonomous AI agents, but it is also one of the most dangerous. A defensive system that acts too slowly may fail to stop a breach; one that acts too aggressively may disable legitimate services, lock out users, or trigger cascading operational damage. The paper’s importance lies in recognising that this tension cannot always be solved by better pre-deployment training alone. In the middle of an attack, defenders may not have the luxury of retraining models, collecting new data, or pausing to redefine policy.</p>
+
+<p>That makes “alignment at test time” more than a technical convenience. It is an operational necessity. If autonomous cyber defenders are to be trusted in environments where response time matters, they need mechanisms that keep their behaviour tethered to human priorities even as the threat landscape shifts. The paper is therefore relevant not just to security teams, but to the broader question of how AI systems can remain governable once they are released into fast-moving, high-stakes settings.</p>
+
+<h2>How It Works</h2>
+<p>At a high level, reinforcement-learning agents learn policies — mappings from observations to actions — that maximise some notion of reward. In cyber defence, that reward might reflect successful detection, interruption of malicious activity, containment of damage, or efficient use of limited response resources. But a reward function alone does not guarantee that the agent will behave in a way a human operator would regard as acceptable, especially when the environment shifts or the attack itself is trying to manipulate the system.</p>
+
+<p>The paper’s idea of <em>adaptive policy shaping</em> is designed to address that gap. Rather than allowing the agent’s policy to run unchanged once deployed, the method aims to shape decisions dynamically during operation, adapting the policy in response to emerging conditions. The source material presents this as a form of test-time alignment: a way to inject oversight into the agent’s decision process without depending on full retraining. That matters because the operational context in cyber defence is not static. The same agent may face reconnaissance, lateral movement, privilege escalation, or exfiltration attempts, each demanding a different balance of caution and assertiveness.</p>
+
+<p>Crucially, the paper’s framing suggests that alignment is not just about preventing obviously harmful actions. It is also about preserving the intended trade-off between autonomy and supervision. A well-aligned defensive agent must still be decisive, but it must be decisive in ways that reflect the defender’s goals, constraints, and tolerance for disruption. The adaptive policy shaping approach is presented as a mechanism for keeping that balance intact while the system is already on the front line.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>If this line of research proves robust, it could influence how autonomous security tools are designed and deployed. The most immediate implication is practical: defenders may eventually be able to supervise AI systems not by constantly interrupting them, but by giving them a policy layer that can be adjusted in real time. That would be especially useful in incidents where human operators are overloaded or where response windows are too short for manual review.</p>
+
+<p>There is also a broader research implication. Much of AI alignment work has focused on getting models to behave properly before deployment. This paper points towards a complementary agenda: aligning systems while they are in motion, under adversarial pressure, and subject to changing constraints. That is a harder problem, but arguably the more realistic one for operational AI. It may also influence future work on other autonomous agents that act in dynamic environments, not just cyber defenders.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>At the same time, the source material itself implies a set of open questions. Any adaptive mechanism that changes behaviour at test time raises issues of stability, reliability, and control. If policy shaping is too rigid, the agent may lose the very responsiveness that makes it useful. If it is too flexible, it may drift in ways that are hard to predict or audit. The paper’s significance, then, lies partly in surfacing that trade-off clearly: real-world alignment may require live adjustment, but live adjustment introduces its own governance problem.</p>
+
+<h2>The Bigger Picture</h2>
+<p>The paper fits into a wider shift in AI safety from static evaluation towards continual oversight. As systems become more autonomous, the hardest question is often not whether they can perform a task, but whether they can keep performing it safely when conditions change. That is especially true in security, where the environment is inherently strategic and adversarial. An attacker is not a passive source of noise; they may actively exploit the agent’s assumptions, timing, or response patterns.</p>
+
+<p>Seen in that light, the paper is part of a larger move towards designing AI systems that remain corrigible in the wild — systems that can still be steered after deployment, not just before it. That concern is central to AI safety more generally, but cyber defence gives it immediate practical force. The stakes are concrete, the feedback loops are fast, and the margin for error is narrow. The paper’s contribution is to treat that reality not as a deployment inconvenience, but as the core alignment problem itself.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2610.33234">arXiv</a></p>
+<p><strong>Further Reading:</strong> <a href="https://arxiv.org/abs/2610.33234">Alignment of Autonomous Cyber Defense Agents via Adaptive Policy Shaping</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>The Almanack: Neuroscience News Summary</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s neuroscience news was led by a strikingly broad set of findings: from lipid chemistry across the whole mouse brain, to fresh clues about how the hippocampus stitches together others’ experiences with our own memories. The day’s research suggests that brain science is moving beyond neurons alone, with lipids, memory circuits and social cognition all taking centre stage in ways that could reshape how we think about development, ageing and disease.</p>
+<p>One standout story will receive fuller treatment elsewhere in this issue: the first whole-brain lipid atlas in mice, which points to surprising complexity in brain fats across pregnancy and ageing. Beyond that, the most immediately practical developments concern mental health and autism, while the NeuroAI coverage offers a useful reminder that the relationship between artificial intelligence and neuroscience is still evolving rather than converging neatly.</p>
+<p>Several of the day’s stories also underline a familiar but important theme: the brain is not just a passive receiver of information, but an active predictor, filter and memory-maker. Whether it is emotional relevance helping speech cut through noise, or rest helping consolidate socially learned fear, the newest studies are adding detail to how experience becomes lasting change in the brain.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Researchers uncovered new complexity in brain lipids with the first whole-brain lipid atlas in mice, suggesting these molecules may play a larger role than expected in pregnancy and ageing (<a href="https://www.thetransmitter.org/lipids/lipids-enter-brain-mapping-limelight/">source</a>).</li>
+  <li>A study on social learning found that hippocampal place cells can link spatial maps with another person’s emotional distress, offering a possible mechanism for vicarious fear memories and related trauma effects (<a href="https://neurosciencenews.com/social-experience-memory-learning-32343/">source</a>).</li>
+  <li>New work on the “cocktail party effect” suggests that emotional relevance helps the brain track speech more effectively in noisy settings, while abrupt topic shifts make comprehension harder (<a href="https://neurosciencenews.com/cocktail-party-effect-why-emotion-cuts-through-noise/">source</a>).</li>
+  <li>Autism-related research reported that people on the spectrum show dampened brain responses to negative feedback and confidence signals, helping explain why adapting to change can be more difficult (<a href="https://neurosciencenews.com/adaption-autism-neuroscience-32342/">source</a>).</li>
+  <li>A separate roundup of autism research highlighted behavioural phenomics in zebrafish, a reminder that animal models are still being used to probe complex social and developmental traits (<a href="https://www.thetransmitter.org/spectrum/behavioral-phenomics-in-zebrafish-and-more/">source</a>).</li>
+  <li>Another paper, albeit outside the brain proper, reported that amyloid fibrils in semen may help protect and deliver genetic material during reproduction, showing how a molecule infamous in Alzheimer’s can have very different biological roles (<a href="https://neurosciencenews.com/amyloid-fibrils-genetics-sperm-cells-neuroscience-32339/">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Non-invasive brain stimulation temporarily reduced sexual objectification bias in a new study, restoring a more holistic recognition of women shown in sexualised images (<a href="https://neurosciencenews.com/brain-stimulation-objectification-32344/">source</a>).</li>
+  <li>A nationwide analysis of All of Us data found that daily steps and moderate-to-vigorous exercise were linked to lower depression severity even among people with high genetic risk, reinforcing the clinical value of movement as a protective factor (<a href="https://neurosciencenews.com/daily-exercise-genetics-depression-32340/">source</a>).</li>
+  <li>The social-memory study may also matter clinically, because understanding how vicarious fear is encoded could help researchers think more clearly about post-traumatic stress and socially transmitted anxiety (<a href="https://neurosciencenews.com/social-experience-memory-learning-32343/">source</a>).</li>
+  <li>Findings on altered feedback processing in autism could eventually inform interventions aimed at helping autistic people adapt to changing environments, although clinical translation remains early (<a href="https://neurosciencenews.com/adaption-autism-neuroscience-32342/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>The day’s NeuroAI coverage is less about a single breakthrough than about a field still sorting out its own history. One piece argued that citation graphs may understate neuroscience’s influence on artificial intelligence, because people, rather than papers alone, have carried ideas between the fields (<a href="https://www.thetransmitter.org/neuroai/commentary-citation-graphs-may-underestimate-neurosciences-influence-on-ai/">source</a>). Another countered that the sheer volume of neuro-inspired AI work already amounts to a substantial footprint, even if many of the links are indirect (<a href="https://www.thetransmitter.org/neuroai/commentary-the-rising-absolute-number-of-neuro-inspired-ai-papers-represents-a-substantial-footprint/">source</a>).</p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 4-CONTINUED: NEURO HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+<p>Meanwhile, a broader assessment of the bridge between neuroscience and AI concluded that the connection is real and growing, but still narrow and heavily focused on tools (<a href="https://www.thetransmitter.org/computational-neuroscience/examining-the-bridge-between-neuroscience-and-ai/">source</a>). A separate interview reflected on how the two fields have diverged since neuroscience helped inspire early AI, while still leaving room for future cross-fertilisation (<a href="https://www.thetransmitter.org/artificial-intelligence/neuroscience-gave-ai-its-start-what-happens-now/">source</a>).</p>
+              </div>
+          </div>
+          
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Lipids move from the sidelines to the centre of brain maps</h1>
+
+<p class="article-lead">For years, brain mapping has largely meant charting genes, cells and synapses. Now, two new studies are pushing lipids into that picture: one has produced the first high-resolution whole-brain lipid atlas in mice, while the other shows that age-related lipid changes in neural stem cells may help determine whether those cells can switch back on. Together, they suggest that the brain’s fat molecules are not just structural material, but an underappreciated layer of biology with their own geography and function.</p>
+            <div class="article-image">
+                <img src="https://www.thetransmitter.org/wp-content/uploads/2023/11/monaparis-14-cropped-768x768.png" alt="Headshot of Lauren Schenkman." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>The centrepiece of the new work is a Nature atlas that maps the spatial distribution of 172 membrane lipids across 109 brain sections from 11 mice, using mass spectrometry imaging. The result is a three-dimensional lipid map of the mouse brain at unprecedented resolution, revealing 539 molecularly distinct regions, which the researchers call “lipizones”. Those lipizones form a structure that is intricate, but not reducible to, maps built from gene expression alone. The atlas was described last month in <a href="https://doi.org/10.1038/s41586-026-11050-0">Nature</a>.</p>
+<p>The second study, published in <a href="https://doi.org/10.1126/sciadv.aeh9771">Science Advances</a> in July, looks at the temporal side of the same story. It tracks brain lipids in quiescent neural stem cells — cells that are temporarily inactive but can reactivate — and finds that as mice age, these cells shift towards lipids with polyunsaturated fatty acid, or PUFA, side chains. That shift makes the cells’ membranes less ordered, and the team says it may be tied to a decline in stem-cell function.</p>
+
+<h2>Why This Matters</h2>
+<p>Brain maps have been dominated by transcriptomics, which tracks RNA, and connectomics, which traces wiring. Lipids have often been left out because they are technically hard to study and biochemically messy: the same lipid can be made through multiple pathways, and altering one enzyme can change many different lipids at once. Yet, as Harvard’s Bruce Cohen notes, lipids are central to biology because they make up cellular and organelle membranes, provide energy and act as signalling molecules. “Anything that goes on with a cell goes across a membrane, along a membrane, within a membrane,” he says. “Most of us aren’t adequately exposed to the importance of lipids, and we should be.”</p>
+<p>That matters because the new atlas shows lipids revealing patterns that gene expression does not. In one cortical region linked to fine whisker sensation, Gioele La Manno and colleagues found 14 distinct lipizones that were not distinguishable by transcriptomics alone. The map also hints at a “shadow of connectivity”: long-range neurons leave behind myelin-rich lipid footprints that make distant regions look chemically similar. In other words, lipids appear to carry information about both local anatomy and large-scale connectivity.</p>
+
+<h2>How It Works</h2>
+<p>The atlas was built with mass spectrometry imaging, a technique that reads the chemical composition of tissue slices and places those signals back into anatomical space. Rather than measuring one molecule at a time, the approach allows researchers to survey many lipids across the brain and then cluster them into regions with similar molecular signatures. That is how the team arrived at 539 lipizones from 172 membrane lipids across 109 sections from 11 mice.</p>
+<p>Just as important, the study compared the lipid atlas with several RNA-based maps, including those of lipid-producing enzymes, metabolism-related genes and the Allen Brain Atlas transcriptome. The maps did not line up neatly. La Manno says that finding surprised him, especially because earlier in his career he had assumed that if something changes in a cell, the RNA should explain it. The new data suggest otherwise: the chemistry of a tissue can diverge from the gene-expression programme that produces it.</p>
+<p>The pregnancy findings in the atlas point to another layer of regulation. Lipid differences between male and female mice were smaller than the changes seen between mid-gestation pregnant females and non-pregnant females. Most lipizones shifted during pregnancy, some in size and others in composition. The cortical regions most affected suggest that the lipid remodelling may tune sensory circuits, possibly increasing sensitivity to pups. The enzymes behind these lipids are regulated by master regulators that respond to glucocorticoid receptors, linking lipid changes to stress-hormone signalling.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<h2>Implications and Future Directions</h2>
+<p>The immediate implication is that lipids should no longer be treated as a background variable in neuroscience. Cohen says the new mouse atlas offers “an important background structure” for future work on disease, ageing, drug exposure and environmental toxins. Without knowing what a healthy lipid landscape looks like, he argues, it is difficult to interpret what changes when things go wrong.</p>
+<p>For ageing research, the neural stem-cell findings are especially notable because they move lipids from correlation to potential causation. Scientists have long observed lipid changes in ageing and neurodegeneration, but Zhao says the field has lacked evidence on whether those changes are the cause or the consequence of disease. Being able to manipulate the lipidomic profile, she says, makes the lipidome “not simply a bystander” but an active participant. The fact that MBOAT2 overexpression increased the proportion of proliferating neural stem cells in old mice by 97 per cent is one reason the result is drawing attention.</p>
+<p>Still, the work leaves open important questions. Martin Giera, who was not involved in the new study, praises the stem-cell result as “new and solid” but notes that the ageing increase in PUFA could also reflect lysosomal dysfunction, which is known to occur in ageing neural stem cells. He also suggests that different technologies may eventually reveal hundreds, rather than dozens, of lipids in these cells. In other words, the current studies may be opening the door to a much denser chemical map than anyone has yet produced.</p>
+
+<h2>Expert Perspectives</h2>
+<p>La Manno is strikingly frank about how much the new atlas changed his own thinking. He recalls once insisting that the cell’s RNA should explain everything, only to discover that a cortical region could contain 14 lipizones invisible to transcriptomics. “You cannot, simply by looking at gene expression, understand the story,” he says.</p>
+<p>Cohen, meanwhile, frames the broader cultural problem: neuroscience has long elevated genes and proteins as the “prom kings and queens”, while lipids have remained in the wings. The new studies, he argues, are helping rebalance that hierarchy. Giera offers a more cautious but complementary view: the brain, he says, “looks like a cheese, and it is a cheese because 40 per cent of it is fat.” That chemical richness makes the field harder to study — but also potentially more informative.</p>
+
+<h2>The Bigger Picture</h2>
+<p>These studies fit a larger trend in neuroscience: the shift from viewing the brain as a purely electrical or genetic system to seeing it as a layered chemical ecology. Transcriptomics mapped which genes are active; connectomics mapped which cells are wired together. Lipidomics may now be revealing the physical and metabolic texture that sits between those views. For brain mapping, that means the next atlas may need to combine not just cells and genes, but membranes, myelin, hormones and local metabolism.</p>
+<p>There is also a broader lesson for neuroscience and, by extension, AI-inspired models of the brain. Biological systems are often described in terms of neat variables that can be separated and counted. These studies show why that can be misleading. Some of the most important information in the brain may not sit in a single gene or cell type, but in the chemical state of the tissue itself — a state that changes with pregnancy, age and likely disease. As researchers begin to chart that landscape more fully, they may find that the brain’s hidden complexity is not a complication to be ignored, but a key part of how it works.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.thetransmitter.org/lipids/lipids-enter-brain-mapping-limelight/">The Transmitter</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1038/s41586-026-11050-0">Nature atlas of the mouse brain lipidome</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1126/sciadv.aeh9771">Science Advances study on lipid changes in ageing neural stem cells</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Zuordnung</strong> - matching / assignment<br><em>Bei der Zuordnung der Aussagen zu den Texten muss man genau lesen. (When matching the statements to the texts, you have to read carefully.)</em></li><li><strong>das Lipid</strong> - lipid<br><em>Die Studie zeigt, dass bestimmte Lipide im Gehirn unterschiedlich verteilt sind. (The study shows that certain lipids are distributed differently in the brain.)</em></li><li><strong>der Atlas</strong> - atlas<br><em>Der neue Atlas macht die verschiedenen Bereiche im Mausgehirn sichtbar. (The new atlas makes the different areas in the mouse brain visible.)</em></li><li><strong>entdecken</strong> - to discover<br><em>Die Forschenden entdecken immer mehr Details über die Struktur des Gehirns. (Researchers are discovering more and more details about the brain’s structure.)</em></li><li><strong>sich unterscheiden</strong> - to differ<br><em>Die Lipidzonen unterscheiden sich je nach Region und Lebensphase. (The lipid zones differ depending on region and life stage.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Relativsätze mit Präpositionen</h3>
+    <p>Relativsätze mit Präpositionen verbinden zwei Informationen in einem Satz, ohne den Text unnötig zu wiederholen. Sie sind besonders nützlich, wenn man Dinge, Personen oder Studien genauer beschreiben will. Die Präposition bleibt im Relativsatz stehen und das Relativpronomen richtet sich nach dem Genus und Kasus. Beispiel: 'Das ist die Studie, über die viele Medien berichten.' In längeren Texten helfen solche Sätze, präziser und natürlicher zu formulieren.</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Zuordnen) - Ordne die Aussagen dem passenden Kurztext zu. Es gibt drei Texte, aber nur drei Aussagen. Achte auf Schlüsselwörter wie 'Mausgehirn', 'Schwangerschaft' und 'Alterung'.</h3><div class="lesen-texts"><p><strong>A:</strong> Eine Studie präsentiert die erste hochauflösende 3D-Karte des Mausgehirns. Dabei wurden 539 molekular unterschiedliche Zonen sichtbar.</p><p><strong>B:</strong> Zwei neue Untersuchungen zeigen, dass Lipide im Gehirn nicht nur gleich verteilt sind. Sie können sich während der Schwangerschaft deutlich verändern.</p><p><strong>C:</strong> Die Forschenden berichten außerdem, dass sich die Zusammensetzung mancher Lipidzonen mit zunehmendem Alter verändert.</p></div><ol><li>In dem Text geht es um einen neuen 3D-Atlas, der viele unterschiedliche Lipidzonen im Mausgehirn sichtbar macht. <span class="match-blank">Text: ____</span></li><li>Der Text betont, dass Schwangerschaft die Lipidverteilung im Gehirn beeinflussen kann. <span class="match-blank">Text: ____</span></li><li>Der Text beschreibt vor allem Veränderungen im Gehirn im höheren Alter. <span class="match-blank">Text: ____</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Warum Deutsche gerne Lernkarten nutzen</strong></p>
+    <p>Viele Lernende in Deutschland arbeiten mit Karteikarten oder digitalen Karteikarten-Apps, weil man damit Zuordnen und Wiederholen sehr gut üben kann. Gerade für das Goethe-Zertifikat B1 ist das praktisch, weil Wortschatz und feste Verbindungen schnell gefestigt werden.</p>
+    <p><a href="https://learngerman.dw.com/de/deutsch-lernen/s-9096" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>Which of today’s two articles felt easier to match to short texts, and why?</li><li>What details in the brain-lipid article would you want to understand better if you were reading it in German?</li><li>How could the idea of matching statements to texts help you in the Goethe B1 reading exam?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> This mirrors selective reading (Lesen Teil 3/4): finding the one specific detail or opinion that matches, not overall comprehension. Precision on keywords matters more than understanding every sentence.</p></div><ol><li>Item In dem Text geht es um einen neuen 3D-Atlas, der viele unterschiedliche Lipidzonen im Mausgehirn sichtbar macht. &rarr; A</li><li>Item Der Text betont, dass Schwangerschaft die Lipidverteilung im Gehirn beeinflussen kann. &rarr; B</li><li>Item Der Text beschreibt vor allem Veränderungen im Gehirn im höheren Alter. &rarr; C</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

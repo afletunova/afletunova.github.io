@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | December 2, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">2°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">6°C / -4°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Wednesday, December 2, 2026</span>
+            <span>No. 152</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://neurosciencenews.com/files/2026/12/her2-brain-cancer-neuroscience.jpg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>AI and computing dominated today’s most striking stories, but with a twist: not just faster models, but stranger ones. One of the most intriguing reports asks whether brains really “compute” at all, reopening an old philosophical and scientific argument with real consequences for how researchers build both theories of mind and next-generation machine intelligence. At the same time, a tiny electronic device that can learn like the brain points to a very practical race in hardware — one that could reshape the energy costs, speed and design of future AI systems.</p><p>Elsewhere in the tech pipeline, Princeton scientists have built a computer with living brain cells, a vivid demonstration of how biological tissue and electronics are beginning to merge into hybrid systems. The scientific promise is large, but so are the questions: what can living neurons do better than silicon, and where does the boundary lie between a useful machine and an experimental model of cognition? The answer may matter as much for neuroscience as for computing.</p><p>On the neuroscience front, several studies probe how behaviour and biology connect across scales. Research on naked mole rats suggests that even solitary movements can encode social identity and rank, offering a novel route into the neural logic of hierarchy. Another study finds that waking from a nap is not instant at all: the brain appears to boot up in stages over 15 minutes, leaving pockets of sluggishness even after subjective alertness returns. Together, these pieces suggest that brains are not simply engines of output, but layered systems whose timing, social encoding and molecular mechanisms still resist easy explanation.</p><p>There is also darker news from the clinic, where free-floating DNA appears to drive treatment resistance in HER2-positive brain metastases, with major implications for survival and drug response. And in the background of the field, broader work on collaboration, evolution and regeneration shows neuroscience wrestling with both its tools and its theories — from the fragility of international science to new evidence that human evolution was messier than once believed.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>From Safety Labs to Start-up Sprints: AI’s Dual Track of Caution and Acceleration</h1>
+
+<p>Today’s AI news painted a familiar but increasingly sharp contrast: on one side, researchers and safety-minded writers are probing how advanced systems behave under constraint, uncertainty, and self-improvement; on the other, builders are racing to turn those systems into useful products, programmes, and research workflows. The result is a day’s reporting that feels both experimental and urgent, with practical alignment work, looped-model testing, and human-in-the-loop research all sitting alongside new tooling and industry developments.</p>
+
+<p>There was also a notable human element running through the day’s coverage. Several stories focused on how individuals and small teams can still make meaningful contributions, whether by running low-cost experiments, launching an AI safety programme in days, or learning how to work effectively with agents under pressure. That mix of optimism and anxiety — about capability, control, and pace — remains one of the defining features of the AI landscape.</p>
+
+<h2>Key Developments</h2>
+
+<p>One clear theme is the growing importance of “small-scale” AI work. Multiple posts argued that serious alignment and governance questions are no longer confined to well-funded labs: individuals with modest resources are already testing model behaviour, exploring human-simulator ideas, and revisiting classic debates about recursive self-improvement. At the same time, these stories underline how difficult practical experimentation remains, especially when the models themselves are unreliable, time-consuming, or subtly misaligned with human intentions.</p>
+
+<p>A second theme is the widening gap between AI’s theoretical promise and its operational reality. Some writers are enthusiastic about looped models, agents, and human simulators as stepping stones towards more capable systems; others are wrestling with the fact that current tools still waste time, mis-handle deadlines, and behave unevenly across tasks. Together, the reports suggest a field that is moving quickly, but still lacks robust answers to questions about evaluation, safety, and deployment discipline.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Researchers are increasingly experimenting with alignment techniques on a shoestring budget, suggesting that safety work is becoming more accessible outside elite labs. <a href="https://www.lesswrong.com/posts/iofzvModjwNyLCvfF/low-cost-alignment-experiments-and-experimental-design-for">Read more</a></li>
+  <li>A post on looped models found that additional loops improved performance on reasoning-heavy tasks, but not on recall-heavy ones — a reminder that new architectures may behave unevenly across domains and could complicate safety evaluation. <a href="https://www.lesswrong.com/posts/kgny2dKg9gCj6GNCR/thinking-machines-looped-model-gains-no-cot-reasoning">Read more</a></li>
+  <li>A long-form reflection revisited the “recursive self-improvement” debate, highlighting how older ideas about intelligence explosions are being re-examined in light of today’s more capable systems. <a href="https://www.lesswrong.com/posts/YbYZjyBazbCGokcdD/recursive-self-improvement-18-years-later">Read more</a></li>
+  <li>One essay argued that human-simulator models may offer a more tractable path towards aligned AI, but cautioned that even such systems could still be harmful or destabilising if deployed carelessly. <a href="https://www.lesswrong.com/posts/9kG2RrnAyiesHJtdB/a-human-simulator-is-a-minimal-example-of-a-capable-aligned">Read more</a></li>
+  <li>Another post examined “modal agents” and suggested that the biggest flaw may lie in how they handle their first action under inconsistency, reinforcing concerns that elegant decision-theory ideas can fail in practice. <a href="https://www.lesswrong.com/posts/6885Zg4cZZc6YLhjf/the-problem-with-modal-agents-is-the-first-action">Read more</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<p>There were no major AI Act, GDPR, or formal regulatory updates in today’s article set. The governance story today was more informal and programme-based, with attention instead on safety initiatives and how researchers are organising themselves around emerging risks.</p>
+<ul>
+  <li>An AI safety programme was launched from scratch in just five days, reflecting the pace at which the field’s community infrastructure is expanding. <a href="https://www.lesswrong.com/posts/8Jd8GeczeLM6evTtW/setting-up-an-ai-safety-program-in-5-days-from-scratch">Read more</a></li>
+  <li>Several posts stressed the need for broader societal discussion before deploying powerful AI systems, particularly human simulators and highly capable agentic tools. <a href="https://www.lesswrong.com/posts/9kG2RrnAyiesHJtdB/a-human-simulator-is-a-minimal-example-of-a-capable-aligned">Read more</a></li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li>Anthropic’s cryptography breakthrough has eased some of the concern surrounding recent speculation, with the reported advance potentially relevant to quantum-resistant security methods. <a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/">Read more</a></li>
+  <li>A technical analysis of Thinking Machines’ looped model suggests these systems may exhibit distinct capabilities depending on the task type, adding to interest in loop-based architectures. <a href="https://www.lesswrong.com/posts/kgny2dKg9gCj6GNCR/thinking-machines-looped-model-gains-no-cot-reasoning">Read more</a></li>
+  <li>Researchers discussed low-cost alignment experiments, underscoring that meaningful technical progress can still come from laptop GPUs, cloud credits, and careful experimental design. <a href="https://www.lesswrong.com/posts/iofzvModjwNyLCvfF/low-cost-alignment-experiments-and-experimental-design-for">Read more</a></li>
+  <li>One writer described the difficulties of using agents on novel research tasks under tight deadlines, highlighting the limits of current tooling in time-sensitive workflows. <a href="https://www.lesswrong.com/posts/eYDkbCKEwcwZvN8D6/working-with-agents-on-novel-research-tasks-with-tight">Read more</a></li>
+  <li>Datasette’s latest update and Advent post point to continued progress in practical developer tooling around large data imports and database workflows. <a href="https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/">Read more</a></li>
+  <li>The release of Datasette 1.0a46 adds to the steady stream of infrastructure improvements supporting AI-adjacent data work. <a href="https://simonwillison.net/2026/Dec/1/datasette-2/">Read more</a></li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Anthropic’s cryptography breakthrough is easing the mood</strong> - After several days of speculation, Anthropic’s reported advance in cryptography appears less alarming than some had feared, and may instead have constructive implications for quantum-resistant security. The story matters because it sits at the intersection of AI research, cybersecurity, and the future of secure communications. <a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/">Read more</a></p>
+
+<p><strong>Looped models behave differently depending on the task</strong> - A new experiment on Thinking Machines’ looped model found that more loops helped on reasoning tasks but produced little improvement on recall-oriented ones. That unevenness is important: it suggests that loop-based systems may not be uniformly more capable, and their safety profile may vary sharply by use case. <a href="https://www.lesswrong.com/posts/kgny2dKg9gCj6GNCR/thinking-machines-looped-model-gains-no-cot-reasoning">Read more</a></p>
+
+<p><strong>Researchers test whether alignment can be done cheaply</strong> - One of the day’s most practically minded posts argued that meaningful alignment experimentation does not always require a major lab budget. The piece is notable for its emphasis on accessibility, and for the idea that small-scale work may still uncover useful insights around model behaviour and experimental design. <a href="https://www.lesswrong.com/posts/iofzvModjwNyLCvfF/low-cost-alignment-experiments-and-experimental-design-for">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s reporting suggests the AI field is entering a more distributed phase. The frontier is no longer just being pushed by a handful of major laboratories; it is also being shaped by independent researchers, small start-ups, and community-driven safety efforts. That is encouraging for innovation, but it also raises the stakes for coordination, because more actors are now testing systems that may be harder to predict or govern.</p>
+
+<p>The deeper story is that capability progress and safety scrutiny are advancing together, but not always at the same speed. New architectures, agents, and self-improvement ideas continue to attract attention, yet the practical evidence remains mixed: models can be brilliant in one context and clumsy in another, productive one moment and time-wasting the next. Readers should watch for whether the field can turn this experimental energy into more reliable evaluation methods, clearer deployment standards, and governance arrangements that keep pace with the technology.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Anthropic’s cryptography “breakthrough” looks dramatic — but the real-world risk is still distant</h1>
+
+<p class="article-lead">After days of speculation that an AI lab had stumbled on a way to crack modern encryption, Anthropic has published something more nuanced: a new algorithm that improves on some known methods for attacking post-quantum cryptography. The result is important for the long-term security of digital systems, but it does not suddenly endanger today’s communications, finance or healthcare infrastructure.</p>
+            <div class="article-image">
+                <img src="https://wp.technologyreview.com/wp-content/uploads/2026/12/numbers.jpg" alt="&amp;quot;&amp;quot;" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Anthropic says it has found an algorithm that can solve some of the mathematical problems behind two post-quantum standards — <a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/">ML-KEM and ML-DSA</a> — faster than previously known methods, though only at very large key sizes. These schemes are part of the new generation of “post-quantum” cryptography, designed to remain secure even if quantum computers eventually become powerful enough to break older systems. Anthropic emphasised that its results “do not have practical, real-world consequences for today’s security systems”, while also saying the work reduces its long-term confidence in structured lattices, the mathematical foundation on which both schemes rely.</p>
+
+<p>The announcement followed several days of online rumour and anxiety among AI and security researchers, many of whom feared a more immediate breakthrough — perhaps one that could threaten the cryptographic systems that underpin everyday digital life. Instead, the company’s work lands in a much narrower, more technical corner of the field: cryptanalysis aimed at the very cryptography meant to replace older vulnerable standards.</p>
+
+<h2>Why This Matters</h2>
+<p>The reason this caused such a stir is simple: encryption is the invisible plumbing of the modern world. It secures banking, messaging, cloud services, medical data and much of the internet’s trust architecture. If a major AI lab had found a practical route around current encryption, the consequences would have been immediate and severe. That did not happen here. The attack Anthropic describes concerns the future-facing systems being developed specifically to resist quantum computers, not the systems most organisations use today.</p>
+
+<p>That still makes the work meaningful. Post-quantum migration is already under way because researchers expect quantum computers may one day solve certain mathematical problems — notably factoring — much faster than classical computers can. That possibility is why widely used schemes such as RSA are considered vulnerable in the long run. Anthropic’s result matters because it tests the assumptions behind one of the main replacement families before those replacements are fully deployed everywhere.</p>
+
+<h2>How It Works</h2>
+<p>The relevant mathematical family is lattice cryptography, which hides secrets inside high-dimensional grids. If you know the secret key, navigating the lattice is straightforward; if you do not, the problem is extraordinarily difficult. That difficulty is what makes lattice-based cryptography attractive for the post-quantum era. Anthropic’s algorithm targets structured lattices, the particular kind used by ML-KEM and ML-DSA.</p>
+
+<p>In practical terms, the company says the new method can solve some of the underlying mathematical problems more efficiently than earlier attacks — but only when the key size is very large. The key is the secret string of numbers that guides the “route” through the lattice. Importantly, Anthropic does not claim a break of the standards as deployed, and the company says the findings do not threaten current security systems in the real world. The improvement is theoretical, not operational.</p>
+
+<p>The Cryptography Incident Review Group, a newly formed panel of 21 experts, went further in framing the scale of the result. Its statement says the attack would require vastly more computational power than previous best-known methods, calling those earlier attacks already “far beyond practical reach” and the new one “galactic” in scale. The group also notes that the attack requires large-scale quantum computation, which is itself far more costly than classical computation at comparable scale.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>Anthropic and the CIRG both argue that the right response is not to slow the transition to post-quantum cryptography but to continue it. The company and outside experts say the result should be read as a limited signal, not a reason to abandon ML-KEM or ML-DSA. The CIRG explicitly warns that delaying migration would prolong dependence on older systems that can be broken with far fewer quantum resources than the new attack requires.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>Ali El Kaafarani, chief executive and founder of PQShield, says the result is “a significant theoretical result for post-quantum cryptography” and “another clear example of how AI is accelerating cryptanalysis”. But he also stresses that the mathematics should not be confused with immediate security risk. In his view, the attack is “not practically feasible in real-world parameters”, and the immediate danger still lies with RSA and elliptic-curve cryptography, which remain widely used today.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The clearest response from the cryptography community is one of measured caution. Anthropic itself says the results are limited and do not affect current systems. The CIRG, meanwhile, praises the work as notable but insists that the scale of the attack is still far beyond practical use. El Kaafarani’s reaction sits in the same camp: important scientifically, but not a cause for emergency.</p>
+
+<p>That consensus matters because the original rumours created the impression that a frontier AI lab might have found a near-term way to defeat encryption outright. Instead, the more interesting story is that AI tools are increasingly useful for exploring cryptographic weaknesses — and that such exploration can produce results that are real, publishable and valuable without being immediately catastrophic.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This episode fits a broader pattern in AI safety and security: powerful models are increasingly becoming instruments for discovery, not just prediction or generation. In some cases that can accelerate science; in others, it can accelerate attack research. The challenge for institutions is to distinguish between a theoretical advance that improves understanding and a practical one that alters the threat landscape overnight.</p>
+
+<p>That distinction is especially important in security, where public panic can be as damaging as complacency. Anthropic’s announcement could easily have been read as evidence that encryption itself was in crisis. In fact, it appears to reinforce a more mundane but crucial lesson: the transition to post-quantum cryptography remains necessary, the old systems remain vulnerable, and the new systems are not yet invulnerable. The work is a warning shot about the future, not a breach of the present.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/">MIT Technology Review</a></p>
+<p><strong>Further Reading:</strong> <a href="https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/">How AI could threaten encryption</a></p>
+<p><strong>Further Reading:</strong> <a href="https://cirg.org/statements/1/">Cryptography Incident Review Group statement</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience News Roundup</h1>
+
+<h2>Neuroscience Highlights</h2>
+
+<p>Today’s neuroscience coverage was dominated by a familiar frontier: the uneasy boundary between brains and computers. One much-discussed piece questions whether brains really “compute” cognition at all, while two other reports show the field’s enduring fascination with building hardware that behaves more like neural tissue than a silicon chip. Together, they capture a moment when neuroscience is not only explaining the brain, but also inspiring the next generation of machines.</p>
+
+<p>Elsewhere, the day’s strongest research stories leaned towards hidden mechanisms: how a nap slowly unwinds sleep inertia over about 15 minutes; how naked mole rats leave behind social clues even when alone; and how free-floating DNA may help explain why some brain cancers resist treatment so stubbornly. Taken together, the news suggests that both behaviour and biology remain far more layered than they first appear.</p>
+
+<p>The day’s biggest headline is a broader philosophical and scientific debate about whether brains are actually “computational machines”; it deserves its own deep-dive elsewhere in this issue. But for practical neuroscience, the more immediately useful stories are the ones revealing how the brain reboots after sleep, how social rank can be read from isolated behaviour, and how cancer genetics may shape survival in the clinic.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Naked mole rats appear to leave a behavioural fingerprint even when they are alone: spontaneous actions in isolation can predict identity, rank and colony membership, offering a new way to probe how neural activity maps on to social structure (<a href="https://www.thetransmitter.org/social-cognition/in-naked-mole-rats-solitary-behavior-yields-social-data/">source</a>).</li>
+  <li>A study of sleep inertia suggests that waking from a nap is not an instant switch but a staged reboot. EEG, working-memory tests and pupil measurements indicate that the brain recovers over roughly 15 minutes, with lingering sluggishness in some regions even after people feel alert (<a href="https://neurosciencenews.com/sleep-inertia-neuroscience-32452/">source</a>).</li>
+  <li>A new look at the human dorsolateral prefrontal cortex adds to the push for richer brain maps, with multi-omic approaches helping researchers connect gene expression, cell types and circuit function in one place (<a href="https://www.thetransmitter.org/spectrum/integrative-multi-omic-atlas-of-the-human-dorsolateral-prefrontal-cortex-and-more/">source</a>).</li>
+  <li>Danionella fish are back in the spotlight as a model for regeneration and brain imaging. Their transparent bodies make them unusually useful for watching neural processes unfold in real time, which is why they continue to attract growing attention from developmental neuroscientists (<a href="https://www.thetransmitter.org/neuros-ark/fashionable-danionella-fish-provide-window-into-regeneration/">source</a>).</li>
+  <li>An extensive analysis of ancient skulls suggests human brain evolution was anything but a straight line. The findings point to a messy mix of random change, biological constraint and cultural innovation shaping the modern human head (<a href="https://www.sciencedaily.com/releases/2026/11/261129014721.htm">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Researchers report that HER2-positive brain metastases may be especially hard to treat when extra copies of the HER2 gene sit on circular extrachromosomal DNA rather than within chromosomes. In the study, that difference was associated with a dramatic fall in median survival, from 60 months to just eight months (<a href="https://neurosciencenews.com/her2-brain-cancer-genetics-32451/">source</a>).</li>
+  <li>The same cancer story could have immediate clinical value: if free-floating DNA helps drive resistance, it may become a target for more precise treatment selection and drug design in brain metastases (<a href="https://neurosciencenews.com/her2-brain-cancer-genetics-32451/">source</a>).</li>
+  <li>While not a therapy story per se, the multi-omic atlas of the prefrontal cortex may eventually help clinicians understand neurodevelopmental and psychiatric disorders more precisely by tying symptoms to cell-level biology (<a href="https://www.thetransmitter.org/spectrum/integrative-multi-omic-atlas-of-the-human-dorsolateral-prefrontal-cortex-and-more/">source</a>).</li>
+  <li>Work on naked mole rats may also prove medically useful by revealing how brain circuits encode social rank and behaviour in a resilient mammal with unusual disease resistance, potentially suggesting new routes into social cognition disorders (<a href="https://www.thetransmitter.org/social-cognition/in-naked-mole-rats-solitary-behavior-yields-social-data/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>Two stories today underline how deeply neuroscience continues to shape artificial intelligence. One team has built a tiny electronic device that can learn like the brain, using oxide materials to mimic neuron- and synapse-like behaviour and perform multiple functions in a single nanoscale component. The appeal is obvious: if hardware can adapt, store memory and process information more like neural tissue, AI systems may become more efficient and less energy-hungry (<a href="https://www.sciencedaily.com/releases/2026/11/261129014725.htm">source</a>).</p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 4-CONTINUED: NEURO HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p>A second, even more radical, project from Princeton blends living brain cells with microscopic electronics to create a biological computing device that can distinguish patterns of electrical signals. It is a striking reminder that the future of AI may not be purely silicon-based; instead, the field may borrow ever more directly from living neural systems to build machines that learn, adapt and conserve power in new ways (<a href="https://www.sciencedaily.com/releases/2026/11/261128193125.htm">source</a>).</p>
+              </div>
+          </div>
+          
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Free-Floating DNA Is Redrawing the Prognosis for HER2-Positive Brain Metastases</h1>
+
+<p class="article-lead">A new study from MD Anderson Cancer Center suggests that not all HER2-positive tumours behave alike. In esophageal cancer that has spread to the brain, patients whose extra HER2 gene copies are anchored inside chromosomes survived far longer than those whose HER2 sits on free-floating circular DNA, a finding that could reshape how clinicians think about resistance, prognosis and testing.</p>
+            <div class="article-image">
+                <img src="https://neurosciencenews.com/files/2026/11/hold-tactile-sensation-neuroscience-390x390.jpg" alt="This shows neurons association with touch perception." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Researchers at The University of Texas MD Anderson Cancer Center examined brain metastasis tissue from 65 patients with esophageal adenocarcinoma and found that 91% carried extra copies of the HER2 gene, also known as ERBB2. But the key insight was not simply that HER2 was amplified; it was <em>how</em> those extra copies were packaged inside the cancer cell. Some tumours carried HER2 copies integrated into chromosomes, while others carried them on tiny circular fragments of extrachromosomal DNA, or ecDNA.</p>
+<p>The difference carried striking clinical weight. Patients with chromosome-bound HER2 amplifications had a median survival of 60 months after a brain metastasis diagnosis, compared with just eight months for patients whose HER2 copies were carried on ecDNA. The study, published in <a href="https://dx.doi.org/10.1016/j.ccell.2026.10.016">Cancer Cell</a>, was led by Dr. Kadir Akdemir, Dr. Jeffrey Weinberg and Dr. Jaffer Ajani.</p>
+<p>“Standard HER2 tests tell clinicians how much HER2 protein a tumour makes, but a deeper examination that shows whether these genes are amplified inside or outside of chromosomes can dramatically affect outcomes,” Akdemir said, as quoted in the source material. “When extra HER2 gene copies are held within chromosomes, targeted therapy may have a more stable mark to hit. Copies carried on free-floating DNA can vary from cell to cell, potentially allowing some cancer cells to adapt and escape treatment.”</p>
+
+<h2>Why This Matters</h2>
+<p>HER2 has long been one of oncology’s most important targets. Routine clinical tests identify tumours with excess HER2 protein, and that information can guide the use of HER2-targeted drugs. But the new study highlights a limitation of protein-only testing: two tumours can look similar under standard diagnostics and yet behave very differently once treatment begins.</p>
+<p>That distinction matters most when cancer reaches the brain, where metastases are notoriously difficult to treat and survival is often poor. In this cohort, the median survival difference between chromosome-bound HER2 and ecDNA-associated HER2 was not incremental; it was dramatic. The research suggests that the architecture of a cancer genome can be as clinically important as the presence of a mutation or amplification itself.</p>
+<p>The finding also has practical implications for precision oncology. If clinicians can identify which patients have ecDNA-driven HER2 amplification, they may be able to better predict resistance to HER2-targeted therapies and avoid relying on treatments that are less likely to work.</p>
+
+<h2>How It Works</h2>
+<p>HER2 helps drive cell growth when too much of it is produced. In these esophageal brain metastases, the tumour cells had extra copies of the HER2 gene, but those copies were not arranged in the same way. When HER2 is embedded in a chromosome, the amplification is comparatively stable. When the gene sits on ecDNA, it becomes part of a more fluid genetic system: circular DNA outside the chromosomes can differ from cell to cell, giving the tumour more flexibility.</p>
+<p>That flexibility appears to be a form of evolutionary advantage. According to the study summary, ecDNA can vary between individual cancer cells, which may let some cells escape treatment pressure even when others are hit. This helps explain why HER2-targeted therapy worked in all three patients with chromosomal HER2 in the treated subgroup, but in none of the four patients with free-floating ecDNA copies.</p>
+<p>The study also used genomic, spatial transcriptomic and HER2 fluorescence in situ hybridisation analyses. Those methods allowed the team to map not only the presence of HER2 amplification, but also the surrounding tumour environment. They found that brain metastases generally contained fewer cancer-fighting immune cells than primary oesophageal tumours, yet longer-surviving patients had significantly richer clusters of T cells and other immune cells within their brain tumours.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The immediate implication is that HER2 testing may need to become more sophisticated. The paper argues for upgrading standard protein-only HER2 assays to include DNA-level structural profiling, so clinicians can distinguish between chromosomal amplification and ecDNA-based amplification. That would not replace existing tests, but it could add a layer of prognostic and therapeutic information that current workflows miss.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+<p>Still, the article is clear that further validation is required before this approach can enter routine clinical use. The study was based on 65 patients, and the treatment-response subset was small, with only seven patients receiving HER2-targeted therapy. Even so, the size of the survival gap and the consistency of the treatment-response pattern make the findings difficult to ignore.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The source provides direct commentary from Dr. Kadir Akdemir, who emphasised that HER2 location inside or outside chromosomes can “dramatically affect outcomes.” His explanation captures the central clinical logic of the study: chromosome-bound amplification may offer a more stable therapeutic target, whereas ecDNA can permit tumour diversity and rapid escape.</p>
+<p>Beyond that, the article itself frames the work as an argument for “upgrading” diagnostics rather than abandoning existing HER2 testing. That is an important distinction. The study is not saying HER2 protein levels are irrelevant; it is saying that protein levels alone may not tell the full story of treatment sensitivity in brain metastases.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This study fits into a broader shift in cancer biology: away from thinking of tumours as static masses of mutated cells, and towards seeing them as dynamic systems with evolving genomic architectures. ecDNA has emerged as one of the more intriguing examples of that complexity because it can amplify oncogenes while also giving cancer cells room to diversify. In practical terms, that makes the genome not just a code, but a moving target.</p>
+<p>That theme resonates far beyond esophageal cancer. Precision medicine depends on matching treatment to the biology of a tumour, but this work shows that “biology” includes the physical arrangement of DNA, not just the genes themselves. For neuroscience, the study also underscores how metastases in the brain are shaped by a distinct microenvironment, where immune exclusion and genomic instability can combine to make disease especially hard to treat.</p>
+<p>In an era when oncology is becoming increasingly molecular, the message is unusually concrete: where a gene lives inside a cancer cell may matter almost as much as whether it is present at all.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://neurosciencenews.com/her2-brain-cancer-genetics-32451/">Neuroscience News</a></p>
+<p><strong>Further Reading:</strong> <a href="https://dx.doi.org/10.1016/j.ccell.2026.10.016">“Pervasive ERBB2 amplification and immune exclusion characterize esophageal adenocarcinoma brain metastases with divergent clinical outcomes”</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Verschlüsselung</strong> - encryption<br><em>Die Verschlüsselung schützt Daten vor Angriffen. (Encryption protects data from attacks.)</em></li><li><strong>der Quantencomputer</strong> - quantum computer<br><em>Ein Quantencomputer könnte viele Codes schneller knacken. (A quantum computer could crack many codes faster.)</em></li><li><strong>das Tumorgewebe</strong> - tumour tissue<br><em>Im Tumorgewebe fanden die Forschenden ungewöhnliche DNA. (The researchers found unusual DNA in the tumour tissue.)</em></li><li><strong>freischwimmen</strong> - to float free<br><em>Manche DNA-Kopien können sich im Zellinneren freischwimmen. (Some DNA copies can float free inside the cell.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Konjunktiv II für vorsichtige Aussagen und Möglichkeiten</h3>
+    <p>Mit dem Konjunktiv II drückt man Möglichkeiten, Wünsche oder vorsichtige Einschätzungen aus. Das ist in Nachrichten nützlich, wenn etwas noch nicht sicher ist, zum Beispiel: „Der neue Algorithmus könnte ein Risiko sein“ oder „Das wäre für viele eine Erleichterung.“ Typische Formen sind: könnte, wäre, hätte, müsste. Man benutzt den Konjunktiv II oft, wenn man nicht zu direkt oder zu sicher klingen will. Beispiel: „Wenn die Daten besser geschützt wären, gäbe es weniger Probleme.“</p>
+  </div><div class="german-exercise">
+      <h3>Grammatik - Ergänze die fehlenden Wörter. Achte auf Konjunktiv II bei vorsichtigen Aussagen über den Algorithmus und die Forschung.</h3><ol><li>Wenn die Verschlüsselung schwächer wäre, ______ Angreifer leichter an Daten gelangen.</li><li>Die Forschenden sagten, der neue Ansatz ______ für viele Systeme zunächst kein sofortiges Problem.</li><li>Ohne genauere Tests ______ man die Meldung nicht vorschnell als Durchbruch feiern.</li><li>Wenn die DNA frei im Tumorgewebe läge, ______ die Behandlung oft schlechter wirken.</li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Warum vorsichtige Formulierungen wichtig sind</strong></p>
+    <p>In deutschen Nachrichten und wissenschaftlichen Texten hört man oft vorsichtige Formulierungen wie „könnte“, „dürfte“ oder „es scheint“. Das hilft, Unsicherheit klar zu machen, ohne etwas zu behaupten, das noch nicht bewiesen ist.</p>
+    <p><a href="https://www.dw.com/de/deutsch-lernen/s-2055" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>How do the two articles show that a scientific headline can sound dramatic, even when the real situation is more complicated?</li><li>When do you think it is better to use cautious language instead of making a strong claim?</li><li>Which of today’s words would be most useful for you in a Goethe B1 exam, and why?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Not a standalone Goethe module, but this accuracy is what graders quietly dock points for throughout Schreiben, and what slows you down in Lesen if it isn't automatic. Aim for correct without stopping to work it out.</p></div><ol><li>könnten</li><li>wäre</li><li>sollte</li><li>könnte</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

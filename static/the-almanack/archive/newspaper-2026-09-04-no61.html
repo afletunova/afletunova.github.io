@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | September 4, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">≡</span>
+                    <span class="weather-temp">19°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Rainy</div>
+                <div class="weather-details">23°C / 13°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Friday, September 4, 2026</span>
+            <span>No. 61</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/thalamic-and-cortical-organoids.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the realm of Neuroscience, significant strides are being made as researchers uncover the intriguing role of radial glia and glucose processing in the development of the human brain. These findings by UCLA scientists may lead to advancements in understanding cerebral cortex formation. In related research, an innovative injectable treatment shows potential in aiding brain recovery post-stroke, offering hope for enhanced neuroregeneration and stroke therapy improvement.</p><p>Meanwhile, the Neuroscience field also reveals how breathing techniques can influence decision-making, highlighting the intricate connections between physiological processes and cognitive behaviour. Prolonged exhalation appears to encourage bolder decision-making by modulating heart activity and brain reward sensitivity. These insights might pave the way for new approaches to behavioural therapy and stress management.</p><p>As we delve deeper into these developments, it's clear that the intersection of biological research and practical applications holds promise for future breakthroughs in brain health and understanding human behaviour.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Voter Rationality and AI Safety: Navigating Risks in an Era of Rapid Innovation</h1>
+
+<p>Today’s AI news highlights a critical intersection between human rationality, AI risk perception, and the urgent need for clearer strategic priorities in alignment research. As advanced AI development accelerates, a thoughtful analysis of voter and public behaviour casts light on why widespread AI risk awareness has yet to translate into decisive policy action or funding strategies. Concurrently, research breakthroughs in language model safety and post-quantum cryptography illustrate rapid technological progress alongside persistent safety challenges.</p>
+
+<p>The discourse also draws attention to an underfunded but vital meta-problem: identifying which research efforts most effectively target AI alignment solutions. This emerging focus is crucial for optimising the efficiency of scarce resources in AI governance and safety research, as governments, organisations, and technical communities wrestle with the complex, but increasingly urgent, demands of AI stewardship.</p>
+
+<h2>Key Developments</h2>
+
+<p>Major themes today revolve around AI safety, alignment, and the behavioural dynamics of risk perception within democratic frameworks. The notion that voters—and by extension, the public and regulators—often operate based on expressive rather than instrumental rationality, provides a lens through which to understand slow policy responses to AI dangers. Research papers on representational alignment and post-training methods underscore the technical strides towards safer AI, yet also signal that critical safety mechanisms like refusal circuits depend heavily on nuanced tuning beyond initial training.</p>
+
+<p>Another significant development is the discussion of vulnerability remediation in software releases, which highlights the ongoing challenge of bridging what organisations know internally and what they disclose externally—a crucial governance gap. Together, these stories reflect the multifaceted nature of AI risk, requiring coordinated efforts across technical innovation, regulatory design, and societal engagement.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/dsh2faJ3zGnh9q4Ef/ai-risk-and-the-rational-voter">"AI Risk and the Rational Voter"</a> explores voter behaviour models to explain why public recognition of AI risks does not straightforwardly lead to preventive policy action, emphasising expressive voting and belief patterns.</li>
+  <li><a href="https://arxiv.org/abs/2609.04022v1">Representational Alignment in Language Models</a> shows promising advances in generalisable safety measures through deeper internal alignment mechanisms.</li>
+  <li><a href="https://arxiv.org/abs/2609.03887v1">Post-Training Methods Determining Refusal Circuits</a> analyse how techniques beyond shallow alignment impact robustness and safe steering of LLMs.</li>
+  <li><a href="https://arxiv.org/abs/2609.03266">"After Cheap Discovery: From Unknown to Known-and-Unfixed"</a> highlights the risks posed by unremediated, known software vulnerabilities at release, underscoring a critical area for regulation and safety enforcement.</li>
+  <li><a href="https://www.lesswrong.com/posts/g4eaRCynouiBi2LjQ/almost-nobody-is-funded-to-figure-out-what-work-would-solve">Funding Gaps in Alignment Meta-Problem Research</a> reveal how crucial work to identify the most effective alignment efforts remains under-supported, limiting progress on high-impact solutions.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No significant regulatory updates or new AI policies were reported today. The governance environment continues to await broader public engagement and clearer signals to guide intervention efforts.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/benchmarks-disagree-on-gpt-6-astra-but-its-human-beating-efficiency-on-arc-agi-3-pulls-chollets-agi-forecast-forward/">OpenAI’s GPT-6 Astra</a> displays mixed benchmark results but outperforms humans on specific efficiency metrics, prompting a reassessment of AGI timelines.</li>
+  <li><a href="https://arxiv.org/abs/2609.02998">Teacher-Gated On-Policy Distillation</a> introduces improved techniques for safely accelerating language model post-training by verifying teacher reliability, enhancing performance and resource usage efficiency.</li>
+  <li><a href="https://arxiv.org/abs/2609.03992v1">Alignment-Free Text-Audiobox</a> advances voice dubbing and full-duplex dialogue synthesis capabilities, potentially enriching human-AI interaction experiences.</li>
+  <li><a href="https://arxiv.org/abs/2609.04058v1">AI-Assisted Post-Quantum Cryptographic Accelerator</a> marks a deployed-silicon case study demonstrating AI’s practical role in securing next-generation cryptography.</li>
+  <li><a href="https://www.deutsche-startups.de/2026/09/04/atira-erhaelt-15-millionen-pyure-uebernimmt-klimaso-callstack-kauft-margelo/">European AI Start-Ups Secure Major Funding</a>, with Munich’s Atira gaining €15 million, reflecting strong investor confidence in AI innovation and sustainability-driven tech.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>AI Risk and the Rational Voter</strong> - This article dissects how democratic voting behaviour reflects a form of expressive rationality, explaining why widespread recognition of AI risks has not yet produced proportional political action. It challenges assumptions about collective rationality and underscores the importance of social psychology in AI governance. <a href="https://www.lesswrong.com/posts/dsh2faJ3zGnh9q4Ef/ai-risk-and-the-rational-voter">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>Benchmarks Disagree on GPT-6 Astra, but Its Human-Beating Efficiency on ARC-AGI-3 Pulls Chollet’s AGI Forecast Forward</strong> - OpenAI’s latest language model delivers conflicting benchmark performances, yet its breakthrough efficiency on a significant AGI test prompts leading researchers like François Chollet to update AGI progress estimations and timelines. <a href="https://the-decoder.com/benchmarks-disagree-on-gpt-6-astra-but-its-human-beating-efficiency-on-arc-agi-3-pulls-chollets-agi-forecast-forward/">Read more</a></p>
+
+<p><strong>After Cheap Discovery: From Unknown to Known-and-Unfixed</strong> - This critical analysis highlights a growing concern in cybersecurity and software governance: although vulnerability discovery costs have plummeted, many known flaws remain unfixed upon product release, creating systemic risk that current regulations fail to mitigate effectively. <a href="https://arxiv.org/abs/2609.03266">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news paints a layered picture of AI’s trajectory, where rapid technological progress outpaces public understanding and governance readiness. The behavioural insights into voter rationality suggest that policy inertia is less a matter of ignorance than complex human psychology, complicating the political landscape for AI regulation. It signals a need for more nuanced engagement strategies that go beyond raising awareness to fostering informed, expressive collective action.</p>
+
+<p>On the technical front, advances in language model safety and post-training robustness are promising, yet underscore that AI safety remains an intricate, ongoing challenge. Likewise, the persistent issue of software vulnerabilities left unfixed at release highlights governance blind spots that may amplify systemic risks in AI and beyond. Funding gaps for strategic alignment meta-problem research suggest that more concerted investment is needed to chart the most effective paths forward. Overall, stakeholders should watch closely how these behavioural, technical, and governance domains evolve together to shape a safer AI future.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Unlocking Safer AI: Representational Alignment in Language Models</h1>
+
+<p class="article-lead">New research uncovers a promising avenue for enhancing the safety and reliability of language models through representational alignment. This breakthrough could mitigate key concerns surrounding the ethical deployment of AI systems.</p>
+
+<h2>The Discovery/Development</h2>
+<p>Researchers have made strides in enhancing AI safety by aligning the internal representations of language models with human expectations and norms. This advancement, detailed in the recent paper by [Authors], highlights a methodology called representational alignment, which aims to refine the way AI models understand and generate language. The core methodology involves adjusting the model's architecture to reflect human-like patterns of perception and understanding more closely.</p>
+
+<h2>Why This Matters</h2>
+<p>As AI systems increasingly penetrate critical domains, their potential to produce unintended or harmful outputs has become a growing concern. Language models often fail to interpret context or cultural nuances accurately, leading to outputs that can be biased or unethical. This research addresses these problems by proposing a structural alignment that ensures AI systems adhere to societal norms, thus reducing risks when deploying these technologies in real-world applications.</p>
+
+<h2>How It Works</h2>
+<p>The representational alignment approach involves tweaking the neural representations within language models, effectively remapping how they process information. By aligning these internal processes with human cognitive patterns, the models can generate outputs that are more in line with human ethics and expectations. This involves the use of advanced neural network architectures that can simulate human perception processes, enabling the models to learn context and intent more effectively.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This development opens new avenues for creating AI systems that are not only more aligned with human values but also capable of generalising such values across different contexts. Future research will likely focus on refining these techniques and exploring their limits, particularly in diverse linguistic and cultural settings. Moreover, questions regarding scalability and the integration of these models in larger AI ecosystems remain areas ripe for investigation.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Experts in the field have acknowledged the potential of representational alignment, noting its capacity to improve trust and safety in AI applications. Some, however, caution that these systems must be rigorously tested across diverse scenarios to validate their effectiveness and robustness.</p>
+
+<h2>The Bigger Picture</h2>
+<p>Representational alignment represents a significant step in the broader movement towards responsible AI development. As concerns around AI ethics and safety grow, such research offers a pathway to developing technologies that integrate seamlessly and safely into human-centred applications. It underscores the importance of interdisciplinary approaches, drawing on insights from both AI and cognitive neuroscience to build models that respect human values.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2609.04022v1">arXiv</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1140/epjb/e2015-50901-7">Related Studies on Neural Representation</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience news spotlights remarkable advances in understanding brain development, decision-making, and recovery after injury. UCLA researchers unveiled how stem cells called radial glia use metabolic cues and thalamic signals to shape the human cerebral cortex before birth, offering fresh insight into how our complex brain structures emerge. Meanwhile, a striking behavioural study reveals that simply extending the length of exhalation during slow breathing can make people more willing to take risks by altering heart rhythms and enhancing the brain’s reward sensitivity.</p>
+
+<p>On the clinical front, Duke scientists introduced a promising injectable scaffold that stimulates blood vessel growth and nerve repair in mouse brains following stroke, potentially opening pathways for regenerative therapies in humans. Additionally, Stanford researchers found that plasmalogen supplements derived from edible sea squirts can reverse multiple ageing signs in mice, from memory loss to inflammation and even hair greying, suggesting exciting avenues toward brain rejuvenation. These findings collectively pave the way for innovative treatments and deepen our grasp of the brain’s adaptive capacities across life stages.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>UCLA researchers discovered that radial glia stem cells change behaviour depending on glucose metabolism and input from the thalamus, influencing the production of critical cortical neurons during development (<a href="https://www.sciencedaily.com/releases/2026/09/260904000308.htm">source</a>).</li>
+  <li>Slow breathing with a longer exhale increases risk-taking by shifting heart activity and making the brain more sensitive to rewards, highlighting a simple cognitive modulation technique (<a href="https://www.sciencedaily.com/releases/2026/09/260904000320.htm">source</a>).</li>
+  <li>Cryo-EM imaging reveals dynamic conformational changes in the SurA–BAM complex that assemble proteins in the bacterial outer membrane, advancing structural neuroscience tools (<a href="https://www.nature.com/articles/s41467-026-76843-3">source</a>).</li>
+  <li>A novel injectable scaffold promotes blood vessel growth and nerve repair in stroke-damaged mouse brains by engaging immune cells to aid recovery (<a href="https://www.sciencedaily.com/releases/2026/09/260902234512.htm">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Injectable scaffolds developed at Duke University helped restore movement in mice after stroke by fostering neurovascular regeneration and modulating immune responses (<a href="https://www.sciencedaily.com/releases/2026/09/260902234512.htm">source</a>).</li>
+  <li>Stanford scientists demonstrated that plasmalogen supplements from sea squirts reverse cognitive decline and reduce brain inflammation in aged mice, showing potential for neurodegenerative disease treatment (<a href="https://www.sciencedaily.com/releases/2026/09/260902234518.htm">source</a>).</li>
+  <li>Blocking a specific immune receptor in mice restored the clearance of damaged cells, reducing inflammation and preserving memory and organ function during ageing (<a href="https://www.sciencedaily.com/releases/2026/09/260901010717.htm">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>While today’s reported studies do not directly feature artificial intelligence, the innovative brain imaging techniques and molecular insights uncovered provide fertile ground for AI integration. For instance, the structural characterisation of protein complexes and real-time monitoring of brain metabolic states in development could inform machine learning models of neural growth and plasticity.</p>
+
+<p>Moreover, the discovery that breath control modulates risk-taking through physiological signals offers intriguing data for AI-driven biofeedback systems aimed at enhancing decision-making or emotional regulation. As neuroscience continues to unravel the brain’s complex mechanisms, AI will increasingly serve as both a tool and a conceptual framework to decode and replicate these processes.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Unlocking the Secrets of Brain Development: How Stem Cells Construct the Human Mind</h1>
+
+<p class="article-lead">Researchers from UCLA have unveiled groundbreaking insights into the early development of the human brain. By studying the dual influence of metabolism and physical signals, they have illuminated how stem cells decide the types of neurons they will become, with implications for treating neurodevelopmental disorders.</p>
+            <div class="article-image">
+                <img src="https://www.sciencedaily.com/images/1920/thalamic-and-cortical-organoids.webp" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>A team of scientists at the University of California, Los Angeles, led by Professor <em>Aparna Bhaduri</em> and her colleagues, have advanced our understanding of brain development by focusing on radial glia, the stem cells pivotal for forming the cerebral cortex. Their studies, published in <em>Cell</em> and <em>Science</em>, revealed that these stem cells rely on both metabolic processes involving glucose and physical cues from the thalamus to determine their cellular outcomes.</p>
+
+<h2>Why This Matters</h2>
+<p>The ability of radial glia to produce a diverse range of neurons is essential for the complex functionality of the human brain. Understanding these mechanisms is crucial for addressing conditions like autism spectrum disorders and other neurodevelopmental issues. This research helps disentangle the intricate puzzle of how the cortex develops, shedding light on potential new therapeutic pathways.</p>
+
+<h2>How It Works</h2>
+<p>The studies deployed advanced methods such as brain organoids and human tissue analysis. In collaboration with <em>Heather Christofk’s lab</em>, the research team created a detailed metabolic map of the developing cortex. They found that manipulation of the <em>pentose phosphate pathway</em> influenced the type of neurons produced, suggesting that metabolism plays an active role, not just a supportive one, during brain development.</p>
+<p>In parallel, the effect of physical signals from the thalamus was examined. Using brain ‘assembloids,’ the team discovered that early thalamic projections physically interact with radial glia, guiding them to produce specific neuron types, particularly excitatory neurons prominent in human brains.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The discoveries open new avenues for investigating how nutritional and environmental factors during pregnancy affect brain development. Furthermore, understanding metabolic influences might lead to breakthroughs in addressing brain cancer, echoing signals from the responsible stem cells. Future research could focus on identifying other genes and pathways involved in these processes, expanding our therapeutic arsenal against neurodevelopmental disorders.</p>
+
+<h2>Expert Perspectives</h2>
+<p>According to <em>Aparna Bhaduri</em>, these findings provide a “glimpse under the hood” of cellular decision-making, linking radial glia’s behaviour not only to brain development but also to conditions like cancer, and possibly explaining the resurgence of similar cells in tumours. These studies challenge prior beliefs about the passive role of metabolism in cellular specialization.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This research emphasizes the importance of holistic views in neuroscience, illustrating the interplay between cellular biology and environmental influences. It urges scientists to reconsider traditional models, particularly the limitations of rodent studies which lack the unique human brain complexity, helped by organoid advancements that more accurately emulate human brain development.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/09/260904000308.htm">University of California - Los Angeles Health Sciences</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1016/j.cell.2026.07.023">Metabolic Atlas of Early Human Cortex Study</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Anweisung</strong> - instruction<br><em>Die Anweisung für das Experiment war schwierig zu verstehen. (The instruction for the experiment was difficult to understand.)</em></li><li><strong>der Einflussfaktor</strong> - influence factor<br><em>Der Einflussfaktor auf die Gehirnentwicklung ist wichtig. (The influence factor on brain development is important.)</em></li><li><strong>die Neuronbildung</strong> - neuron formation<br><em>Die Neuronbildung ist entscheidend für das Lernen. (Neuron formation is crucial for learning.)</em></li><li><strong>der Glukose</strong> - glucose<br><em>Glukose spielt eine wichtige Rolle im Stoffwechsel. (Glucose plays an important role in metabolism.)</em></li><li><strong>das Signal</strong> - signal<br><em>Das Signal von den Zellen ist sehr wichtig. (The signal from the cells is very important.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Formulierung von Anfragen und Bitten</h3>
+    <p>Wenn Sie eine Anfrage oder Bitte formulieren, benutzen Sie höfliche Formulierungen. Zum Beispiel: 'Könnten Sie mir bitte die Informationen senden?' Verwenden Sie den Konjunktiv II, um höflicher zu klingen. Ein weiteres Beispiel wäre: 'Ich würde gerne mehr über das Thema erfahren.'</p>
+  </div><div class="german-exercise german-schreiben">
+      <h3>Schreiben - Informelle E-Mail (40-60 Wörter)</h3>
+      <p>Schreibe eine E-Mail an einen Freund und frage ihn, ob er die neuesten Informationen über die Neurowissenschaften hat. Erwähne, dass du neugierig auf die neuen Entdeckungen bist.</p>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Digitale Bildung in Deutschland</strong></p>
+    <p>In den letzten Jahren hat die digitale Bildung in Deutschland an Bedeutung gewonnen. Schulen nutzen zunehmend digitale Medien, um den Unterricht interaktiver zu gestalten und Schüler auf die Zukunft vorzubereiten.</p>
+    <p><a href="https://www.bmbf.de/de/digitale-bildung-1610.html" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Easy</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What interests you most about the development of the brain?</li><li>Have you ever been fascinated by scientific discoveries? Share one.</li><li>How do you think technology affects learning and development?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Graders score three things roughly equally: content (did you address every point in the prompt), communicative design (right register/tone for the format), and language range/accuracy. Missing the word count or using the wrong register (too formal for a friend, too casual for a formal letter) costs real points even when the German itself is correct.</p></div><p><strong>Modellantwort:</strong> Betreff: Neurowissenschaften
+
+Hallo [Name],
+
+ich hoffe, es geht dir gut! Ich habe gehört, dass es neue Entdeckungen in der Neurowissenschaft gibt. Hast du darüber gelesen? Ich bin sehr neugierig auf die Informationen, die die Wissenschaftler gefunden haben. Lass es mich wissen!
+
+Viele Grüße,
+[Dein Name]</p></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

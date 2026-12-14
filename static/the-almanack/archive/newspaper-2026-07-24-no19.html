@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | July 24, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">◐</span>
+                    <span class="weather-temp">17°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Partly Cloudy</div>
+                <div class="weather-details">21°C / 11°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Friday, July 24, 2026</span>
+            <span>No. 19</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://neurosciencenews.com/files/2026/07/consciousness-brain-waves-neuroscience.jpg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In Neuroscience, the concept of brain wave tuning has been explored as a means to maintain consciousness. Research utilising high-density ECoG and transfer entropy reveals 'informational tuning' that selectively moves information along cortical traveling waves, offering new insights into brain functionality.</p><p>Another significant study maps motor abnormalities across various mental health spectrums using the HiToP framework to associate motor symptoms with mental health dimensions in nearly 3,500 individuals. This study has potential implications for understanding and treating mental health disorders through a more integrated framework.</p><p>In the realm of neurobiology, researchers have linked acid ceramidase to the aging process by showing how elevated levels in senescent cells increase vulnerability to ferroptosis, potentially influencing how we understand cell aging and degenerative diseases.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Advancing AI Reasoning and Security: New Frontiers in Audio-Language Models and Code Vulnerabilities</h1>
+
+<p>Today’s AI landscape spotlights cutting-edge research pushing the boundaries of model reasoning capabilities and critical assessments of AI-generated code security. As large multimodal models become more integral to real-world applications, innovations in alignment techniques for audio-language understanding are emerging alongside thorough examinations of automation script vulnerabilities that challenge deployment safety.</p>
+
+<p>Simultaneously, leading industry voices underline the strategic need for increasingly large foundational models, signalling a continued arms race in scale to unlock next-generation AI performance. These developments intersect with ongoing concerns about ensuring AI systems remain reliable and secure while driving innovation forward.</p>
+
+<h2>Key Developments</h2>
+
+<p>The dominant theme today is enhancing AI reasoning via novel alignment strategies, particularly in multimodal contexts such as audio and vision-language models. Research like "X$^3$-OPD" demonstrates significant progress in distilling complex reasoning abilities into large audio-language models through on-policy alignment methods. Parallel advances include continuous vision-text alignment for open-vocabulary segmentation and domain-specific medical imaging applications, reflecting a trend toward specialized yet adaptable AI systems.</p>
+
+<p>On the security front, a comprehensive comparative study exposes numerous exploit vulnerabilities in code generated by major LLMs like ChatGPT, Microsoft Copilot, and Google Gemini. The findings emphasise that risk is not tied to any one model but rather inherent in the automation task, urging organisations to rethink automatic deployment practices. This underscores the growing imperative to integrate rigorous AI safety audits alongside technical progress.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2607.20713">Cross-model study reveals pervasive security vulnerabilities in AI-generated code</a> - All tested coding LLMs produce automation scripts with exploitable flaws, highlighting the need for security review before deployment.</li>
+  <li><a href="https://arxiv.org/abs/2607.21558v1">Structured resistance and compliance in LLM moral reasoning</a> explores how large models navigate complex ethical contexts beyond surface-level responses.</li>
+  <li><a href="https://arxiv.org/abs/2607.21462v1">White Box Evidence Packages proposed for enhancing transparency in AI policy audits</a>, aiming to strengthen accountability frameworks.</li>
+  <li><a href="https://arxiv.org/abs/2607.21401v1">ResponseGuard introduces a fast vision-language guard to enable real-time moderation</a>, addressing moderation challenges through efficient reasoning-based guardrails.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No significant AI regulatory or governance updates were reported today, reflecting a continued focus on research and innovation rather than immediate policy changes.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2607.21550v1">X$^3$-OPD proposes on-policy alignment to distil reasoning into large audio-language models</a>, representing a leap forward in multimodal AI capabilities.</li>
+  <li><a href="https://arxiv.org/abs/2607.21546v1">UnDA introduces unpaired domain alignment for cross-modal knowledge transfer in medical imaging</a>, potentially improving diagnostic tool adaptability.</li>
+  <li><a href="https://the-decoder.com/google-ceo-pichai-says-geminis-next-leap-depends-on-building-much-larger-base-models/">Google CEO Sundar Pichai highlights the need for larger base models to drive Gemini’s AI advancement</a>, signalling increased investment and ambition in foundational AI scale.</li>
+  <li><a href="https://arxiv.org/abs/2607.21371v1">DINOde: Continuous vision-text alignment enables open-vocabulary semantic segmentation</a>, advancing flexible image understanding techniques.</li>
+  <li><a href="https://arxiv.org/abs/2607.21370v1">ASTRA-Net focuses on anatomy-specific representation alignment for improved medical image segmentation</a>, illustrating domain-specific AI innovation.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>X$^3$-OPD Enhances Reasoning in Audio-Language Models</strong> - This new research introduces a novel on-policy alignment technique that distils complex reasoning capabilities into large audio-language models. Such advances are critical for applications requiring nuanced auditory understanding combined with textual analysis, marking a significant step towards more intelligent multimodal AI. <a href="https://arxiv.org/abs/2607.21550v1">Read more</a></p>
+
+<p><strong>Security Vulnerabilities Found Across Major AI-Coding Tools</strong> - A thorough study examined code generated by ChatGPT, Microsoft Copilot, and Google Gemini to identify exploitable security vulnerabilities. The risks, present across all platforms, underscore the importance of human oversight and careful review before integrating LLM-generated automation into enterprise workflows. <a href="https://arxiv.org/abs/2607.20713">Read more</a></p>
+
+<p><strong>Google CEO Highlights Scale as Critical for Next AI Leap</strong> - Sundar Pichai revealed plans for Google’s ambitious Gemini 4 training run, raising the company’s 2026 investment forecast and emphasising massively larger base models as key to unlocking the next generation of AI capabilities. This move exemplifies the industry’s relentless push towards scale-driven innovation. <a href="https://the-decoder.com/google-ceo-pichai-says-geminis-next-leap-depends-on-building-much-larger-base-models/">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Analysis</h2>
+
+<p>Today’s developments reveal a compelling duality in AI progress: while foundational and domain-specific architectures gain sophistication through alignment and transfer learning, the associated risks of deploying AI-generated outputs—particularly in code automation—remain acute. It is increasingly clear that technical innovation must be paired with robust safety assessments to prevent vulnerabilities from translating into real-world exploits. The widespread nature of identified security issues suggests that governance frameworks and organisational best practices must evolve in tandem with technology.</p>
+
+<p>Additionally, the push by industry leaders like Google towards ever-larger base models highlights scale as a critical axis for AI evolution. However, the complexity introduced by these massive models underscores the urgency of integrating interpretability and auditability tools, such as white box evidence packages, to ensure alignment with ethical norms and regulatory expectations. Stakeholders should watch for continued advances in multimodal reasoning coupled with heightened scrutiny of AI system safety and transparency in deployment.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Revolutionising Audio-Language AI: The Breakthrough of X$^3$-OPD</h1>
+
+<p class="article-lead">In an ambitious stride towards enhancing AI reasoning, researchers have introduced X$^3$-OPD, a novel technique for refining large audio-language models through on-policy data alignment. This advancement could significantly elevate the intuitive interaction capabilities of AI systems.</p>
+
+<h2>The Discovery/Development</h2>
+<p>X$^3$-OPD stands as a pioneering methodology developed to enhance reasoning within large audio-language models. Spearheaded by leading researchers in the AI field, this approach involves the distillation of reasoning capabilities by employing on-policy data alignment techniques. This innovation stems from the need to create AI models that not only understand language in a contextual and nuanced manner but can also interpret audio cues with high precision.</p>
+
+<h2>Why This Matters</h2>
+<p>In the rapidly evolving landscape of artificial intelligence, the demand for refined and responsive audio-language models is pronounced. From virtual assistants to automated transcription services, the ability of AI to process and reason using audio inputs is crucial. The introduction of X$^3$-OPD addresses a critical gap in current models, which often struggle with complex reasoning tasks. By enhancing the model's understanding and response capabilities, this development has the potential to vastly improve user interaction models, making AI systems more intuitive and aligned with human communication patterns.</p>
+
+<h2>How It Works</h2>
+<p>The X$^3$-OPD technique revolves around on-policy data alignment, guiding the model to learn from data that is reflective of real-world tasks and interactions. This approach ensures that the models do not merely rely on vast collections of unstructured data but instead learn from concentrated, policy-driven datasets that improve reasoning accuracy. Such targeted training helps in sidestepping common pitfalls of AI models, such as misunderstanding context or failing to differentiate subtleties in audio inputs.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>With the integration of X$^3$-OPD, the potential applications in various domains are substantial. Enhanced audio-language models can lead to more sophisticated virtual assistants capable of complex task execution, advancements in accessibility technology through better speech recognition, and improved automated customer service systems. However, questions remain about the scalability of this approach and whether it can be effectively integrated into existing AI infrastructures without extensive retraining.</p>
+
+<h2>Expert Perspectives</h2>
+<p>While the initial results are promising, experts in the field have expressed cautious optimism. Some highlight the need for extensive testing in diverse real-world scenarios to validate the effectiveness of X$^3$-OPD. Others see it as a crucial step forward in bridging the gap between computing capabilities and human-like understanding in AI systems. The consensus points towards a future where such advancements could lead to AI models that react and respond almost intuitively to auditory inputs.</p>
+
+<h2>The Bigger Picture</h2>
+<p>In the broader context of AI safety and development, X$^3$-OPD represents a critical move towards creating models that are not only more capable but also more aligned with ethical considerations. By improving reasoning capabilities, these systems can become more adept at making contextually aware decisions, reducing the risk of errors that arise from misinterpretations. This progress aligns with ongoing efforts to ensure AI technologies are developed responsibly, emphasising robustness and reliability in real-world applications.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2607.21550v1">arXiv</a></p>
+<p><strong>Further Reading:</strong> <a href="https://arxiv.org">Related Research on AI Reasoning</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s top neuroscience research reveals exciting insights into how the brain maintains consciousness and adapts during ageing, with promising clinical interventions on the horizon. A groundbreaking study using high-density electrocorticography (ECoG) uncovered "informational tuning," a mechanism where data flows selectively along cortical travelling waves to sustain conscious states. This discovery illuminates the dynamic dance of brain waves, offering a fresh perspective on how conscious experience is maintained at the neural level.</p>
+
+<p>Parallel to this, research into midlife brain changes highlights sweeping 3D genome remodelling in the hippocampus, signalling a major shift in gene regulation that could underlie cognitive aging. Meanwhile, a rapid reversal of autism-like behaviours in mice using the mTOR inhibitor rapamycin signals a potential new avenue for treating neurodevelopmental disorders in adults. Together, these studies not only enhance our understanding of brain function and plasticity but also open pathways to novel therapeutic strategies.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Scientists discovered "informational tuning," where information flows selectively along travelling waves in the cortex, a key process for maintaining consciousness (<a href="https://neurosciencenews.com/brain-wave-tuning-consciousness-31112/">read more</a>).</li>
+  <li>Using the HiToP framework, researchers mapped motor abnormalities across the mental health spectrum in nearly 3,500 individuals, linking motor symptoms to psychological dimensions (<a href="https://neurosciencenews.com/moto-abnormalities-mental-health-31119/">read more</a>).</li>
+  <li>Elevated acid ceramidase in senescent cells was found to increase vulnerability to ferroptosis, promoting ageing and tissue degeneration (<a href="https://neurosciencenews.com/acid-ceramidase-ferroptosis-aging-31118/">read more</a>).</li>
+  <li>A novel two-photon voltage imaging platform called FlatMux enables recording electrical activity from nearly 200 neurons at 2,000 frames per second, dramatically boosting brain activity tracking (<a href="https://neurosciencenews.com/light-delivery-neural-firing-31117/">read more</a>).</li>
+  <li>Alterations in 3D genome architecture were detected in the prefrontal cortex of people with Alzheimer’s disease, highlighting new molecular targets for intervention (<a href="https://neurosciencenews.com/3d-genome-disruption-alzheimers-31116/">read more</a>).</li>
+  <li>Midlife brings extensive 3D genome remodelling and gene expression changes in the hippocampus, suggesting a genetic overhaul underpinning brain ageing (<a href="https://neurosciencenews.com/midlife-genetics-hippocampus-31115/">read more</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>A single dose of the mTOR inhibitor rapamycin rapidly reversed autism-like behaviours and abnormal brain connectivity in mice exposed to maternal inflammation, hinting at new therapeutic approaches for autism spectrum disorders (<a href="https://neurosciencenews.com/mia-asd-rapamycin-neuroscience-31114/">read more</a>).</li>
+  <li>New evidence shows disruptions in the 3D genome of Alzheimer’s patients’ prefrontal cortex cells, pointing towards novel molecular mechanisms that could be targeted to slow or halt disease progression (<a href="https://neurosciencenews.com/3d-genome-disruption-alzheimers-31116/">read more</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>Although today’s reports do not feature direct AI-neuroscience integration, the technological advances showcased carry significant implications for AI development. The FlatMux platform’s ability to capture electrical signals from hundreds of neurons at unprecedented speed offers massive datasets to train and refine AI models of brain function. Such high-resolution neural recordings can illuminate how complex patterns of brain activity emerge, informing next-generation neural networks that better mimic human cognition.</p>
+
+<p>Moreover, the concept of "informational tuning" in cortical travelling waves could inspire novel AI algorithms designed to route and prioritise information flow dynamically, much like the brain’s own selective messaging system. As neuroscience decodes the brain’s wiring and temporal dynamics in greater detail, AI research stands to gain powerful new design principles grounded in biological intelligence.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Unlocking Consciousness: The Role of Brain Wave Tuning</h1>
+
+<p class="article-lead">A groundbreaking study by Kyoto University reveals "informational tuning" as a key mechanism in maintaining consciousness, highlighting precision over volume in neural communication.</p>
+            <div class="article-image">
+                <img src="https://neurosciencenews.com/files/2026/07/genomics-alzheimers-neuroscience-390x390.jpg" alt="This shows a neuron." />
+                
+            </div>
+            
+
+<h2>The Discovery</h2>
+<p>Researchers at Kyoto University have identified a phenomenon they term "informational tuning," which enhances our understanding of consciousness. This discovery was made using sophisticated electrocorticography (ECoG) arrays on the cerebral cortex of rats. The study demonstrated that when awake, the brain channels information with high directional precision along traveling waves, a process disrupted under anesthesia.</p>
+
+<h2>Why This Matters</h2>
+<p>The quest to understand how consciousness remains intact or falters has preoccupied scientists for decades. Previous theories suggested that consciousness relies on the brain's ability to process external information and transmit it across cortical regions. This new study offers empirical insight into the latter, addressing a longstanding gap by providing evidence of how precise information flow is crucial for consciousness.</p>
+
+<h2>How It Works</h2>
+<p>"Informational tuning" refers to the alignment of information flow along the direction of traveling waves—electrical activities traversing the brain similar to ripples on a pond. During wakefulness, this tuning is sharp, ensuring information is reliably sent to the correct neural targets. In contrast, the anesthetized brain exhibits higher total transfer entropy, but this is due to random, unstructured signals, likened to noise rather than organised information.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This discovery not only provides a quantitative metric for assessing cortical communication efficiency but also paves the way for new research exploring the neural substrates that facilitate consciousness. Future investigations may bridge the gap between informational tuning and deeper neural circuitry, which could potentially inform treatments for consciousness disorders and refine anaesthetic techniques.</p>
+
+<h2>Expert Perspectives</h2>
+<p>According to Yutaka Komura, the study's lead author, the findings suggest that the brain's strength lies in the precision, not the volume, of information flow when awake. This insight challenges prior assumptions about neural activity during anaesthesia, revealing a more complex picture of how consciousness is maintained.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This study contributes to broader themes in neuroscience by highlighting the importance of spatial and directional precision in brain function. It challenges existing notions about neural communication, offering a fresh perspective that could influence areas such as AI safety, where efficient and precise information processing is crucial. Understanding brain wave dynamics may also inspire AI systems designed to mimic human consciousness more accurately.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://neurosciencenews.com/brain-wave-tuning-consciousness-31112/">Neuroscience News</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1016/j.isci.2026.116728">Awake cortex stabilizes traveling waves for global and reliable information routing</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Erkenntnis</strong> - the insight<br><em>Die Erkenntnis über das Bewusstsein ist wichtig. (The insight about consciousness is important.)</em></li><li><strong>der Anästhesist</strong> - the anesthetist<br><em>Der Anästhesist überwacht den Patienten. (The anesthetist monitors the patient.)</em></li><li><strong>das Signal</strong> - the signal<br><em>Das Signal fließt durch das Gehirn. (The signal flows through the brain.)</em></li><li><strong>die Kommunikation</strong> - the communication<br><em>Die Kommunikation im Gehirn ist komplex. (The communication in the brain is complex.)</em></li></ul></div><div class="german-exercise german-schreiben">
+      <h3>Schreiben - Forumsbeitrag (40-60 Wörter)</h3>
+      <p>Schreibe über die neuesten Erkenntnisse zur Bewusstseinsforschung. Was findest du besonders interessant?</p>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Einfluss der Neurowissenschaften auf die Gesellschaft</strong></p>
+    <p>Neurowissenschaften haben in den letzten Jahren unser Verständnis von Bewusstsein und Entscheidungsfindung revolutioniert. Dies hat auch Auswirkungen auf die Bereiche Psychologie, Medizin und sogar Recht.</p>
+    <p><a href="https://www.neuro.de/neurowissenschaften-gesellschaft" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What are your thoughts on the role of consciousness in our daily lives?</li><li>How do you think advances in neuroscience can change our understanding of the mind?</li><li>What discoveries about the brain do you find most intriguing?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Graders score three things roughly equally: content (did you address every point in the prompt), communicative design (right register/tone for the format), and language range/accuracy. Missing the word count or using the wrong register (too formal for a friend, too casual for a formal letter) costs real points even when the German itself is correct.</p></div><p><strong>Modellantwort:</strong> Ich finde die neuesten Erkenntnisse zur Bewusstseinsforschung sehr spannend, besonders das Konzept der 'informational tuning'. Es ist faszinierend, wie der Gehirn unter Anästhesie funktioniert. Ich glaube, dass diese Informationen sehr wichtig sind, um mehr über unsere Wahrnehmung zu verstehen.</p></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

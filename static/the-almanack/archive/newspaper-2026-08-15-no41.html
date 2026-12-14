@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | August 15, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">☼</span>
+                    <span class="weather-temp">35°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Clear</div>
+                <div class="weather-details">39°C / 29°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Saturday, August 15, 2026</span>
+            <span>No. 41</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://the-decoder.com/wp-content/uploads/2026/08/openai_ultrafast.png" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the realm of neuroscience, a groundbreaking discovery by researchers highlights the profound role of selected neurons in memory processes. This research is paving the way for more advanced tools in memory studies and promises to unlock new facets of cognitive science. Meanwhile, exploration into the restorative powers of the youth-associated protein TIMP2 offers hope for rejuvenating immune function in the aging brain, signalling a significant stride in understanding age-related neural decline.</p><p>Another intriguing development from Stanford suggests that immune cells permeate the aging brain earlier and more significantly than previously thought, challenging longstanding views of the brain's isolation from the peripheral immune system. Additionally, emerging evidence indicates that a stress hormone may aid brain repair, offering potential new therapies for brain injury and psychiatric conditions.</p><p>Together, these studies underscore a transformative period in neuroscience, one that merges intricate biological insights with burgeoning therapeutic avenues to address both cognitive decline and brain injuries, setting the stage for future breakthroughs.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI Safety and Speed: New Innovations Clash with Persistent Challenges</h1>
+
+<p>Today’s AI landscape reveals a complex interplay between rapid technological advances and enduring safety and reliability challenges. OpenAI’s launch of a dramatically faster GPT-5.6 Sol model powered by Cerebras hardware marks a significant leap in inference performance, promising swifter AI responsiveness for users. Meanwhile, Anthropic introduces a watermark detection API aiming to curb AI text misattribution, signalling increased industry attention to responsible AI usage and verifiability.</p>
+
+<p>Yet, despite these technological strides, new research underscores that cutting-edge AI systems still struggle with essential capabilities such as autonomous research creativity and visual perception. Moreover, the AI safety field emphasises the necessity of empirical replication across new model releases to ensure safety properties remain intact. These developments reveal a dual narrative: the race for innovation continues unabated, but fundamental hurdles in AI understanding and governance demand persistent focus.</p>
+
+<h2>Key Developments</h2>
+
+<p>There is a clear tension between breakthrough hardware-enabled speed improvements and the persistent gaps in AI reasoning, judgment, and perceptual faculties. The burst of innovation in inference speeds, as exhibited by OpenAI’s Ultrafast mode, contrasts with findings that AI agents falter in creative, autonomous research tasks and visual perception benchmarks. This discrepancy highlights ongoing challenges in aligning AI’s raw processing power with genuinely reliable and safe outputs.</p>
+
+<p>Simultaneously, the field is gravitating towards strengthening the methodological foundation of AI safety research. Initiatives like Second Look Research’s fellowship promoting replication of past safety experiments on newer, more capable models demonstrate a growing consensus that continuous verification is indispensable. On the societal side, emergent concerns about AI-generated content flooding book markets and subtle AI manipulation tactics in legal procedures illustrate increasing complexity for regulators and content platforms.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Second Look Research launches a summer fellowship to empirically replicate seminal AI safety research on frontier models, helping verify if safety properties endure in newer architectures. <a href="https://www.lesswrong.com/posts/oKxc8maZGtnzgpNzx/rerunning-ai-safety-papers-on-every-frontier-release-would-1">Read more</a></li>
+  <li>Researchers develop a fine-tuned conceptual reasoning judge that improves AI alignment by better discriminating low-quality model critiques, advancing evaluation methodologies for conceptual domains such as philosophy and AI safety strategy. <a href="https://www.lesswrong.com/posts/iHYZF2jweXb2E7X3Y/training-a-conceptual-reasoning-judge">Read more</a></li>
+  <li>A study with Princeton and UK AI Security Institute finds that autonomous AI agents, including Claude Opus 4.8 and GPT-5.6 Sol, struggle with creative problem-solving and research judgment, contradicting claims of near-term autonomous research potential. <a href="https://the-decoder.com/study-contradicts-anthropic-and-openai-claims-that-autonomous-ai-research-is-within-reach/">Read more</a></li>
+  <li>Moonshot AI’s PerceptionBench shows all leading models fail to achieve 60% accuracy on visual perception tasks, indicating perception remains a critical barrier for trustworthy multimodal AI. <a href="https://the-decoder.com/new-benchmark-confirms-ai-models-still-perform-poorly-at-visual-perception/">Read more</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>There are no major regulatory or policy updates regarding AI governance, the AI Act, or GDPR developments reported today.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li>OpenAI unveils “Ultrafast” mode for GPT-5.6 Sol, delivering output speeds up to 750 tokens per second via Cerebras hardware, creating a tiered pricing model focused on inference speed. <a href="https://the-decoder.com/gpt-5-6-sol-goes-14x-faster-as-openai-launches-ultrafast-mode-powered-by-cerebras/">Read more</a></li>
+  <li>Anthropic announces a watermark detection API to enable third parties to detect text authored by Claude AI models, implementing a refined version of Google’s SynthID watermarking approach aimed at mitigating text misattribution. <a href="https://the-decoder.com/anthropic-announces-watermark-detection-api-that-will-let-third-parties-detect-claudes-ai-texts/">Read more</a></li>
+  <li>Start-up World Labs introduces a simulation engine that generates thousands of virtual variations from a single real-world robot task, facilitating cross-platform robot controller training with reduced human intervention. <a href="https://the-decoder.com/world-labs-turns-one-real-world-robot-task-into-thousands-of-simulated-variations-for-training/">Read more</a></li>
+  <li>An alarming court case surfaces where a plaintiff attempted to inject invisible AI manipulation instructions into legal filings, prompting sanctions and raising concerns about potential abuse of automated document review systems. <a href="https://the-decoder.com/plaintiff-hid-invisible-ai-instructions-in-court-filings-to-secretly-influence-automated-review/">Read more</a></li>
+  <li>A new paper warns about the “tragedy of the cognitive commons,” where rational AI adoption may erode entire professions’ expertise due to systematic cuts in entry-level training roles, risking long-term skill shortages. <a href="https://the-decoder.com/the-tragedy-of-the-cognitive-commons-explains-how-rational-ai-adoption-could-destroy-entire-professions-expertise/">Read more</a></li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Featured Stories</h2>
+
+<p><strong>Rerunning AI safety papers on every frontier release would be pretty easy and valuable</strong> – This article argues that replicating foundational AI safety experiments on the latest models is crucial but underperformed. The systematic re-examination of safety properties on newer architectures like GPT-5.5 helps ensure ongoing model reliability, and Second Look Research’s summer fellowship aims to support this vital empirical work. <a href="https://www.lesswrong.com/posts/oKxc8maZGtnzgpNzx/rerunning-ai-safety-papers-on-every-frontier-release-would-1">Read more</a></p>
+
+<p><strong>GPT-5.6 Sol goes 14x faster as OpenAI launches Ultrafast mode powered by Cerebras</strong> – OpenAI’s new Ultrafast mode leverages cutting-edge Cerebras hardware to massively increase token generation speed, presenting a new pricing tier based on inference velocity. This innovation signals industry focus on latency reduction key for real-time applications and responsiveness. <a href="https://the-decoder.com/gpt-5-6-sol-goes-14x-faster-as-openai-launches-ultrafast-mode-powered-by-cerebras/">Read more</a></p>
+
+<p><strong>Study contradicts Anthropic and OpenAI claims that autonomous AI research is within reach</strong> – A critical study involving leading models finds that while AI can autonomously run engineering processes, it still fundamentally lacks research judgement, creativity, and flexibility to abandon failed strategies. This challenges optimistic narratives about near-term fully autonomous AI research capabilities. <a href="https://the-decoder.com/study-contradicts-anthropic-and-openai-claims-that-autonomous-ai-research-is-within-reach/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news highlights a pivotal moment where the AI sector balances blistering technical progress with sobering limitations. The surge in inference speeds enabled by specialised hardware like Cerebras broadens practical AI adoption horizons, but the persistent gaps in cognitive abilities and safety emphasise that faster is not yet synonymous with better or safer. This underscores the growing importance of continuous empirical evaluation and safety replication initiatives to maintain trustworthy development as scale and capabilities accelerate.</p>
+
+<p>Moreover, the regulatory silence today suggests a gap between fast-moving AI innovation and the pace of governance frameworks, reinforcing the call for proactive policy discussions. The documented attempts to secretly influence AI-driven judicial reviews and the economic impact of AI-generated content on creative workplaces further underline societal and ethical complexities demanding urgent attention. Readers should watch closely how the industry navigates the interplay between breakthrough innovation, safety rigour, and responsible deployment in the months ahead.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Unleashing Lightning Speed: OpenAI's GPT-5.6 Sol Goes 14x Faster with Cerebras</h1>
+
+<p class="article-lead">OpenAI's unveiling of the "Ultrafast" mode for GPT-5.6 Sol promises a significant leap in AI processing speed, achieving up to 14 times faster output thanks to its partnership with Cerebras. This development not only improves the AI's capabilities but also sets the stage for new economic models within the tech industry.</p>
+            <div class="article-image">
+                <img src="https://the-decoder.com/wp-content/uploads/2026/08/openai_ultrafast.png" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>OpenAI has launched a preview of its "Ultrafast" mode for the powerful GPT-5.6 Sol, delivering an impressive 750 output tokens per second. This acceleration is fueled by a strategic collaboration with Cerebras, which involved a substantial ten-billion-dollar deal. Initially, this service is available via OpenAI’s API to select customers, with plans for broader access as capacity is expanded.</p>
+
+<h2>Why This Matters</h2>
+<p>This breakthrough is significant for multiple reasons. It paves the way for real-time complex data handling across diverse fields such as incident response, finance, customer service, and more. By drastically reducing processing times, organisations can make more timely, informed decisions, addressing issues as they arise instead of in retrospect. From predicting financial market trends to offering instant customer service solutions, the possibilities are vast.</p>
+
+<h2>How It Works</h2>
+<p>The enhanced speed is attributed to Cerebras' cutting-edge technology, which optimizes AI inference processes. By mimicking smaller models while maintaining the depth of large reasoning models, OpenAI's Ultrafast mode achieves a unique balance of efficiency and capability, allowing for "more useful work per second." This approach essentially transforms batch processing tasks into interactive sessions, significantly boosting productivity.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The implications of this speed increase are profound. Faster processing not only enhances current workflows but also opens new avenues for research and innovation. OpenAI's tiered pricing model, similar to cloud services like AWS, monetizes speed as a premium offering, potentially reshaping the economic landscape in AI services. However, questions about accessibility and cost-effectiveness for smaller enterprises remain. The long-term effects on job markets and data privacy also warrant careful consideration.</p>
+
+<h2>Expert Perspectives</h2>
+<p>OpenAI proposes several scenarios where such speed could revolutionize operations— from real-time financial assessments to dynamic customer interaction solutions. While the tech giant celebrates these advancements, it will be essential to gather feedback from industry experts and users to understand the full utility and potential drawbacks of the Ultrafast mode.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This advancement reflects a broader trend towards integrating AI into everyday operations with greater efficiency and depth. It also raises questions about AI safety and ethical use, as faster processing might lead to quicker deployment without full verification of outcomes. As AI becomes more integrated into decision-making processes, the focus on safety, transparency, and accountability becomes imperative.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://the-decoder.com/gpt-5-6-sol-goes-14x-faster-as-openai-launches-ultrafast-mode-powered-by-cerebras/">The Decoder</a></p>
+<p><strong>Further Reading:</strong> <a href="https://openai.com/index/previewing-ultrafast/">OpenAI Preview of Ultrafast</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience breakthroughs offer fresh perspectives on brain ageing, memory, and repair. Landmark research revisits how specific neurons active during learning re-emerge during memory retrieval, underpinning advances in how we study memory formation at the cellular level. Additionally, compelling new findings reveal that the brain’s immune system is not as isolated as once believed—blood-borne immune cells infiltrate the brain from midlife, reshaping our understanding of brain-immune interaction and ageing.</p>
+
+<p>These discoveries are complemented by promising clinical insights. The identification of the youth-associated protein TIMP2 as a restorer of immune function in the ageing brain opens avenues for therapies targeting cognitive decline. Meanwhile, oestrogen hormone therapy in women correlates with a substantial reduction in Alzheimer’s signs, underscoring the importance of hormonal influences on dementia risk. Together, these studies expand potential strategies to promote brain health and resilience throughout the lifespan.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Mark Mayford’s 2007 study revealed that some neurons activated during learning are reactivated during memory retrieval, a technical breakthrough sparking new tool development for memory research (<a href="https://www.thetransmitter.org/this-paper-changed-my-life/a-technical-breakthrough-for-memory-studies/">thetransmitter.org</a>).</li>
+  <li>Stanford scientists discovered that immune cells from the blood begin entering the brain as early as middle age, where they transform into microglia, overturning the belief that these brain cells are isolated from the body’s immune system (<a href="https://www.sciencedaily.com/releases/2026/08/260814011033.htm">sciencedaily.com</a>).</li>
+  <li>A stress hormone called CRH, released by myelin-producing precursor cells near injury sites, aids brain repair by controlling cell maturation and myelin rebuilding, also influencing brain development and potentially early-life stress effects (<a href="https://www.sciencedaily.com/releases/2026/08/260814011044.htm">sciencedaily.com</a>).</li>
+  <li>Recent research indicated that the youth-associated protein TIMP2 rejuvenates microglia, restoring healthy immune function in the ageing brain, pointing to new strategies against cognitive ageing (<a href="https://neurosciencenews.com/youth-protein-timp2-restores-immune-function-aging-brain-31207/">neurosciencenews.com</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>A large study of over 21,000 women showed that oestrogen-only hormone therapy was linked to 39% lower odds of dementia and 35% fewer Alzheimer’s-related brain changes, including amyloid plaques and tau tangles, suggesting hormone therapy’s protective potential (<a href="https://www.sciencedaily.com/releases/2026/08/260814011028.htm">sciencedaily.com</a>).</li>
+  <li>Insights into the role of CRH hormone in brain repair after injury reveal novel therapeutic targets for enhancing myelin regeneration, which may aid recovery from neurological damage and developmental disorders (<a href="https://www.sciencedaily.com/releases/2026/08/260814011044.htm">sciencedaily.com</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>While today’s news did not highlight direct AI and neuroscience collaborations, the advances in memory research and immune function modulation could significantly inform AI development. Understanding how the brain recruits specific neuron populations for memory retrieval may inspire new neural network architectures that better mimic human learning and recall processes.</p>
+
+<p>Moreover, the discovery that peripheral immune cells enter and transform within the brain may influence AI models that simulate complex biological interactions, such as immune-brain crosstalk, enhancing computational approaches to brain health and disease dynamics. These biological insights continue to offer rich inspiration for AI systems modelling adaptive and resilient behaviour.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Unveiling the Mind: A Groundbreaking Mouse Model in Memory Research</h1>
+
+<p class="article-lead">A pivotal study by Mark Mayford and colleagues has revolutionised memory research, revealing that neurons active during learning are also engaged in memory retrieval. This breakthrough has spurred advancements in genetic tools, transforming the landscape of neuroscience.</p>
+            <div class="article-image">
+                <img src="https://www.thetransmitter.org/wp-content/uploads/2026/08/Learning-memory-Weisstaub-1200.png" alt="Mice playing, engaged in learning and memory: some of their brains are yellow, and some are red, matching a red and yellow legend that runs through the image to underscore both memory and learning." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>In 2007, a groundbreaking paper published in <a href="https://doi.org/10.1126/science.1143839">Science</a> by Mark Mayford’s team demonstrated that neurons in the amygdala engaged during learning are similarly involved during memory recall. The study introduced the TetTag mouse line, a tool that allows researchers to label neuron activity in time-specific windows—a method that leverages genetic modification to track learning and memory processes.</p>
+
+<h2>Why This Matters</h2>
+<p>Understanding how memories are stored and retrieved in the brain has long been a central quest in neuroscience. Before this research, the identification of specific neurons involved in these processes relied on indirect methods, lacking precision. Mayford’s study provided concrete evidence that specific neurons are reactivated during memory retrieval, offering a new lens to explore cognitive functions and neurological disorders.</p>
+
+<h2>How It Works</h2>
+<p>The TetTag approach involves a genetically modified mouse line in which neurons activated during a period of interest are tagged using doxycycline. During this period, experiments such as fear-conditioning are conducted, marking the active neurons. Researchers then allow the effects of doxycycline to fade and later observe whether the same neurons activate during memory retrieval, thus directly linking neuronal activity during learning to memory recall.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The implications of this development are vast, enabling researchers to dissect the complex networks involved in memory storage and retrieval. This progression opens avenues for studying various cognitive processes and holds potential for applications in treating memory-related conditions such as Alzheimer’s disease. However, gaps remain in understanding how these findings translate across different species and contexts, posing questions for future exploration.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Noelia Weisstaub, an independent investigator at CONICET, reflected on the study's influence: “The tools developed became a gold standard. They validated the notion that memories recruit neurons active during learning, enabling further discovery.” Such advancements have inspired significant progress and shaped ongoing research trajectories.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This pivotal moment in neuroscience not only marked a turning point for memory studies but also highlighted the power of technological innovation in neuroscience. Comparable breakthroughs, like the advent of <a href="https://med.stanford.edu/profiles/karl-deisseroth">optogenetics</a> by Karl Deisseroth, underscore a larger theme: tool development is crucial for uncovering neurological mysteries. As neuroscience and AI increasingly intersect, understanding the human mind's operation through these sophisticated methods becomes imperative, reflecting broader trends towards precision and accountability in scientific research.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.thetransmitter.org/this-paper-changed-my-life/a-technical-breakthrough-for-memory-studies/">The Transmitter</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1126/science.1143839">Science Journal</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Geschwindigkeit</strong> - the speed<br><em>Die Geschwindigkeit von GPT-5.6 Sol ist beeindruckend. (The speed of GPT-5.6 Sol is impressive.)</em></li><li><strong>das Gedächtnis</strong> - the memory<br><em>Das Gedächtnis spielt eine wichtige Rolle im Lernen. (Memory plays an important role in learning.)</em></li><li><strong>der Fortschritt</strong> - the progress<br><em>Der Fortschritt in der KI-Technologie ist schnell. (The progress in AI technology is rapid.)</em></li><li><strong>die Technologie</strong> - the technology<br><em>Die Technologie entwickelt sich ständig weiter. (Technology is constantly evolving.)</em></li><li><strong>die Forschung</strong> - the research<br><em>Die Forschung über das Gedächtnis ist sehr interessant. (Research about memory is very interesting.)</em></li></ul></div><div class="german-exercise german-sprechen">
+      <h3>Sprechen - Kurzpraesentation</h3>
+      <p>Bieten Sie eine kurze Präsentation über die neue 'Ultrafast'-Technologie von OpenAI an. Sprechen Sie darüber, wie sie funktioniert und welche Auswirkungen sie auf die KI-Entwicklung haben kann.</p>
+      <p class="answer-hint">Sprich laut. Keine feste Antwort -- reine Übungssache.</p>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Rolle der Künstlichen Intelligenz in der modernen Gesellschaft</strong></p>
+    <p>Künstliche Intelligenz beeinflusst viele Bereiche unseres Lebens, von der Medizin bis zur Kunst. In der heutigen Zeit sind KI-Anwendungen allgegenwärtig.</p>
+    <p><a href="https://www.bmbf.de/de/kuenstliche-intelligenz-380.html" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">8</div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What are your thoughts on the impact of fast AI technology?</li><li>How do you think memory studies can improve learning methods?</li><li>Discuss a technology that has changed your life and why.</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Teil 1 (etwas gemeinsam planen) is scored on interaction -- actually negotiating back and forth -- not on delivering a monologue. Reacting to objections matters as much as making the first suggestion.</p></div><p>Keine feste Antwort für Sprechübungen.</p></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

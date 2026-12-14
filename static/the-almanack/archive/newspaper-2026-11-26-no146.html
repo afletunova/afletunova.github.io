@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | November 26, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">☼</span>
+                    <span class="weather-temp">0°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Clear</div>
+                <div class="weather-details">4°C / -6°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Thursday, November 26, 2026</span>
+            <span>No. 146</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.thetransmitter.org/wp-content/uploads/2026/11/525-fig2b.png" alt="Research image of brain organoid." />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In neuroscience, today’s strongest stories probe the architecture of the mind itself. One study asks why autism appears more often in males, pointing to an X-chromosome gene that may help explain a long-standing biological mystery; another explores how adolescent reward circuits can shape social drive for life, suggesting that the teenage brain may leave a deeper imprint on adult behaviour than clinicians have appreciated. Together, these findings speak to a field increasingly focused not just on individual disorders, but on the developmental switches that steer vulnerability, resilience and identity.</p><p>Other brain stories are equally ambitious in scope. Research on rising blood sugar in young adults suggests that metabolic health may quietly shape cognition decades before dementia enters the picture, while work on nerve pain identifies a molecular brake in the spinal cord that could point towards better treatments for chronic neuropathic pain. Meanwhile, studies on speech prediction in Mandarin and on cortical activity during conscious perception remind readers that the brain’s basic operating rules may not be as universal as long assumed.</p><p>On the technology side, the most consequential item is the push towards neural interfaces that do not require surgery, a development that could dramatically broaden who can use brain-computer systems and for what purposes. Elsewhere, AI-driven analyses of children’s brain scans are uncovering hidden biological subtypes behind ADHD and anxiety, a reminder that machine learning is increasingly acting as a discovery tool in medicine — not merely a product category. The common thread across both beats is a move from broad categories to fine-grained mechanisms: whether in models, molecules or neural circuits, today’s stories are about finding the hidden structure beneath familiar labels.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Frontier AI Pushes Deeper into Safety, Security and Self-Testing</h1>
+
+<p>The day’s AI coverage is dominated by a familiar but sharpening pattern: the frontier is moving fast, and so are the questions around how to measure, govern and contain it. Research out today ranges from benchmarked vulnerability discovery in Windows kernel binaries to fresh work on agentic failure modes, monitor reliability and the limits of current reasoning systems.</p>
+
+<p>At the same time, the policy and funding conversation is getting more candid. A prominent discussion on AI safety grantmaking asks whether the economics of frontier AI are as stable as they look, while new reporting suggests leading labs are already letting AI agents handle parts of their own experimental compute. The result is a picture of an industry racing ahead on capability, while trying to build stronger instrumentation, oversight and theory of failure alongside it.</p>
+
+<h2>Key Developments</h2>
+
+<p>Today’s stories cluster around three themes: evaluation, delegation and uncertainty. On the evaluation side, researchers are probing where models fail in concrete settings, from maze-like vision-language tasks to security work on closed-source binaries. On the delegation side, labs and systems designers are increasingly using AI agents not just as assistants, but as active participants in research pipelines, business coordination and experimentation.</p>
+
+<p>Just as notable is the tone of self-scrutiny. Several papers are less about showcasing raw performance than about exposing blind spots: what causes agents to fail, how monitors can be misled, why timestamps matter in reasoning, and how confidence in frontier systems may be overstated when the underlying evidence is messy. The result is a landscape that looks less like linear progress than a contest between capability gains and the tools needed to audit them.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Researchers released a detailed benchmark for open-ended vulnerability discovery in Windows kernel binaries, showing that frontier models can find and validate a large number of real flaws in closed-source software. The work raises questions about dual-use capability and the adequacy of current cybersecurity evaluation standards. <a href="https://arxiv.org/abs/2611.33486">Read more</a></li>
+  <li>A new study argues that agentic benchmark scores can hide distinct failure modes, including misunderstanding the environment, using components in the wrong order and failing to recover from mistakes. The paper proposes an attribution-focused gridworld designed to separate these causes rather than merely rank models. <a href="https://arxiv.org/abs/2611.33162">Read more</a></li>
+  <li>“Attack Policy Selection can Mislead Monitor Evaluators” points to a subtle but important safety concern: monitor results may depend heavily on how attacks are chosen, potentially producing overly optimistic conclusions about oversight systems. <a href="https://arxiv.org/abs/2611.34934v1">Read more</a></li>
+  <li>In “Open questions in AI safety grantmaking,” Austin Chen and contributors revisit the uncertainty facing safety funders, including the likelihood of a frontier-lab valuation crash and the extent to which safety philanthropy is exposed to the wider AI boom. The piece is a reminder that safety strategy is increasingly tied to financial and institutional risk as well as technical risk. <a href="https://www.lesswrong.com/posts/hFfaqR5xJRQEAcipP/open-questions-in-ai-safety-grantmaking">Read more</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No major AI Act, GDPR or formal regulatory announcements appeared in today’s article set. The governance conversation is instead showing up through research, safety strategy and lab practice rather than new legislation. </li>
+  <li>The closest analogue to policy development is internal governance: DeepMind’s reported use of agents to run parts of Gemini experiments, alongside deliberate review of their internal chains of thought, suggests labs are formalising oversight procedures before regulation forces the issue. <a href="https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/">Read more</a></li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li>DeepMind is reportedly using AI agents to run part of the compute for upcoming Gemini experiments, an early sign of more autonomous model development pipelines. The company’s research chief, however, says recursive self-improvement remains a long way off. <a href="https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/">Read more</a></li>
+  <li>“MEG2text: Beyond Alignment in Non-Invasive Brain-to-Text” points to continuing progress in brain-signal decoding, with implications for assistive communication and human-computer interfaces. <a href="https://arxiv.org/abs/2611.34686v1">Read more</a></li>
+  <li>“Investigation of generalisation to unseen audio generation models in audio–text semantic-alignment score prediction” tackles a practical evaluation problem: whether scoring systems transfer to generators they have never seen before. That matters for judging synthetic media quality as the model ecosystem diversifies. <a href="https://arxiv.org/abs/2611.34626v1">Read more</a></li>
+  <li>“RePace” explores how demonstration speed-up can lead to faster vision-language-action policies, a sign that robotics and embodied AI continue to focus on efficiency as much as capability. <a href="https://arxiv.org/abs/2611.34864v1">Read more</a></li>
+  <li>“Put the World Back: Timestamps Matter in Time Series Reasoning” underlines how temporal information can materially change model performance on sequential data, reinforcing the importance of context-aware evaluation. <a href="https://arxiv.org/abs/2611.34848v1">Read more</a></li>
+  <li>“From Conversations to Commitments” studies shared records for agent-to-business coordination, suggesting a possible future in which AI systems not only negotiate tasks but also create durable, attributable evidence of agreements. <a href="https://arxiv.org/abs/2611.33373">Read more</a></li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries</strong> - This paper stands out for moving beyond toy security tests into the hard world of proprietary binaries. By showing that frontier models can discover and validate vulnerabilities in Windows kernel code, the researchers highlight both the promise of AI-assisted security testing and the risks of making offensive capability easier to scale. <a href="https://arxiv.org/abs/2611.33486">Read more</a></p>
+
+<p><strong>Attributing Agentic Failure in Reasoning Vision-Language Models with Interactive 2D Environments</strong> - Rather than asking whether agents succeed or fail, this study asks why they fail, and builds a testbed to separate perception errors from planning mistakes and recovery problems. That kind of diagnostic framework could prove far more useful than simple leaderboard rankings for improving future systems. <a href="https://arxiv.org/abs/2611.33162">Read more</a></p>
+
+<p><strong>Attack Policy Selection can Mislead Monitor Evaluators</strong> - Safety monitors are only as good as the evaluation methods used to judge them, and this paper warns that attack selection can distort results. If the finding holds up, it could reshape how labs and auditors test oversight systems, especially in high-stakes deployment settings. <a href="https://arxiv.org/abs/2611.34934v1">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>The broader message from today’s news is that AI development is becoming more self-referential: systems are being used to test systems, agents are being used to run experiments, and evaluation research is increasingly focused on the failure of evaluations themselves. That is a healthy sign in one respect, because it shows the field is taking measurement seriously. But it also suggests that the gap between apparent capability and understood capability remains wide.</p>
+
+<p>For readers watching governance and safety, the key trend is not a single regulatory move but a slow tightening of the technical evidence base. Frontier labs are experimenting with greater autonomy, while researchers are building more exacting ways to audit behaviour, security and reliability. The next phase will likely hinge on whether these diagnostic tools keep pace with deployment — and whether funders, regulators and labs can agree on what “good enough” oversight actually looks like.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Benchmarking AI’s New Frontier: Can Models Find Hidden Bugs in Windows Kernel Code?</h1>
+
+<p class="article-lead">A new arXiv paper argues that vulnerability discovery is entering a different era: frontier AI systems are no longer just helping programmers write code, but are being tested as tools for finding security flaws in closed-source software. The study, titled <em>Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries</em>, proposes a way to measure how well models can search for bugs in one of computing’s most sensitive environments: the Windows kernel.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The paper’s central contribution is a benchmark for <em>open-ended vulnerability discovery</em> in Windows kernel binaries. Rather than asking a model to fix a known bug or answer a narrow coding question, the authors frame the task as a realistic security search problem: can an AI system identify previously unknown vulnerabilities in compiled kernel code, where the source is not available and the stakes are high? The paper positions this as a “new era” use case for frontier models, extending them beyond code generation into offensive and defensive security work.</p>
+
+<p>According to the source material, the benchmark is designed to be substantial enough for a full-page examination and to capture the practical difficulty of discovering flaws in a closed-source operating system component. That matters because kernel vulnerabilities are especially consequential: they can affect privilege boundaries, system stability and, potentially, the security of millions of machines. The paper is not just testing whether models can recognise insecure patterns in source code, but whether they can reason about compiled binaries in a setting where the attacker or researcher may not have the luxury of readable code.</p>
+
+<h2>Why This Matters</h2>
+<p>This work sits at the intersection of AI capability and cybersecurity economics. For years, AI-assisted programming has mostly been discussed as a productivity story: faster autocomplete, cleaner code, easier debugging. This paper suggests a more consequential possibility — that advanced models may also become useful instruments for vulnerability research, including in proprietary systems that are traditionally difficult to analyse at scale.</p>
+
+<p>That shift matters for several reasons. First, it could change the balance between attackers and defenders. If frontier models can help uncover bugs in closed-source binaries, they may accelerate both legitimate security research and malicious exploitation. Second, it could alter the bug bounty landscape, where security researchers are rewarded for reporting flaws. AI systems that improve the efficiency of bug discovery could increase the volume and pace of submissions, but they could also raise the sophistication of offensive work. Third, it raises a broader question about how much reasoning about real-world software security can be delegated to machine systems that were not originally designed for adversarial analysis.</p>
+
+<h2>How It Works</h2>
+<p>The paper’s emphasis on <em>open-ended</em> discovery is important. In security research, many benchmarks are narrow and predictable: a model is asked to classify whether a snippet is vulnerable, or to identify a known pattern from a curated dataset. By contrast, open-ended discovery attempts to mimic the messier reality of vulnerability hunting, where the researcher does not know in advance what flaw, if any, exists. The benchmark therefore aims to test search, judgement and inference rather than rote pattern matching.</p>
+
+<p>The target domain is Windows kernel binaries. That choice raises the technical difficulty sharply, because binaries are compiled artefacts rather than source code. The model must work from lower-level evidence, infer structure, and reason about the behaviour of code that was never written to be human-readable in its final form. The benchmark is therefore probing a deeper capability: can an AI system help reconstruct the logic of a closed-source component well enough to spot a security weakness?</p>
+
+<p>While the provided source material does not give implementation details such as the dataset size, exact evaluation protocol or the specific models tested, it does make clear that the authors regard the benchmark itself as the key advance. In other words, the paper is not only about one discovered flaw; it is about creating a measurement framework for a new class of AI-enabled security task.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>If such benchmarks become standard, they could reshape how the field measures frontier-model capability. Today, many AI evaluations focus on coding assistance, reasoning tasks or controlled security puzzles. A benchmark for open-ended binary vulnerability discovery would push evaluation closer to operational cybersecurity, where the task is less about answering questions correctly and more about finding something the defender has missed.</p>
+
+<p>That has immediate practical consequences. Security teams may begin to explore AI-assisted triage of binaries, prioritising code paths or system components that merit closer human inspection. Bug bounty programmes may face pressure to adapt if AI tools substantially increase researcher throughput. At the same time, the existence of such capability inevitably sharpens concerns about misuse. A tool that helps locate kernel bugs can aid a legitimate audit, but it can also support the search for exploit material.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>The paper also hints at a methodological future for AI safety research more broadly. Safety work has often focused on aligning model outputs with human values or preventing harmful instructions. This study points to a parallel concern: models are becoming capable of materially affecting high-risk technical systems, whether in cybersecurity, biosecurity or other domains where discovery itself can be weaponised. Measuring those capabilities rigorously may become as important as measuring abstract reasoning.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This paper fits a larger pattern in which frontier AI systems are moving from linguistic fluency towards domain-specific power. In the security context, that means the model is no longer just writing code or explaining vulnerabilities in the abstract; it is being assessed as an active participant in the discovery pipeline. That transition has deep implications for the offensive/defensive balance in computing.</p>
+
+<p>It also underscores a recurring theme in AI safety: capability often arrives before governance. Once a model can assist with finding real vulnerabilities in closed-source systems, the question is no longer whether the technology is impressive, but how access, auditing and use should be managed. Benchmarking is part of that answer, because it gives researchers a way to measure what the systems can do before those abilities diffuse widely.</p>
+
+<p>In that sense, the significance of <em>Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries</em> lies not only in the specific target it studies, but in the kind of intelligence it assumes from future models: not merely code completion, but adversarial technical reasoning against real-world infrastructure. That is a much more consequential benchmark — and a much more complicated future to prepare for.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2611.33486">arXiv</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Today’s Neuroscience Round-up</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s neuroscience news spans the life course, from adolescence to ageing, with several studies pointing to biological switches that can shape behaviour for decades. One of the most striking findings suggests that a key prefrontal-to-striatum reward circuit helps wire up the social drive of the teenage brain, and that disturbing it can leave lasting traces into adulthood.</p>
+<p>Other papers point to the deep role of biology beyond neurons alone: one study argues that an X-linked gene may help explain why autism is diagnosed more often in males, while another explores how astrocytes may influence neural computation. Elsewhere, researchers are rethinking familiar assumptions about speech prediction, showing that Mandarin listeners appear to anticipate language using tone-linked sub-syllabic units rather than the phoneme-based strategy usually derived from English.</p>
+<p>The day also brought clinically promising work on chronic pain, rising blood sugar and cognition, and memory-protecting treatments in mice. And in a nod to the growing overlap between AI and brain science, a machine-learning analysis of children’s brain scans identified hidden biological patterns in ADHD and anxiety that may one day support earlier, more personalised care.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>A new study suggests that speech prediction is not universal: Mandarin listeners’ brains appear to rely on tone-integrated sub-syllabic units, challenging models built largely from English and other European languages (<a href="https://neurosciencenews.com/tonal-language-prediction-neuroscience-32444/">source</a>).</li>
+  <li>Researchers say adolescence may be a critical window for social wiring, with disruption of a prefrontal-to-striatum reward circuit producing lasting social withdrawal in adulthood (<a href="https://neurosciencenews.com/adolescent-brain-social-drive-32443/">source</a>).</li>
+  <li>A 30-year study found that slowly rising blood sugar in young adulthood was linked to poorer memory and executive function in midlife, even in people who never developed type 2 diabetes (<a href="https://neurosciencenews.com/blood-sugar-cognition-aging-32441/">source</a>).</li>
+  <li>Scientists uncovered a spinal cord pathway involving Nono and Kcnq2 that appears to restrain pain-signalling neurons, helping to explain why nerve pain can linger long after tissue injury has healed (<a href="https://neurosciencenews.com/neuropathic-pain-spinal-cord-32442/">source</a>).</li>
+  <li>One preprint argues that visible brain activity and conscious perception do not always move in lockstep, a clue that the neural correlates of consciousness may be more complicated than once thought (<a href="https://www.thetransmitter.org/systems-neuroscience/cortical-activity-toggles-between-seen-unseen-images/">source</a>).</li>
+  <li>Researchers are also pushing the field towards the biology of non-neuronal cells, with a discussion of computational glioscience and how astrocytes may shape neuronal dynamics (<a href="https://www.thetransmitter.org/theoretical-neuroscience-podcast/what-do-astrocytes-do-and-how-can-they-be-modeled/">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>In a promising mouse study, experimental nose drops boosted a brain-protecting protein, restoring youthful memory performance and helping prevent Alzheimer’s-like decline without removing plaques (<a href="https://www.sciencedaily.com/releases/2026/11/261123005337.htm">source</a>).</li>
+  <li>Scientists report a molecular “brake” on pain in the spinal cord, raising the possibility of a new treatment approach for neuropathic pain that has resisted many existing therapies (<a href="https://neurosciencenews.com/neuropathic-pain-spinal-cord-32442/">source</a>).</li>
+  <li>An AI-based analysis of thousands of children’s scans identified three hidden brain types associated with ADHD and anxiety, potentially opening the door to earlier diagnosis and more tailored care (<a href="https://www.sciencedaily.com/releases/2026/11/261124055713.htm">source</a>).</li>
+  <li>A study on rising blood sugar in young adults suggests a new prevention message: metabolic health may be important for brain health long before dementia or diabetes appear (<a href="https://neurosciencenews.com/blood-sugar-cognition-aging-32441/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>The clearest bridge between AI and neuroscience today comes from the Stanford work using machine learning to sift through large collections of children’s brain scans. Rather than forcing ADHD and anxiety into old diagnostic boxes, the model found three biological patterns that may map more closely onto the brain itself, hinting at a future in which AI helps clinicians see subtypes that are easy to miss by eye alone (<a href="https://www.sciencedaily.com/releases/2026/11/261124055713.htm">source</a>).</p>
+<p>There is also a quieter but important connection in the language work: AI systems for speech recognition often lean on assumptions built from English, yet the Mandarin study suggests the brain may use a different predictive toolkit depending on the structure of the language. For researchers building brain-inspired models, that is a reminder that human cognition is not one-size-fits-all — and that diversity in brains, languages and learning may be essential inspiration for better artificial systems (<a href="https://neurosciencenews.com/tonal-language-prediction-neuroscience-32444/">source</a>).</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>X chromosome gene emerges as a plausible clue to autism’s sex bias</h1>
+
+<p class="article-lead">For decades, autism has been diagnosed far more often in boys than in girls, but the reason for that gap has remained elusive. A new study points to an X chromosome gene, <em>ZFX</em>, as a potential part of the explanation, by showing that it helps regulate a network of autism-linked genes in ways that may be more protective in females.</p>
+            <div class="article-image">
+                <img src="https://www.thetransmitter.org/wp-content/uploads/2026/11/1200_Fig2b.png" alt="Research image of brain organoid." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>The study, published in <a href="https://doi.org/10.1038/s41586-026-11236-6">Nature</a>, asked a very specific question: what happens to gene activity when autism-linked genes are disrupted, and do those effects converge on shared biological pathways? To test this, researchers knocked down 20 autism-associated genes one at a time and measured how each perturbation altered the expression of other genes. They began with genetically identical neural progenitor cells derived from a male stem cell line, a choice that reduced the noise caused by donor-to-donor variation, according to study investigator Maya Talukdar of Christopher Walsh’s lab at Harvard Medical School.</p>
+
+<p>The results showed striking convergence. Across the knockdowns, a median of 920 genes changed in expression, and 18 of the 20 autism-linked genes altered at least 287 genes. The overlap among those downstream effects was substantial, and many of the shared genes were themselves associated with autism. The same general pattern appeared when the team repeated the work in brain organoids, where transcriptomic convergence was seen in both progenitor cells and excitatory neurons.</p>
+
+<p>From that network, one gene stood out: <em>ZFX</em>, an X chromosome transcription factor expressed on both X chromosomes. The researchers identified it as female-biased, frequently suppressed by the knockdowns, and positioned in the gene network so that it could plausibly regulate multiple autism-linked genes. As Rebecca Andersen, a postdoctoral researcher in Walsh’s lab, put it, the team saw “very similar effects on downstream gene expression” across many autism risk genes, suggesting they funnel into shared regulatory hubs.</p>
+
+<h2>Why This Matters</h2>
+<p>Autism has long been understood as a condition diagnosed more often in boys than girls. Early estimates put the ratio at roughly 4-to-1, though that figure has fallen as diagnostic bias and masking behaviour in girls have become better recognised. Even so, the gap remains sizeable, hovering around 2-to-1 to 3-to-1. That persistence has led researchers to argue that biology, not just diagnosis, is part of the story. One influential idea is the “female protective effect”: the notion that girls may require a higher burden of autism-linked genetic risk before they show the condition.</p>
+
+<p>The new work gives that idea a more concrete molecular foothold. Rather than treating sex bias as a vague statistical pattern, it suggests that X chromosome biology may help buffer the effects of autism risk variants. Donna Werling, a geneticist at the University of Wisconsin-Madison who was not involved in the study, said the field has been searching for exactly this kind of link between sex-differential biology and autism risk-gene regulation. “The field has been searching for this for a while,” she said.</p>
+
+<p>This matters not only for autism research, but also for how scientists think about vulnerability in neurodevelopment more broadly. If sex-linked regulatory mechanisms can alter the impact of dozens of risk genes at once, then diagnosis and study design may need to account more carefully for sex-specific biology, not merely sex as a demographic variable.</p>
+
+<h2>How It Works</h2>
+<p>The key idea is transcriptomic convergence. Autism is genetically diverse: hundreds of genes may contribute to risk, and many of them are rare variants with large effects. But when those genes are disrupted, they may not produce isolated, unrelated consequences. Instead, they can push cells toward similar downstream changes in gene expression, especially in networks controlling development. The researchers used gene knockdowns to map those downstream effects and then applied an algorithm that infers gene-to-gene relationships from expression changes, creating a gene regulatory network.</p>
+
+<p>That network revealed 70 genes that may drive the convergence. These genes were highly interconnected, and nearly half had already been linked to autism, including <a href="https://gene.sfari.org/database/human-gene/Chd8">CHD8</a>. Another convergent gene, <a href="https://gene.sfari.org/database/human-gene/ZFX">ZFX</a>, had not previously been linked to autism, but it stands out because it is a transcription factor with the potential to regulate multiple autism-associated genes. The researchers propose a simple but important model: when a high-impact autism variant reduces the function of one gene, that may lower expression of ZFX and other downstream autism genes. In females, higher baseline expression of ZFX could partially offset that loss, effectively “putting the brakes on” some of the harmful cascade, as Andersen described it.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<h2>Implications and Future Directions</h2>
+<p>The immediate implication is conceptual rather than clinical: autism’s sex bias may be rooted, at least in part, in the way X chromosome genes shape developmental gene networks. That could sharpen future research on why females often appear more resilient to autism-linked genetic disruption, and it may help explain why girls who are diagnosed are, on average, more likely to carry autism-linked variants than boys are. According to the article, that difference persists even when people are matched on traits such as severity, which argues against the idea that the entire gap is simply an artefact of underdiagnosis.</p>
+
+<p>At the same time, the work remains preliminary. Brennand called the findings “highly novel and unexpected” and “potentially transformative, albeit preliminary.” But she also stressed a crucial limitation: the results need experimental validation to establish causality. The study was done first in male-derived cells and then in brain organoids; it still needs replication in genetically female cells, in other cell types, and in in-vivo models. Those next steps matter because sex bias in autism is likely to emerge from several layers of biology, including hormone effects, cell-type differences and developmental timing.</p>
+
+<p>Werling pointed to that broader puzzle, asking not only what other genes are involved, but how the ZFX-driven regulatory mechanism interacts with sex hormone biology. In her view, understanding how much of the female protective effect is captured by ZFX will be an important next question. If the mechanism holds, it could inform better experimental design in autism studies by encouraging researchers to examine sex-specific gene regulation directly rather than assuming one biological model fits both sexes.</p>
+
+<p>There may also be wider relevance beyond autism. Talukdar noted that dosage-sensitive X chromosome genes may help explain male bias in 17 other conditions, including congenital heart disease and clubfoot, based on work she and a colleague published in March. That raises the possibility that the same kind of regulatory logic could help illuminate why some childhood disorders skew towards one sex or the other.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The article’s external commentary is notable for its mix of enthusiasm and caution. Werling described the work as one of the first direct links between sex-differential biology and regulation of known autism risk genes. Brennand, meanwhile, praised the study’s novelty while underscoring its provisional status and the need for causal validation. That balance reflects the current state of the field: researchers are increasingly convinced that autism is not just a collection of independent risk genes, but a disorder shaped by shared developmental networks — yet the exact way sex modulates those networks is still being mapped.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This study fits into a broader neuroscientific trend: moving from single-gene explanations to network-based views of brain development. That is especially relevant in autism, where many distinct genetic routes appear to converge on common cellular pathways. The ZFX finding adds a sex-linked layer to that picture, showing how differences in gene regulation can shape which perturbations matter most in male and female biology.</p>
+
+<p>For neuroscience more generally, the work is a reminder that variability is not just noise to be averaged away. Sex, developmental stage and cell type can change how gene networks respond to the same mutation. In that sense, the study strengthens a growing consensus that understanding the brain requires tracing not only which genes are involved, but how they interact within regulatory systems over time. For autism research, that may be the difference between knowing that boys are diagnosed more often and understanding why.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.thetransmitter.org/spectrum/x-chromosome-gene-may-explain-autisms-sex-bias/">The Transmitter</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1038/s41586-026-11236-6">Nature study on ZFX and autism’s sex bias</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Schwelle</strong> - threshold<br><em>Die Forscher suchen nach einer Schwelle, ab der sich das Verhalten im Test deutlich verändert. (The researchers are looking for a threshold beyond which behaviour changes clearly in the test.)</em></li><li><strong>die Verknüpfung</strong> - link; connection<br><em>Die Verknüpfung zwischen den Genen und den Symptomen ist noch nicht ganz klar. (The link between the genes and the symptoms is not yet completely clear.)</em></li><li><strong>der Befund</strong> - finding; result<br><em>Der Befund aus dem Experiment passt zu den ersten Vermutungen. (The finding from the experiment fits the initial assumptions.)</em></li><li><strong>eindeutig</strong> - clear; unambiguous<br><em>Die Daten sind noch nicht eindeutig, deshalb wollen die Wissenschaftler weiter prüfen. (The data are not yet clear, so the scientists want to keep checking.)</em></li><li><strong>vor allem</strong> - above all; especially<br><em>Vor allem bei Jungen sieht man diese Form von Autismus öfter. (Above all in boys, this form of autism is seen more often.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Weil-Sätze with verb at the end</h3>
+    <p>Mit weil gibst du einen Grund an. Der Nebensatz mit weil steht oft hinter dem Hauptsatz, aber das Verb kommt am Ende. Das ist wichtig, weil du in B1 genauer erklären sollst. Muster: Hauptsatz + weil + Subjekt + andere Satzteile + Verb. Beispiel: Die Forscher hören den Podcast, weil sie die neuesten Ergebnisse verstehen wollen.</p>
+  </div><div class="german-exercise german-hoeren">
+      <h3>Hoeren</h3>
+      <p><a href="https://learngerman.dw.com/de/nachrichten/s-46702750" target="_blank">DW Langsam gesprochene Nachrichten &rarr;</a></p>
+      <p>Höre dir eine aktuelle Folge an und achte besonders auf das Thema, die genannten Personen und die wichtigste Botschaft. Beantworte die Fragen danach kurz auf Deutsch oder Englisch.</p><ol><li>Worum geht es in der Nachricht insgesamt? Notiere das Hauptthema in einem Satz.<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li><li>Welche Person oder Organisation wird in der Folge am meisten erwähnt?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li><li>Welche zwei wichtigen Details oder Zahlen hörst du am deutlichsten?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>DW Nachrichten für Lernende</strong></p>
+    <p>Die DW-Langsam-Nachrichten sind ein sehr praktischer Hören-Input für B1: langsam gesprochen, aktuell und mit Transkript. Viele Lernende nutzen sie täglich, weil man damit Wortschatz, Hörverstehen und Aussprache gleichzeitig trainieren kann.</p>
+    <p><a href="https://learngerman.dw.com/de/nachrichten/s-46702750" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">1</div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>How confident do you feel when you understand only the general idea of an audio text?</li><li>Which listening strategy helps you most: reading the transcript first, listening twice, or taking notes?</li><li>What kind of science or news topic do you find easier to understand in German, and why?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> In the real Goethe Hoeren exam, most sections play once only (some twice) -- there's no rewinding. Try answering without pausing or replaying, to simulate that pressure.</p></div><ol><li>Prüfe vor allem den Oberthema-Satz: Was ist die Nachricht insgesamt — Politik, Gesellschaft, Wissenschaft oder etwas anderes?</li><li>Achte auf den Namen, der am häufigsten vorkommt, oder auf die Institution, die die Meldung trägt.</li><li>Schreibe die zwei deutlichsten Details oder Zahlen auf und vergleiche sie dann mit dem Text.</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

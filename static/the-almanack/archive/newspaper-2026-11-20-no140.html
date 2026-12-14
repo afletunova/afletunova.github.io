@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | November 20, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">4°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">8°C / -2°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Friday, November 20, 2026</span>
+            <span>No. 140</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://neurosciencenews.com/files/2026/11/insular-pain-emotion-anxiety-neuroscience.jpg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>Today's neuroscience slate is dominated by studies that connect the brain to behaviour in unusually tangible ways. One paper maps the insula’s role in pain, emotion and the placebo effect, using intracranial recordings from 87 patients to show how expectation can reshape sensation at the circuit level. Another probes the biological underpinnings of fragile X syndrome, suggesting that restoring gut integrity and microbiota balance may improve memory — a striking reminder that the brain’s most consequential signals do not always begin in the brain.</p><p>Elsewhere, researchers are pressing into the foundations of perception and development. Findings on screen time and fitness in teenage brains point to measurable structural changes in grey matter, raising fresh questions about how digital habits and exercise interact during adolescence. And in a separate line of work, face-processing deficits in macaques deprived of early social visual experience offer a rare window into how narrowly tuned brain systems depend on early input, with implications that reach from basic neuroscience to developmental disorders.</p><p>The day’s most conceptually provocative story asks whether free will is less a single human trait than a family of brain processes that converge before action. By showing that free and forced decisions recruit surprisingly similar neural dynamics, the research adds nuance to an old philosophical debate without reducing choice to illusion. Taken together, these studies show a field increasingly able to bridge molecules, circuits and behaviour — and to turn long-running questions about memory, pain, development and agency into experimentally testable problems.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI Unlearning, Safety Debate and a Flurry of Alignment Research Mark a Busy Day in AI</h1>
+
+<p>Today’s AI news was dominated by technical work on model alignment, unlearning and inference-time safety, alongside a steady stream of community debate about how AI risk is communicated. Several research papers point to a field still working through core questions: how to make systems forget specific information, how to align behaviour efficiently, and how to preserve capability while tightening control.</p>
+
+<p>Outside the lab, the AI safety community continued its familiar argument over messaging, credibility and public trust, with new posts wrestling with how risk estimates are framed and how safety advocates are perceived. Meanwhile, industry stories focused less on headline-grabbing launches than on the plumbing of modern AI systems — performance engineering, tooling and methods that make large models faster, more reusable and more reliable.</p>
+
+<h2>Key Developments</h2>
+
+<p>The clearest pattern in today’s coverage is the maturation of AI governance and safety work from abstract principles into engineering problems. Researchers are tackling how to remove knowledge from federated systems, how to test alignment continuously at inference time, and how to reuse robot-learning data more effectively across heterogeneous settings. These are not merely academic refinements: they are the kinds of techniques that will matter as AI systems become more distributed, personalised and difficult to retrain from scratch.</p>
+
+<p>At the same time, the safety discourse remains as much social as technical. Several LessWrong posts reflect a community still negotiating how to speak about catastrophic risk without sounding alarmist or insular. The result is a day in which the technical frontier and the communication frontier appear tightly coupled: better methods are needed, but so is a better public language for explaining why they matter.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Researchers introduced <a href="https://arxiv.org/abs/2611.25301">SplitReAlign: Partition-Aware Representation Realignment for Split Federated Unlearning</a>, a method designed to remove class-specific knowledge from split federated learning systems while preserving utility.</li>
+  <li><a href="https://arxiv.org/abs/2611.26413v1">Sequential Anytime Valid Tests for Efficient Inference-Time Alignment</a> proposes a way to monitor and enforce alignment during inference, pointing to safer deployment-time checks rather than relying only on training-time fixes.</li>
+  <li><a href="https://www.lesswrong.com/posts/NNTxSSpjm29NMjBhL/ai-safety-reading-group-352-roko-mijic-on-plan-r">AI Safety Reading Group 352: Roko Mijic on Plan R</a> reflects continued discussion of long-term risk scenarios and strategic responses within the safety community.</li>
+  <li><a href="https://www.lesswrong.com/posts/dFbFdFfPvtRjo9bns/the-coziness-problem">The Coziness Problem</a> examines how safety advocates are perceived when they appear too close to the systems they warn about, highlighting a recurring public-trust dilemma.</li>
+  <li><a href="https://www.lesswrong.com/posts/uq27xrhoCXGHfoxug/probability-in-public-communication-is-not-just-a-report-of">Probability, in public communication, is not just "a report of subjective uncertainty"</a> argues that risk estimates from experts are often interpreted as more authoritative than intended, a communication challenge with direct safety implications.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li><p>No major AI Act, GDPR or formal regulatory announcements appeared in today’s article set.</p></li>
+  <li><p>That absence itself is notable: the day’s governance discussion was driven more by technical safety research and informal community debate than by new policy filings or legislative moves.</p></li>
+</ul>
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li>OpenAI published <a href="https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast">How OpenAI’s Performance Factory keeps ChatGPT fast</a>, describing a Codex-powered workflow used to detect and fix performance bottlenecks in ChatGPT.</li>
+  <li><a href="https://arxiv.org/abs/2611.26376v1">Alignment Drives Reuse: Learning Generalisable Robot-Use Agents from Heterogeneous Experience</a> explores how aligned representations can help robot agents transfer knowledge across varied experience.</li>
+  <li><a href="https://arxiv.org/abs/2611.26343v1">DeepQuest: From Knowledge Gaps to Scientific Discovery in Alzheimer's Disease</a> looks at using AI to identify gaps in biomedical knowledge and support discovery in Alzheimer’s research.</li>
+  <li><a href="https://arxiv.org/abs/2611.26258v1">Temporal Contrastive Alignment of EEG and Naturalistic Video Only Beats Linear Decoding On In-Sample Stimuli</a> reports progress in linking brain signals and video through contrastive learning methods.</li>
+  <li><a href="https://simonwillison.net/2026/Nov/18/llm-gemini/">llm-gemini 0.38</a> highlights another incremental tooling update in the fast-moving ecosystem of local and developer-facing LLM utilities.</li>
+  <li><a href="https://arxiv.org/abs/2611.26422v1">Reasoning-Trace Analysis Using Large Language Models for Interpretable Q-Matrix Construction</a> points to ongoing efforts to make model reasoning and educational assessment more interpretable.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Featured Stories</h2>
+
+<p><strong>Alignment Drives Reuse: Learning Generalisable Robot-Use Agents from Heterogeneous Experience</strong> - This paper suggests a practical route to better robot agents by turning diverse, uneven experience into reusable skill. If successful, such methods could help robotics move beyond brittle single-task training and towards systems that learn more like adaptable workers. <a href="https://arxiv.org/abs/2611.26376v1">Read more</a></p>
+
+<p><strong>How OpenAI’s Performance Factory keeps ChatGPT fast</strong> - OpenAI’s account of its “Performance Factory” offers a glimpse into the unglamorous but essential work of keeping large AI systems responsive at scale. The piece underlines that speed, reliability and maintenance are now central competitive concerns, not afterthoughts. <a href="https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast">Read more</a></p>
+
+<p><strong>Sequential Anytime Valid Tests for Efficient Inference-Time Alignment</strong> - This research tackles a pressing deployment problem: how to check whether models remain aligned while they are actually being used. The proposal matters because many safety failures are not training failures at all, but arise when systems encounter real-world conditions. <a href="https://arxiv.org/abs/2611.26413v1">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s stories reinforce a broader truth about the AI field: the most consequential progress is increasingly happening in infrastructure, not spectacle. Whether the topic is federated unlearning, inference-time alignment or performance engineering, researchers and companies are working on the hidden machinery that determines how controllable, efficient and trustworthy AI systems will be in practice.</p>
+
+<p>For readers watching the governance landscape, the main lesson is that safety is becoming operational. That means fewer sweeping declarations and more hard questions about measurement, communication and system design. The next phase of AI oversight will likely hinge on whether these technical advances can be translated into standards, audits and public confidence before the systems themselves become even harder to inspect.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>SplitReAlign: A New Route to “Forget” Data in Federated AI Without Breaking the Model</h1>
+
+<p class="article-lead">As AI systems are increasingly trained across many devices and institutions, a hard question has come into focus: how can a model remove one client’s data without relearning everything from scratch? A new arXiv paper on <em>SplitReAlign</em> proposes a practical answer for split federated learning, using partition-aware representation realignment to selectively unlearn information while preserving utility.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The paper, <em>SplitReAlign: Partition-Aware Representation Realignment for Split Federated Unlearning</em>, tackles a specific but increasingly important systems problem in distributed AI: unlearning in <em>split federated learning</em>. In this training set-up, model computation is divided across parties rather than kept on one machine, creating a more complex environment for privacy management and data deletion than standard centralised training.</p>
+
+<p>The authors’ core contribution is a method called <strong>partition-aware representation realignment</strong>. In plain terms, SplitReAlign aims to make the model’s internal representations shift away from information tied to the data that must be removed, while leaving the rest of the learned structure intact. That is a more targeted goal than retraining the entire model from scratch, which is often too costly for large distributed systems.</p>
+
+<h2>Why This Matters</h2>
+<p>Machine unlearning has become a major issue because organisations increasingly train models on sensitive, regulated, or user-specific data. In federated settings, that challenge becomes more complicated: data may never leave the local device, but the model still absorbs its statistical fingerprints. If a user withdraws consent, or a dataset must be erased under privacy rules, organisations need a credible way to remove its influence.</p>
+
+<p>This is not just a compliance headache. The rise of distributed training means that more AI systems will be built in environments where data is spread across phones, hospitals, banks, or other institutions. A workable unlearning method could help reconcile performance with legal and ethical demands for deletion, giving practitioners a path that does not force them into a full restart each time a deletion request arrives.</p>
+
+<h2>How It Works</h2>
+<p>SplitReAlign is designed for the split federated learning setting, where the model is partitioned across participants. The paper frames the central difficulty as one of <em>representation</em>: even if raw data are not shared, the model’s intermediate features can still encode information from the data that should later be removed. The method therefore focuses on changing those representations rather than simply pruning weights indiscriminately.</p>
+
+<p>The key idea is to <strong>realign</strong> representations in a way that is sensitive to the partition structure of the training system. That matters because different clients contribute different parts of the distributed computation, so unlearning one client’s data should not disturb the shared model state more than necessary. By treating the partitioning itself as part of the problem, SplitReAlign aims to be more precise than a one-size-fits-all unlearning step.</p>
+
+<p>The result, according to the paper’s framing, is a method that better balances two competing objectives: removing the influence of the target data and maintaining the model’s usefulness on the remaining data. That trade-off is the central tension in machine unlearning, and it becomes especially delicate in distributed training where many contributors may still rely on the model’s learned structure.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>If SplitReAlign performs as intended, its main significance lies in making unlearning more feasible in real-world federated systems. That could matter for sectors where training data are inherently fragmented and subject to deletion requests, such as health care, finance, mobile personalisation, or multi-institution research collaborations.</p>
+
+<p>The paper also points towards a broader research direction: unlearning should not be treated as a purely post-hoc correction. In distributed systems, the architecture of training itself may need to be taken into account. Partition-aware methods suggest that the best unlearning strategies may depend on how the model was built in the first place, not merely on what data went into it.</p>
+
+<p>At the same time, the very existence of this line of work underscores a difficult reality: unlearning remains a technically demanding promise, not a solved feature. Removing a client’s influence without degrading performance is a hard optimisation problem, and distributed settings make it harder still. The practical value of methods like SplitReAlign will depend on how robustly they handle varied model architectures, data distributions, and deletion demands in the wild.</p>
+
+<h2>The Bigger Picture</h2>
+<p>SplitReAlign sits at the intersection of AI safety, privacy, and systems engineering. In the AI safety context, it reflects a growing awareness that responsible AI is not only about preventing harmful outputs, but also about giving people and institutions meaningful control over how models retain information. As AI systems become more deeply embedded in everyday infrastructure, the ability to remove data influence may become as important as the ability to add data in the first place.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>More broadly, the work highlights a shift in the field from training-centric thinking to lifecycle thinking. Models are no longer judged only by how well they learn; they are increasingly judged by how well they can be updated, corrected, audited, and, when necessary, made to forget. That makes unlearning a foundational topic for the next generation of AI infrastructure — not a niche afterthought.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2611.25301">arXiv preprint: “SplitReAlign: Partition-Aware Representation Realignment for Split Federated Unlearning”</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>The Almanack: Neuroscience News Summary</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s neuroscience coverage is dominated by a striking reminder that the brain is not sealed off from the rest of the body. One of the most eye-catching studies suggests that blocking cannabinoid receptors in the gut can repair the intestinal barrier and even improve memory in fragile X syndrome — a finding that pushes the gut-brain axis further into the centre of neurological research.</p>
+<p>Elsewhere, researchers sharpened our picture of how the brain turns sensation into experience. A long-running effort mapping the human insula points to a top-down circuit shaping pain, emotion and the placebo effect, while new work on screen time and fitness in teenagers suggests that everyday habits may leave measurable traces in developing grey matter. Together, these studies underline a familiar but powerful theme in modern neuroscience: brain function is shaped not just by genes or circuitry, but by bodily state, expectation and environment.</p>
+<p>There is also a more philosophical edge to today’s science. A new study on free will suggests that freely chosen and forced decisions may share surprisingly similar neural machinery, with activity building before action in both cases. That kind of work does not settle the question of agency, but it does give researchers a more precise language for studying how choice emerges in the brain.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Researchers reported that the human insula appears to contain distinct regions involved in pain, emotion and expectancy, helping explain why placebo effects can be so powerful in some patients (<a href="https://neurosciencenews.com/insula-pain-emotion-placebo-32429/">source</a>).</li>
+  <li>New MRI findings link heavy leisure screen time in teenagers with smaller grey matter volume in memory-related regions, while exercise may support healthier developmental patterns in the frontal cortex (<a href="https://neurosciencenews.com/screen-time-fitness-grey-matter-neurodevelopment-23428/">source</a>).</li>
+  <li>A study of free choice versus forced choice found that the brain may use surprisingly similar decision-making processes in both cases, adding a new wrinkle to debates over free will (<a href="https://www.sciencedaily.com/releases/2026/11/261118065524.htm">source</a>).</li>
+  <li>Scientists reported that numerosity — the brain’s sense of quantity — is sensed directly and then dynamically transformed, offering fresh insight into how people and animals represent number (<a href="https://www.nature.com/articles/s41467-026-79330-x">source</a>).</li>
+  <li>In developmental neuroscience, researchers found that early deprivation of face experience can leave long-lasting deficits in macaque cortical face processing, highlighting how deeply early input shapes specialised brain circuits (<a href="https://www.nature.com/articles/s41467-026-79612-4">source</a>).</li>
+  <li>A study on Angelman syndrome linked loss of the UBE3A gene to a stress response in neurons, offering a mechanistic clue to how the condition disrupts development (<a href="https://www.thetransmitter.org/spectrum/loss-of-angelman-linked-ube3a-gene-triggers-stress-response-in-neurons/">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>The most clinically promising result today suggests that blocking peripheral gut cannabinoid receptors may restore memory in fragile X syndrome, raising the possibility of treatments that work outside the brain itself (<a href="https://neurosciencenews.com/cannabinoid-receptor-gut-memory-fragile-x-32430/">source</a>).</li>
+  <li>The insula study could help refine approaches to pain management by showing how emotion and expectation are wired into the brain’s pain response, potentially improving placebo-informed trial design and patient care (<a href="https://neurosciencenews.com/insula-pain-emotion-placebo-32429/">source</a>).</li>
+  <li>The screen-time and fitness findings may eventually inform public-health guidance for adolescents, especially if future work confirms that lifestyle patterns influence brain development in lasting ways (<a href="https://neurosciencenews.com/screen-time-fitness-grey-matter-neurodevelopment-23428/">source</a>).</li>
+  <li>The UBE3A work may help researchers trace the cellular roots of Angelman syndrome and identify points where future therapies could interrupt neuronal stress before it causes deeper developmental damage (<a href="https://www.thetransmitter.org/spectrum/loss-of-angelman-linked-ube3a-gene-triggers-stress-response-in-neurons/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>There were no obvious AI-first neuroscience headlines today, but several stories speak directly to the kinds of questions that animate computational neuroscience. The insula work, for example, used intracranial recordings across 87 patients over 15 years — the sort of rich, high-dimensional dataset that increasingly lends itself to machine learning methods for pattern discovery and circuit mapping.</p>
+<p>Likewise, the study of numerosity and the paper on decision-making both touch on the brain’s internal algorithms: how it compresses quantity, accumulates evidence and turns intention into action. Those are precisely the processes that inspire artificial neural networks, and they are also the ones AI tools are now being used to model, test and visualise with greater precision than ever before.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Deep Inside the Brain, a Hidden Hub May Help Explain How Expectation Changes Pain</h1>
+
+<p class="article-lead">A new human brain-mapping study suggests that the insula — a deep, hard-to-reach cortical region long known to be involved in pain, emotion and bodily awareness — is organised into four distinct functional zones that work together rather than acting as a simple relay. The finding offers one of the clearest neural explanations yet for how beliefs, emotions and expectation can reshape physical pain, including through placebo-like effects.</p>
+            <div class="article-image">
+                <img src="https://neurosciencenews.com/files/2026/11/gut-cannabinoid-fragile-x-cognition-neurosicence-390x390.jpg" alt="This shows neurons." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>In a study published in <em>Nature</em>, an international team led by Dr Julian Quabs and Professor Dr Dr Svenja Caspers at Heinrich Heine University Düsseldorf and Forschungszentrum Jülich, with collaborators at Stanford University and the National Research Council in Parma, created what they describe as the first comprehensive functional atlas of the human insula. The work drew on an unusually rich source of evidence: about 15 years of intracranial electrophysiological recordings from 87 people with drug-resistant epilepsy who were already undergoing diagnostic monitoring at Stanford University Medical Center.</p>
+<p>Using temporarily implanted depth electrodes, the researchers could stimulate specific parts of the insula and record what sensations, neural responses and connectivity patterns followed. That approach allowed them to go beyond correlation and test how different insular regions behave when directly activated. The result was a four-part map: a dorsal-posterior zone for body-mapped pain and temperature, a ventral-posterior zone for more diffuse bodily sensations, a mid-anterior zone linked to visceral states and anxiety, and an anterior-polar zone tied to attention and cognitive control. The study is titled <a href="https://dx.doi.org/10.1038/s41586-026-11175-2">“Functional architecture of the human insula”</a>.</p>
+
+<h2>Why This Matters</h2>
+<p>The insula sits deep within the lateral sulcus, tucked beneath the frontal, parietal and temporal lobes, which has made it notoriously difficult to study in living humans. Yet it is central to some of the brain’s most important jobs: integrating signals from the body with emotion, conscious awareness and decision-making. That makes it relevant not only to basic neuroscience, but also to pain medicine, mental health and the study of interoception — the brain’s sense of the body from within.</p>
+<p>This matters because pain is not only a matter of tissue damage or nerve firing. It is also shaped by context, anxiety, attention and expectation. The new study gives those abstract ideas a more concrete anatomy. Rather than treating the insula as a single, general-purpose “pain area”, the findings suggest a structured circuit in which cognitive and emotional processes can influence where and how pain is experienced. That helps explain why two people with similar physical input can report very different pain, and why a placebo can sometimes reduce suffering even when no active drug is present.</p>
+
+<h2>How It Works</h2>
+<p>The most striking part of the atlas is the asymmetry between front and back. The anterior-polar insula — the very front tip — showed little immediate sensation when stimulated directly, but it was active during salience detection and shifts in action mode. It also had strong connections with frontal executive circuits, including prefrontal cortex and anterior cingulate cortex. In other words, this front end appears to be a control hub, not a sensory endpoint.</p>
+<p>By contrast, the dorsal-posterior insula produced crisp pain and temperature sensations arranged in a body map. The organisation was somatotopic: the legs were represented towards the rear, the arms and hands in the middle, and the mouth at the front edge of this zone. A neighbouring ventral-posterior region produced more diffuse bodily sensations across multiple body parts. The mid-anterior zone was associated with internal sensations — tightness or fluttering in the chest and abdomen — together with anxiety-like feelings.</p>
+<p>Connectivity analyses showed that the anterior pole exerts stronger top-down influence over the posterior sensory regions than the reverse. That directional hierarchy is important. It suggests that higher-order cognitive states can alter pain processing at the level of insular circuitry itself. As Dr Quabs put it, the insula is “more than a relay station for bodily signals”; it actively shapes how we experience pain and our own bodies. Professor Caspers added that the findings point to a possible neural mechanism through which emotions and expectations alter physical pain and other sensations.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+<p>At the same time, the study has clear boundaries. The data came from people with epilepsy who were undergoing invasive clinical monitoring, so the sample is unusually informative but also highly specialised. The work also relies on stimulation and connectivity mapping rather than everyday behaviour in healthy volunteers. That does not weaken the findings, but it does mean the atlas should be seen as a powerful human-neuroscience map rather than a complete account of how the insula behaves in all contexts.</p>
+
+<h2>The Bigger Picture</h2>
+<p>For neuroscience, the study is part of a broader shift away from viewing large brain regions as monolithic units. The brain’s apparently singular functions — pain, fear, attention, bodily awareness — are increasingly understood as products of directed interactions among subregions with different roles. This work adds one of the clearest human examples yet, built from direct intracranial recordings rather than indirect imaging alone.</p>
+<p>It also resonates beyond neuroscience. The placebo effect has often been described as evidence that the mind can influence the body, but that phrase can sound vague or even mystical. This study gives it a more precise biological framing: expectations and emotions may travel through identifiable cortical pathways, with the insular pole helping to regulate downstream sensory experience. In that sense, the paper is a reminder that perception is not passive reception. It is an active construction — one in which cognition, emotion and sensation are braided together deep in the brain.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://neurosciencenews.com/insula-pain-emotion-placebo-32429/">Neuroscience News</a></p>
+<p><strong>Further Reading:</strong> <a href="https://dx.doi.org/10.1038/s41586-026-11175-2">“Functional architecture of the human insula”</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Wahrnehmung</strong> - perception<br><em>Die Wahrnehmung von Schmerz kann sich durch Erwartungen verändern. (Perception of pain can change through expectations.)</em></li><li><strong>die Erwartung</strong> - expectation<br><em>Die Erwartung, dass es weniger wehtut, kann den Schmerz wirklich beeinflussen. (The expectation that it hurts less can really influence the pain.)</em></li><li><strong>der Hirnbereich</strong> - brain region<br><em>Ein Hirnbereich kann mehrere Aufgaben gleichzeitig steuern. (A brain region can control several tasks at the same time.)</em></li><li><strong>der Körperreiz</strong> - bodily stimulus<br><em>Der Körperreiz wird im Nervensystem weitergeleitet und verarbeitet. (The bodily stimulus is passed on and processed in the nervous system.)</em></li><li><strong>die Schmerzverarbeitung</strong> - pain processing<br><em>Die Schmerzverarbeitung hängt nicht nur vom Körper ab, sondern auch von Gefühlen. (Pain processing depends not only on the body, but also on feelings.)</em></li></ul></div><div class="german-exercise german-schreiben">
+      <h3>Schreiben - Informelle E-Mail (40-60 Wörter)</h3>
+      <p>Du hast einen kurzen Artikel über die Insula im Gehirn gelesen. Schreibe einer Freundin oder einem Freund eine E-Mail: Erkläre in einfachen Worten, warum Erwartungen und Gefühle den Schmerz beeinflussen können, und sag auch, was dich an der Studie überrascht hat.</p>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Warum deutsche Lernende oft über das Gehirn sprechen</strong></p>
+    <p>Im deutschen Alltag hört man oft Wörter wie Wahrnehmung, Gefühl oder Konzentration in Schule, Medizin und Medien. Sie sind nützlich, wenn man wissenschaftliche Themen auf B1-Niveau einfach erklären möchte.</p>
+    <p><a href="https://de.wikipedia.org/wiki/Insula" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>Have you ever felt pain differently because you expected it to be worse or better?</li><li>Which part of today’s article was easiest for you to explain in your own words?</li><li>Would you like to read more science news in German? Why or why not?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Graders score three things roughly equally: content (did you address every point in the prompt), communicative design (right register/tone for the format), and language range/accuracy. Missing the word count or using the wrong register (too formal for a friend, too casual for a formal letter) costs real points even when the German itself is correct.</p></div><p><strong>Modellantwort:</strong> Hallo Nina, ich habe heute einen spannenden Artikel gelesen: Die Insula im Gehirn ist nicht nur für Schmerz da, sondern auch für Gefühle und Erwartungen. Das fand ich überraschend. Besonders interessant ist, dass die Forscher sehen konnten, wie der Schmerz durch die Erwartung stärker oder schwächer wird. Viele Grüße!</p></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

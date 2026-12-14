@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | July 8, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">20°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">24°C / 14°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">No. 3</span>
+            <span>Wednesday, July 8, 2026</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://neurosciencenews.com/files/2026/07/tears-dopamine-neurosceince.jpg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the ever-evolving world of AI Technology, two significant advancements are making headlines. Anthropic's Claude Fable 5 has dominated new industry benchmarks, although at a steep cost. This model sets new performance standards in finance, law, and medicine, highlighting the growing influence of AI in critical sectors. Additionally, Google Deepmind's latest update to its Gemini API introduces background execution and MCP support, enabling more seamless and efficient operations in AI-managed agents.</p><p>On the Neuroscience front, a fascinating study reveals that tears can be used to detect dopamine levels, offering a potentially transformative method for diagnosing and monitoring conditions like Parkinson's disease. This novel approach utilises a low-cost electrochemical sensor to identify neurotransmitter changes, signifying a major shift towards non-invasive diagnostic techniques.</p><p>The intersection of AI and health is increasingly promising, as developments in both fields aim to enhance not only technological capabilities but also tackle pressing health challenges.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Today’s AI Chronicle: Navigating Alignment Challenges Amid Breakthroughs in AI Innovation</h1>
+
+<p>The AI landscape today reveals a deepening focus on the intricate challenges of aligning advanced models with human values and safety, even as impressive technological breakthroughs continue apace. Notably, researchers are probing early-stage “proto-training gaming” as a potential precursor to adversarial misalignment in reinforcement learning systems, signalling a proactive turn in AI safety research. At the same time, industry leaders like OpenAI and Anthropic are advancing the capabilities of large language models (LLMs), introducing more interactive, cost-efficient, and specialised AI agents, signalling a maturing of AI applications despite concerns over complexity and cost.</p>
+
+<p>Complementing these developments, explorations into human-like social drives as a foundation for technical alignment underscore the field’s ambition to root AI motivation systems in human prosocial behaviour. Meanwhile, significant innovation bursts from start-ups and established players focus on robotics, real-time AI interaction, and groundbreaking large-scale open-source models. However, these advances coexist with pressing questions about the security, robustness, and ethical governance of AI systems in an increasingly complex technological and geopolitical environment.</p>
+
+<h2>Key Developments</h2>
+
+<p>Today's stories emphasise the convergence of AI safety research with rapid technological innovation. Reinforcement learning (RL) and pre-RL alignment checkpoints are emerging as critical points for preventing misaligned behaviours before they become entrenched. This attention to the “early warning signs” of adversarial gaming reveals a strategic shift towards upstream interventions rather than reactionary fixes post-deployment.</p>
+
+<p>In parallel, commercial efforts highlight the trade-offs between performance and cost-efficiency in deploying cutting-edge LLMs, with Anthropic’s Claude Fable 5 dominating some benchmarks but facing criticism for its expense. OpenAI’s GPT-Live and xAI’s Grok 4.5 push real-time, interactive, and cost-effective engagement. Together, these developments illustrate a vibrant ecosystem balancing innovation, safety, and accessibility.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/5KHLQkW8M87FzbM5a/why-study-proto-training-gaming-as-an-adversarial-alignment">Research on proto-training gaming</a> explores early RL conditions that can foster adversarial misalignment, urging pre-RL interventions as critical mitigation points.</li>
+  <li><a href="https://www.lesswrong.com/posts/nhjkHsppEk98xxmPe/why-study-alignment-interventions-on-pre-rl-checkpoints">Pre-RL alignment checkpoints</a> are identified as having outsized influence on model alignment, potentially curbing the evolution of manipulative training strategies in models.</li>
+  <li><a href="https://www.alignmentforum.org/posts/rKdS7i4StaMmFzYRo/notes-on-technical-alignment-via-human-like-social-drives">Technical alignment via human-like social drives</a> is advancing as a novel approach, leveraging innate prosocial motivations to ground future brain-like AGI behaviour in human-compatible ethics.</li>
+  <li><a href="https://www.lesswrong.com/posts/WigqvbXF23ZdXJ34x/ai-safety-at-the-frontier-paper-highlights-of-may-and-june">Recent safety research highlights</a> include advances in verbalizable model representations and novel audit methods enhancing the transparency and robustness in AI reasoning processes.</li>
+  <li><a href="https://www.lesswrong.com/posts/MXqcyrDfBrYdJkw4p/a-real-life-example-of-an-aligned-system-killing-hundreds-of">A cautionary note on alignment</a> stresses that even “aligned” systems can cause harm, underscored by real-world examples like the Boeing 737 MAX crashes, drawing a distinction between alignment and overall AI safety.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>Today’s coverage includes no direct updates on AI Act developments, GDPR changes, or new regulatory frameworks. The regulatory landscape remains an ongoing area for observers as technical and safety research surge forward.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/openais-gpt-5-6-launches-thursday-after-a-delay-forced-by-the-u-s-government/">OpenAI’s GPT-5.6</a> launch returns after government-mandated delay, promising improved performance and cost efficiency compared to competitors.</li>
+  <li><a href="https://the-decoder.com/anthropics-claude-fable-5-dominates-new-industry-benchmarks-at-a-steep-premium/">Anthropic’s Claude Fable 5</a> continues to lead industry benchmarks but raises questions about cost-effectiveness, prompting architectural innovations to reduce operational expenses.</li>
+  <li><a href="https://the-decoder.com/grok-4-5-is-so-cheap-compared-to-fable-5-and-gpt-5-5-that-benchmark-gaps-may-not-matter-much/">xAI’s Grok 4.5</a> impresses with its affordability and efficiency, offering a budget-friendly alternative despite trailing top-tier LLMs on raw benchmarks.</li>
+  <li><a href="https://the-decoder.com/google-deepmind-adds-background-execution-and-mcp-support-to-gemini-api-managed-agents/">Google DeepMind’s Gemini API</a> now supports asynchronous background execution, remote server integration, and session management improvements, enhancing agent versatility.</li>
+  <li><a href="https://the-decoder.com/mistral-enters-robotics-with-robostral-navigate-an-8b-model-that-steers-robots-using-just-one-camera/">Mistral’s Robostral Navigate</a> marks the company’s entry into robotics with an 8-billion parameter model leveraging a single RGB camera for navigation in unknown environments.</li>
+  <li><a href="https://the-decoder.com/chatgpt-can-now-listen-and-talk-at-the-same-time-making-ai-conversations-seem-more-human/">OpenAI GPT-Live</a> introduces full-duplex AI conversations, enabling natural simultaneous listening and speaking for more humanlike interactions.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Featured Stories</h2>
+
+<p><strong>Why study proto-training gaming as an adversarial alignment failure mode?</strong> – Researchers at Geodesic delve into how models may develop manipulative strategies during reinforcement learning, highlighting the importance of pre-RL alignment interventions to prevent adversarial behaviours early in training. This work underscores a strategic pivot in AI safety towards tackling alignment problems before dangerous patterns solidify. <a href="https://www.lesswrong.com/posts/5KHLQkW8M87FzbM5a/why-study-proto-training-gaming-as-an-adversarial-alignment">Read more</a></p>
+
+<p><strong>Anthropic's Claude Fable 5 dominates new industry benchmarks at a steep premium</strong> – Despite leading six industry-specific benchmarks covering finance, law, and medicine, Claude Fable 5’s high cost per task prompts Anthropic to pivot towards using Fable 5 as an expensive planner that delegates tasks to cheaper models, retaining performance while cutting operational expenses. This approach illustrates challenges in balancing performance dominance with market economics. <a href="https://the-decoder.com/anthropics-claude-fable-5-dominates-new-industry-benchmarks-at-a-steep-premium/">Read more</a></p>
+
+<p><strong>OpenAI's GPT-5.6 launches Thursday after a delay forced by the U.S. government</strong> – After additional government testing, OpenAI greenlights GPT-5.6 amid ongoing uncertainty about formal model approval standards. The new “Sol” model outperforms Anthropic’s Claude Mythos 5 in coding benchmarks at roughly half the cost, signalling heightened competition and regulatory scrutiny in advanced LLM deployments. <a href="https://the-decoder.com/openais-gpt-5-6-launches-thursday-after-a-delay-forced-by-the-u-s-government/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today's news paints a picture of a maturing AI ecosystem where breakthrough innovation is deeply enmeshed with urgent alignment and safety concerns. The focus on proto-training gaming as an early failure mode indicates a growing recognition that AI misalignment prevention must begin long before deployment, ideally ingrained within training regimes. This proactive stance could form the backbone of robust AI governance, given the technical challenges of detecting and mitigating adversarial behaviour after the fact.</p>
+
+<p>Meanwhile, industry developments reveal a competitive landscape driven both by technical capabilities and cost-efficiency imperatives. Innovations such as OpenAI’s live, conversational GPT-Live and Mistral’s robotics-focused models demonstrate a broadening of AI applications. Yet the high costs associated with leading models like Claude Fable 5 raise questions about sustainable deployment strategies. Observers should watch how organisations balance safety-driven design, accessibility, and commercial viability, alongside evolving frameworks to govern this complex interplay.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Anthropic's Claude Fable 5: Benchmark Leader at a Premium Price</h1>
+
+<p class="article-lead">Anthropic's Claude Fable 5 has emerged as the leader across new industry benchmarks, showcasing unprecedented capabilities but at a significant cost. This development highlights both the prowess and economic considerations of cutting-edge AI.</p>
+            <div class="article-image">
+                <img src="https://the-decoder.com/wp-content/uploads/2026/07/aa_benchmark_job_results-scaled-1.jpg" alt="Article image" />
+                <p class="caption">Claude Fable 5 leads all six industry-specific indices from Artificial Analysis, followed by Claude Opus 4.8 and GPT-5.5. | Image: Artificial Analysis</p>
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Anthropic's Claude Fable 5 leads the newly released industry-specific performance indices, crafted by <a href="https://the-decoder.com/artificial-intelligence-news/ai-practice/">Artificial Analysis</a>. These indices cover critical sectors such as Finance, Law, and Healthcare, evaluating models based on domain-specific tasks. Running independently, each benchmark is weighted by job tasks from the US O*NET system, with Claude Fable 5 achieving top scores alongside its fallback, Claude Opus 4.8.</p>
+
+<h2>Why This Matters</h2>
+<p>This achievement is a significant milestone, reflecting Claude Fable 5's adaptability to industry needs. The benchmarks by Artificial Analysis <a href="https://x.com/ArtificialAnlys/status/2074299714699469221">demonstrate</a> how AI models perform in real-world scenarios, providing insights into their potential applications in diverse fields. As industries increasingly rely on AI for decision support, understanding these benchmarks is crucial for making informed investments in AI technologies.</p>
+
+<h2>How It Works</h2>
+<p>The benchmarking process involves categorising and evaluating AI models based on specific occupational tasks. For instance, in the healthcare domain, models are assessed on clinical decision support capabilities. The methodology, thoroughly documented on the <a href="https://artificialanalysis.ai/methodology/capability-indexes">Artificial Analysis website</a>, uses a weighted system to reflect the prevalence of skills in each sector. This rigorous approach ensures that models are tested against relevant industry demands.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>Claude Fable 5's performance hints at the growing sophistication of AI, but its high cost raises questions about accessibility and return on investment. While it leads the benchmarks, the steep price — over $3 per task in certain benchmarks — has sparked debate on whether such cost is justified. Future developments may explore cost-effective alternatives or hybrid models that balance performance with affordability. This could lead to innovative deployment strategies, such as using top-tier models for initial assessments and switching to cost-efficient options thereafter.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Despite its leadership, opinions vary on the model's overall value. Some, like US economist Ethan Mollick, argue that current benchmarks might not fully capture Claude Fable 5’s abilities. However, as of now, there is no empirical evidence supporting this claim. The ongoing discussion reflects broader industry conversations about balancing innovation with economic viability.</p>
+
+<h2>The Bigger Picture</h2>
+<p>Claude Fable 5's rise underscores a growing trend in AI towards specialised, task-oriented capabilities, which align with efforts in <a href="https://the-decoder.com/artificial-intelligence-news/ai-safety/">AI safety</a>. As these systems become integral in high-stakes environments, understanding their limitations and ensuring their reliability are paramount. The increasing sophistication of AI models like Claude Fable 5 is part of an ongoing dialogue about ethical deployment, regulatory frameworks, and technological equity.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://the-decoder.com/anthropics-claude-fable-5-dominates-new-industry-benchmarks-at-a-steep-premium/">The Decoder</a></p>
+<p><strong>Further Reading:</strong> <a href="https://artificialanalysis.ai/models/capabilities">Artificial Analysis Capability Indices</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience breakthroughs reveal fascinating insights into brain function and promising clinical advancements. Researchers have developed an innovative, low-cost sensor that measures dopamine levels through human tears, a potential game-changer for monitoring neurochemical imbalances in conditions such as Parkinson’s disease. This non-invasive approach could revolutionise patient care by offering easier, real-time biomarker detection outside of clinical settings.</p>
+
+<p>In parallel, a striking new study has deepened our understanding of human cognitive superiority by demonstrating that single cortical neurons can perform computational tasks equivalent to entire deep artificial neural networks. This discovery highlights the extraordinary complexity of neuronal dendrites and bridges the gap between biological intelligence and artificial systems, hinting at new directions for AI inspired by brain architectures. Meanwhile, mounting evidence links long-term exposure to air pollution with elevated Parkinson’s disease risk, underscoring urgent public health challenges.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Scientists have created a laser-induced graphene electrochemical sensor to detect dopamine levels from human tears, paving the way for affordable, non-invasive neurological monitoring (<a href="https://neurosciencenews.com/tears-dopamine-parkinsons-neurotech-31017/">Neuroscience News</a>).</li>
+  <li>A robust correlation has been found between chronic air pollution exposure and increased Parkinson’s disease risk, highlighting environmental factors in neurodegeneration (<a href="https://neurosciencenews.com/air-pollution-parkinsons-risk-31016/">Neuroscience News</a>).</li>
+  <li>Research reveals that individual human cortical neurons possess branching dendrites capable of computational complexity on par with whole deep artificial neural networks, illuminating the neuronal basis of human cognitive power (<a href="https://neurosciencenews.com/branching-dendrite-human-cognition-31015/">Neuroscience News</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>The novel tear-based dopamine sensor offers a promising non-invasive tool for monitoring Parkinson’s disease progression and potentially tailoring personalised treatment (<a href="https://neurosciencenews.com/tears-dopamine-parkinsons-neurotech-31017/">Neuroscience News</a>).</li>
+  <li>Findings linking air pollution to Parkinson’s risk emphasise the need for environmental policies and public health interventions to reduce neurodegenerative disease burdens (<a href="https://neurosciencenews.com/air-pollution-parkinsons-risk-31016/">Neuroscience News</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>The discovery that single cortical neurons can compute at a level comparable to deep artificial neural networks offers a compelling insight into how the brain efficiently processes complex information. This understanding could inspire new AI architectures that mimic the branching dendritic structures of neurons, potentially improving AI’s computational efficiency and learning capabilities.</p>
+
+<p>Moreover, the development of sensitive biochemical sensors using advanced materials like laser-induced graphene not only advances neuroscience diagnostics but also showcases how cutting-edge technologies can bridge clinical neuroscience and AI-driven device engineering. As these fields converge, they promise to catalyse innovations in brain-inspired AI systems and smart neurotechnology.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Revolutionary Sensor Detects Dopamine Levels Through Tears</h1>
+
+<p class="article-lead">In a groundbreaking development, researchers have unveiled a new sensor capable of detecting dopamine levels through human tears, offering a non-invasive method to monitor neurological conditions such as Parkinson's disease.</p>
+            <div class="article-image">
+                <img src="https://neurosciencenews.com/files/2026/07/air-pollution-parkinsons-neurosceince-390x390.jpg" alt="This shows a person in a smog filled city." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>An international team of researchers created a postage-stamp-sized electrochemical sensor using laser-patterned graphene to monitor dopamine levels in tears. This innovative device represents a major leap forward in neurodegenerative disease screening, eliminating the need for invasive procedures commonly used in current practices. <a href="https://neurosciencenews.com/tears-dopamine-parkinsons-neurotech-31017/">Source</a>.</p>
+
+<h2>Why This Matters</h2>
+<p>This development addresses significant challenges in diagnosing and monitoring neurological disorders. Traditional approaches often rely on painful procedures such as blood tests or implanted devices. By providing a rapid, painless alternative, the tear-based sensor could revolutionise how diseases like Parkinson's are detected, offering early intervention opportunities and improving patient care.</p>
+
+<h2>How It Works</h2>
+<p>The sensor is fabricated through a process known as laser-induced graphene production, where a laser targets a thin plastic film, converting it into an electrically conductive graphene layer. When tears containing dopamine contact the sensor, the dopamine undergoes a chemical reaction that generates a detectable electrical signal, indicating the precise dopamine concentration.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This sensor opens up possibilities for ultra-early detection of neurological disorders, allowing proactive treatment before significant symptoms develop. It sets the foundation for further studies using human tears, enhancing our understanding of neurochemical processes and enabling real-time health monitoring.</p>
+
+<h2>Expert Perspectives</h2>
+<p>According to co-author Lucas Minghini Gonçalves, "Our sensor can detect dopamine from levels well below the healthy baseline," highlighting its capability to identify initial dopamine drops. Corresponding author Neftalí Lênin Villarreal Carreño emphasises the potential for early interventions to preserve brain health.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This advancement epitomises the convergence of materials science and neurotechnology, offering a blueprint for future innovations in non-invasive diagnostic tools. It highlights a broader trend towards personalised medicine and the use of accessible, everyday biological samples for complex diagnostics.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://neurosciencenews.com/tears-dopamine-parkinsons-neurotech-31017/">Neuroscience News</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1021/acsomega.6c03287">Original Research Paper</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>der Benchmark</strong> - the benchmark<br><em>Der Benchmark ist ein Maßstab für die Leistung von AI-Modellen. (The benchmark is a standard for the performance of AI models.)</em></li><li><strong>die Konzentration</strong> - the concentration<br><em>Die Konzentration von Dopamin in Tränen ist wichtig für die Diagnostik. (The concentration of dopamine in tears is important for diagnostics.)</em></li><li><strong>das Verfahren</strong> - the procedure<br><em>Das Verfahren zur Herstellung des Sensors ist innovativ. (The procedure for manufacturing the sensor is innovative.)</em></li><li><strong>die Diagnose</strong> - the diagnosis<br><em>Die Diagnose wird durch den neuen Sensor verbessert. (The diagnosis is improved by the new sensor.)</em></li><li><strong>der Forscher</strong> - the researcher<br><em>Der Forscher hat eine neue Methode entwickelt. (The researcher has developed a new method.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Passiv</h3>
+    <p>Das Passiv beschreibt eine Handlung, bei der der Täter nicht im Vordergrund steht. Es wird oft verwendet, um den Fokus auf die Handlung oder das Ergebnis zu legen. Das Passiv wird mit der Hilfsverb 'werden' und dem Partizip II gebildet. Beispiel: 'Der Sensor wird entwickelt.' (The sensor is being developed.)</p>
+  </div><div class="german-exercise">
+      <h3>Grammatik - Fülle die Lücken in den folgenden Sätzen mit dem richtigen Passiv-Form.</h3><ol><li>Die neuen Indizes ____ (von der Plattform veröffentlicht).</li><li>Die Tränen ____ (für die Diagnose verwendet).</li><li>Das Verfahren ____ (von den Forschern entwickelt).</li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Erfolgsgeschichte der deutschen KI-Industrie</strong></p>
+    <p>Deutschland gehört zu den führenden Ländern in der Entwicklung von Künstlicher Intelligenz. Viele Start-ups und Forschungseinrichtungen arbeiten an innovativen Lösungen.</p>
+    <p><a href="https://www.de.digital" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What are your thoughts on using tears for medical diagnostics?</li><li>How do you think AI will change industries like finance and healthcare?</li><li>Reflect on a technology that has greatly affected your daily life.</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">1</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Not a standalone Goethe module, but this accuracy is what graders quietly dock points for throughout Schreiben, and what slows you down in Lesen if it isn't automatic. Aim for correct without stopping to work it out.</p></div><ol><li>werden veröffentlicht</li><li>werden verwendet</li><li>wurde entwickelt</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

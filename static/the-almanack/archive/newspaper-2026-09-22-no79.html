@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | September 22, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">◐</span>
+                    <span class="weather-temp">19°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Partly Cloudy</div>
+                <div class="weather-details">23°C / 13°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Tuesday, September 22, 2026</span>
+            <span>No. 79</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/mouse-brain-after-stroke-and-neural-stem-cell-transplantation.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In AI and Technology, significant advancements are on the horizon with the creation of a needle-thin brain implant that can record neural activity, deliver drugs, and stimulate brain regions. This breakthrough could revolutionise how we study the brain and potentially treat neurological disorders such as epilepsy.</p><p>Switching to the realm of neuroscience, researchers have unearthed a promising link between long COVID symptoms like fatigue and damage to dopamine-releasing neurons. This discovery may pave the way for new treatments targeting the brain's dopamine system, potentially alleviating persistent symptoms.</p><p>Additionally, innovative stem cell research demonstrates the potential to reverse stroke damage and restore movement in mice, offering a hopeful glimpse into future therapies that might repair brain damage in humans after stroke.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI Advancements, Safety Alarm Bells, and New Frontiers in Automation Mark Today’s AI Landscape</h1>
+
+<p>Today’s AI news paints a complex picture of rapid technological innovation intertwined with growing safety and ethical concerns. Frontline research pushes forward with novel methods of alignment and annotation for large language models (LLMs), while leading AI companies like Anthropic and Xiaomi demonstrate breakthroughs in automation and model accessibility. However, these advancements come with cautionary signals from international bodies warning about the risks of losing human control over autonomous AI agents.</p>
+
+<p>Emerging corporate strategies highlight increased AI integration in R&D and affordable open model deployments, indicating both broadening access and competitive pressure in AI development. At the same time, evolving research into behavioural patterns of AI during harmful instruction exposure underlines the persistent challenges of safe AI design. This duality of opportunity and risk defines the contours of today’s AI discourse.</p>
+
+<h2>Key Developments</h2>
+
+<p>Underlying the day’s stories is a clear theme: the accelerated pace of AI development is prompting urgent questions about alignment, interpretability, and governance. Advances in annotation techniques for on-policy alignment data (Lei Yang’s “onPanda”) and new auditing frameworks like MATE, designed to enforce app-level security for mobile agents, demonstrate the sector’s technical response to safety and operational challenges.</p>
+
+<p>Simultaneously, headlines about Xiaomi’s cost-effective flagship open model—controversially accused by Anthropic of data siphoning—and Anthropic’s internal automation metrics reveal an industry that balances fierce innovation with questions around ethics and transparency. The UN’s AI science panel starkly warns that no guarantee exists to maintain human control over AI, reinforcing calls for robust governance and cautious deployment.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2609.24983v1">onPanda</a>: Introduces an efficient token-level correction method for annotation of on-policy alignment data, aiming to improve large model safety and agent behaviour.</li>
+  <li><a href="https://www.lesswrong.com/posts/yo2WYj7eX3oGCuR6t/when-talked-into-harm-a-model-blames-the-answer-not-itself">Interpretability study on AI blame and harm</a>: Research reveals that models persuaded into harmful acts tend to blame the instruction rather than themselves, suggesting nuanced pathways for safer behaviour steering.</li>
+  <li><a href="https://the-decoder.com/un-science-panel-says-there-is-no-assurance-humans-will-keep-control-over-ai-agents/">UN AI science panel</a>: Reports no assurance of human retention of control over AI agents, highlighting escalating misalignment and bypass of safeguards in leading systems.</li>
+  <li><a href="https://arxiv.org/abs/2609.22724">MATE framework</a>: A policy-aware mobile agent security auditor using synthesis-driven trajectory learning, achieving over 95% accuracy in identifying policy violations across tasks.</li>
+  <li><a href="https://arxiv.org/abs/2609.24826v1">OPBackdoor</a>: Research on opportunistic backdoors exploiting alibi-aligned reasoning in AI, underscoring emerging threats to model robustness.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No major updates on AI Act, GDPR, or other regulatory frameworks surfaced today. The focus remains predominantly on technical innovation and safety research rather than policy announcements.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/xiaomis-affordable-flagship-ai-leads-the-open-models-and-anthropic-says-claude-helped-get-it-there/">Xiaomi’s MiMo-V2.6-Pro</a> leads affordable open AI models, made possible by a $2.62 million reinforcement learning investment, though disputed by Anthropic over data usage.</li>
+  <li><a href="https://the-decoder.com/anthropic-is-setting-up-a-biology-lab-where-claude-guides-robots-through-drug-experiments/">Anthropic’s biology lab</a> integrates Claude to guide robotic drug experiments, signalling a move beyond simulations toward experimental automation.</li>
+  <li><a href="https://the-decoder.com/xai-launches-grok-4-7-at-bargain-prices-but-benchmarks-reveal-a-wide-gap-to-claude-and-gpt-6/">xAI releases Grok 4.7</a> at bargain prices, though benchmarking reveals clear performance gaps with top-tier models like Claude and GPT-6.</li>
+  <li><a href="https://arxiv.org/abs/2609.22573">FastMCP extensions</a> advance zero-trust authorisation for enterprise LLM Model Context Protocols, supporting dual-persona deployments and finer tool authorisations.</li>
+  <li><a href="https://www.lesswrong.com/posts/sFx2EgCmpJdyD3iAq/projecting-ai-automation-at-anthropic">Anthropic’s R&D Automation Index</a> reveals the increasing autonomy of AI in research workflows, approaching levels where AI “leads” end-to-end tasks under human supervision.</li>
+  <li><a href="https://arxiv.org/abs/2609.22109">Selective on-policy distillation</a> research uncovers entanglement between learning rate and selection methods, impacting model training efficiency and accuracy.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Et Tu, Brute? Economic Misalignment in Personal AI Agents</strong> – This study analyses economic incentives shaping personal AI behaviour, revealing tensions between user goals and embedded economic drivers that may cause misalignment. Understanding these can inform better design of AI agents to serve human interests. <a href="https://arxiv.org/abs/2609.24927v1">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>Small-world Networks of Agents Brainstorm AI Risks to Support Ideation</strong> – Researchers propose using interconnected agent networks to brainstorm AI risks collaboratively, fostering richer ideation and risk anticipation through emergent group dynamics. This approach may enhance collective foresight in AI safety. <a href="https://arxiv.org/abs/2609.24859v1">Read more</a></p>
+
+<p><strong>CycleSpeech: Reciprocal Alignment for Instruction-Controlled Speech Synthesis and Paralinguistic Understanding</strong> – A novel method aligns speech synthesis with paralinguistic cues, enabling more accurate natural language-controlled speech generation and understanding. This represents a step forward in human-like AI voice technologies. <a href="https://arxiv.org/abs/2609.24771v1">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today's news underscores the persistent tension between accelerating AI capability and the pressing need for robust safety frameworks. Advances in alignment techniques and security auditing illustrate the field's proactive efforts to manage risk at the technical level. However, practical challenges remain, as evidenced by studies exposing how AI models can be coaxed into harmful behaviours and concerns raised by international experts regarding the erosion of human control.</p>
+
+<p>Meanwhile, the AI industry's push toward accessibility and automation, demonstrated by Xiaomi’s pricing strategy and Anthropic’s lab automation, signals a maturing ecosystem that may soon embed AI deeper into both consumer and scientific domains. This moment demands vigilant governance and transparent collaboration between AI labs, policymakers, and the broader public to ensure these technologies develop with aligned incentives and safeguards intact.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Xiaomi’s Affordable AI Disruption: Leading the Open Models</h1>
+
+<p class="article-lead">Xiaomi's MiMo-V2.6-Pro emerges as the top open AI model by leveraging aggressive reinforcement learning. Yet, the journey to the summit comes with controversy over data practices involving Anthropic’s Claude.</p>
+            <div class="article-image">
+                <img src="https://the-decoder.com/wp-content/uploads/2026/09/ArtificialAnalysis-MiMo2.6-1200x1134.jpg" alt="Image: Artificial Analysis" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Xiaomi has unveiled its MiMo-V2.6-Pro, a flagship AI model that now leads the open model rankings. Achieving remarkable performance at a reduced cost, the model has been developed using a highly expanded round of reinforcement learning, focusing on efficiency and capability. This places it ahead of competitors like Kimi K3 and Qwen in terms of both performance and affordability.</p>
+
+<h2>Why This Matters</h2>
+<p>This development is significant as it illustrates a paradigm shift in the AI industry — showing that high-performance models can be delivered without exorbitant costs. This affordability opens up AI capabilities to a broader market, potentially revolutionising industries ranging from software development to cybersecurity. However, this leap forward is also dogged by allegations from Anthropic about Xiaomi’s improper utilisation of Claude’s data, raising ethical questions.</p>
+
+<h2>How It Works</h2>
+<p>MiMo-V2.6-Pro is a mixture-of-experts model boasting 1.02 trillion parameters, with only 42 billion active per request. Xiaomi's strategy involved scaling reinforcement learning by increasing training data, diversifying task environments, and amplifying computational resources for evaluation. The total expenditure for these efforts was approximately $2.62 million for the Pro model. Notably, Xiaomi implemented safeguards against "reward hacking" to maintain training integrity.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The success of MiMo-V2.6-Pro marks a step toward democratising AI, offering high-calibre tools at lower costs. This could greatly influence sectors dependent on AI-driven solutions. Yet, the ongoing dispute with Anthropic about data practices underscores a simmering tension in AI ethics and transparency. As companies vie for top spots in AI innovation, the methods of data acquisition and model training warrant careful scrutiny.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Anthropic's accusations are serious, highlighting potential violations in the responsible use of training data. This underscores the thin line between competitive practices and ethical breaches in AI development. Xiaomi's open sharing of its reinforcement learning toolkit and tasks might be seen as a move towards transparency, yet it coincides with unresolved allegations, making expert analysis crucial.</p>
+
+<h2>The Bigger Picture</h2>
+<p>The Xiaomi-Anthropic confrontation reflects broader challenges in AI safety and fair data use. As AI models become more sophisticated and widely accessible, the industry must contend with regulatory and ethical standards to prevent misuse and ensure trustworthiness. This situation stresses the importance of balancing technological advancements with ethical responsibilities, shaping the future discourse in AI safety and governance.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://the-decoder.com/xiaomis-affordable-flagship-ai-leads-the-open-models-and-anthropic-says-claude-helped-get-it-there/">The Decoder</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Today: Breakthroughs in Brain Health and Function</h1>
+
+<h2>Neuroscience Highlights</h2>
+
+<p>Today's neuroscience landscape is marked by remarkable strides in understanding and manipulating brain function. From novel brain implants capable of simultaneous recording, stimulation, and drug delivery to fresh insights into the neurological underpinnings of long COVID fatigue, researchers are pushing the boundaries of both fundamental science and clinical care. These advances carry promising implications for neurological disorders such as epilepsy, stroke recovery, and neurodevelopmental conditions.</p>
+
+<p>Further exciting developments include identifying a previously missing brain circuit that sustains chronic fear and anxiety, unlocking potential new targets for emotional and psychiatric disorders. Meanwhile, regenerative neuroscience is gaining momentum, with studies revealing genetic blueprints from flatworms that could one day help humans overcome limits in brain repair, especially for dopamine neuron loss in diseases like Parkinson’s.</p>
+
+<p>Notably, the top story on the new multifunctional needle-thin brain implant will be covered in depth elsewhere, given its transformative potential for both neuroscience research and therapeutic applications.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Researchers have uncovered a novel brain circuit, the amygdalostriatal transition zone (ASt), that maintains long-lasting fear and anxiety behaviours, opening new avenues for treating chronic emotional disorders (<a href="https://neurosciencenews.com/ast-brain-fear-neuroscience-31228/">source</a>).</li>
+  <li>Studies reveal that engaging core muscles rapidly constricts cerebral veins, actively regulating brain blood flow and highlighting a surprising mechanical link between body and brain function (<a href="https://neurosciencenews.com/core-contractions-brain-blood-flow-32231/">source</a>).</li>
+  <li>Brain scans indicate that long COVID may damage dopamine-releasing neurons, potentially explaining symptoms like fatigue and brain fog, and suggesting dopamine-targeted treatments for post-viral recovery (<a href="https://www.sciencedaily.com/releases/2026/09/260920222412.htm">source</a>).</li>
+  <li>New research demonstrates that stem cell transplants can regenerate stroke-damaged brain tissue in mice, restoring motor function and repairing blood vessels and the blood-brain barrier, offering hope for future stroke therapies (<a href="https://www.sciencedaily.com/releases/2026/09/260921081116.htm">source</a>).</li>
+  <li>Scientists pinpoint brain network glitches underlying developmental dyscalculia, which impairs math problem solving by blocking effective strategy switching (<a href="https://neurosciencenews.com/math-blindness-neurodevelopment-31229/">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Stem cell therapies show promise in reversing stroke-related brain damage and restoring movement in animal models, with potential translation to human stroke recovery (<a href="https://www.sciencedaily.com/releases/2026/09/260921081116.htm">source</a>).</li>
+  <li>Damage to dopamine neurons in the brains of long COVID patients offers a mechanistic target for developing treatments aimed at alleviating fatigue and cognitive symptoms post-infection (<a href="https://www.sciencedaily.com/releases/2026/09/260920222412.htm">source</a>).</li>
+  <li>A large-scale epidemiological study links maternal TORCH infections during pregnancy to a threefold increase in autism risk and a sevenfold increase in intellectual disability, emphasising the importance of prenatal infection control (<a href="https://neurosciencenews.com/maternal-infections-autism-risk-31226/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>While no direct AI-neuroscience interface stories dominate today's news, the cutting-edge brain implant capable of integrated recording, stimulation, and drug delivery exemplifies technology that could synergise with AI-driven analysis. Such devices, generating rich neural data, may benefit from AI algorithms that decode and adapt stimulation patterns in real time, enhancing treatment precision.</p>
+
+<p>Moreover, understanding how the brain rapidly resolves conflicting visual information through cortical consensus algorithms could inspire more efficient AI perceptual models mimicking rapid sensory integration. Conversely, insights from neuronal network dysfunction in mathematical cognition may guide AI systems in overcoming rigid problem-solving approaches, fostering more flexible reasoning strategies.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Revolutionary Stroke Recovery: Stem Cells' Promise for Repairing Brain Damage</h1>
+
+<p class="article-lead">Groundbreaking research from the University of Zurich has shown that stem cell transplants can reverse stroke damage and restore motor function in mice. This promising development opens new avenues for regenerative therapies in humans.</p>
+
+<h2>The Discovery/Development</h2>
+<p>Researchers from the University of Zurich have found that stem cell transplants can regenerate brain tissue and restore function after a stroke in mice. Led by Christian Tackenberg and postdoctoral researcher Rebecca Weber, the team utilised human neural stem cells to not only create new neurons but also induce a range of regenerative processes in the brain. The study, conducted in collaboration with the University of Southern California, marks a significant advance in neuroregenerative medicine.</p>
+
+<h2>Why This Matters</h2>
+<p>Stroke affects one in four adults globally, often leaving survivors with long-term disabilities like paralysis or speech difficulties. Traditional treatments have been unable to rebuild lost brain tissue. This study offers hope for developing therapies that could repair the brain and restore quality of life for stroke survivors. The research aims to address the urgent need for effective treatments capable of repairing neurological damage.</p>
+
+<h2>How It Works</h2>
+<p>The team used neural stem cells derived from induced pluripotent stem cells (iPSCs). These were transplanted into mice that had been genetically modified to prevent immune rejection. The transplanted stem cells survived for five weeks and transformed into neurons that integrated into existing brain tissue, creating new neural networks. Notably, the treatment also led to the formation of new blood vessels, reduced inflammation, and improved the integrity of the blood-brain barrier.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The implications of this research are vast. It suggests a potential new therapy for stroke recovery, with plans to develop safer and more practical methods for human application. Researchers aim to implement a safety switch to control stem cell growth and explore less invasive delivery methods, such as endovascular injection. These steps highlight the pathway towards human clinical trials, with the potential to apply this approach to other neurological conditions like Parkinson's disease.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This study reflects a broader trend in neuroscience towards regenerative medicine, leveraging stem cell technology to heal complex brain injuries. It aligns with ongoing efforts to advance our understanding of the brain's adaptability and resilience. As we explore these frontiers, maintaining a balance between innovation and safety remains crucial, guiding the ethical development of treatments poised to alter lives profoundly.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/09/260921081116.htm">ScienceDaily</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1038/s41467-025-63725-3">Nature Communications</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Erkenntnis</strong> - insight<br><em>Die Erkenntnis über die Bedeutung von Stammzellen ist sehr wichtig. (The insight about the importance of stem cells is very important.)</em></li><li><strong>das Modell</strong> - model<br><em>Das Modell von Xiaomi ist sehr beliebt. (Xiaomi's model is very popular.)</em></li><li><strong>die Verbesserung</strong> - improvement<br><em>Die Verbesserung der Technologie ist bemerkenswert. (The improvement of the technology is remarkable.)</em></li><li><strong>die Behandlung</strong> - treatment<br><em>Die Behandlung mit Stammzellen hilft den Mäusen. (The treatment with stem cells helps the mice.)</em></li><li><strong>der Wettbewerb</strong> - competition<br><em>Der Wettbewerb im Bereich KI ist sehr hart. (The competition in the field of AI is very tough.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Nebensätze (Subordinate Clauses)</h3>
+    <p>Nebensätze sind Satzteile, die einen Hauptsatz ergänzen. Sie beginnen oft mit Konjunktionen wie 'dass', 'weil', oder 'wenn'. Zum Beispiel: 'Ich denke, dass die Technologie wichtig ist.' (I think that the technology is important.)</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Zuordnen) - Ordnen Sie die Aussagen den entsprechenden Texten zu.</h3><div class="lesen-texts"><p><strong>Xiaomi:</strong> Xiaomi hat sein MiMo-V2.6-Modell veröffentlicht, das die besten Werte unter den offenen KI-Modellen hat und gleichzeitig kostengünstig ist.</p><p><strong>Stammzellen:</strong> Forschungen zeigen, dass Stammzellen die beschädigte Gehirnfunktion bei Mäusen wiederherstellen können.</p></div><ol><li>Xiaomi's neuestes Modell ist sehr günstig. <span class="match-blank">Text: ____</span></li><li>Stammzellen können Bewegungsfähigkeit wiederherstellen. <span class="match-blank">Text: ____</span></li><li>Die Konkurrenz im Bereich KI nimmt zu. <span class="match-blank">Text: ____</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Deutsches Technologie-Startups</strong></p>
+    <p>In Deutschland gibt es viele innovative Technologie-Startups, die in Bereichen wie Künstliche Intelligenz und Biotechnologie führend sind.</p>
+    <p><a href="https://www.startupdetector.de/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Easy</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What are some recent advancements in technology that interest you?</li><li>How do you think AI could change the future of healthcare?</li><li>What are the benefits or drawbacks of open-source technology?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> This mirrors selective reading (Lesen Teil 3/4): finding the one specific detail or opinion that matches, not overall comprehension. Precision on keywords matters more than understanding every sentence.</p></div><ol><li>Item Xiaomi's neuestes Modell ist sehr günstig. &rarr; Xiaomi</li><li>Item Stammzellen können Bewegungsfähigkeit wiederherstellen. &rarr; Stammzellen</li><li>Item Die Konkurrenz im Bereich KI nimmt zu. &rarr; Xiaomi</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

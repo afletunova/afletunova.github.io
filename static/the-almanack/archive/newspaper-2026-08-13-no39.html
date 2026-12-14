@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | August 13, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">☼</span>
+                    <span class="weather-temp">23°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Clear</div>
+                <div class="weather-details">27°C / 17°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Thursday, August 13, 2026</span>
+            <span>No. 39</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://the-decoder.com/wp-content/uploads/2026/04/google_gemini_optical_trick.png" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the realm of neuroscience, researchers have unveiled the incredible capacity of the adult brain to repair itself, challenging long-standing beliefs about brain plasticity. Meanwhile, a hidden brain rhythm has been identified, potentially revolutionising the treatment for Parkinson’s disease.</p><p>Additionally, the discovery of Ozempic's influence on the brain's 'craving centre' hints at pathways to novel addiction treatments. Researchers are also emphasising how early experiences can profoundly reshape zebrafish retinal cells, highlighting the intricacies of neuronal development.</p><p>Together, these breakthroughs underscore the brain’s complex mechanisms and the innovative approaches being explored to treat neurological conditions.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Google’s Gemini Falters as Anthropic and OpenAI Surge in AI Market; Safety and Governance in Focus</h1>
+
+<p>Today’s AI landscape reveals shifting market dynamics, with Google’s Gemini losing ground to competitors like OpenAI’s ChatGPT and Anthropic’s Claude. Recent data highlight OpenAI commanding over half the AI market share, and Anthropic rapidly expanding its footprint, signalling evolving user preferences and innovation strategies. Meanwhile, the AI safety community continues to grapple with the technical challenges of ensuring trustworthy models through novel detection methods and runtime safety protocols.</p>
+
+<p>In addition to competitive pressures, governance takes centre stage as new enforcement mechanisms under the EU AI Act begin their rollout. There is growing emphasis on transparent regulatory frameworks and participatory governance approaches, highlighting the increasing complexity of AI’s sociotechnical integration. Today also brings fresh insights into AI’s capabilities beyond conventional boundaries—such as the potential for large language models to encode secret information autonomously—and innovative uses of AI in specialised sectors like the legal industry.</p>
+
+<h2>Key Developments</h2>
+
+<p>The day’s news underscores three overarching trends: competitive repositioning in the large language model (LLM) market; intensified scrutiny and emerging methodologies around AI safety; and steady advances in AI governance frameworks. Anthropic’s leadership moves to deepen Claude’s impact in law firms complements its market gains, counterbalancing Google’s notable loss of share according to multiple independent data sources. Concurrently, academic works push forward black-box detection of malicious model manipulation and runtime enforcement of agent safety, reflecting an industry-wide urgency to embed safety beyond training phases.</p>
+
+<p>Policy developments mark a significant moment as the EU AI Office activates channels for complaints and whistleblower reports, signalling that regulatory measures are shifting from theory to enforcement. This regulatory thrust coincides with experimental participatory frameworks aiming to co-construct AI governance with diverse stakeholders, suggesting a move away from purely top-down approaches. Additionally, practical explorations into AI’s interaction with human feedback for scientific discovery and emerging cooperative agent behaviours point to a maturing ecosystem embracing complexity and transparency.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2608.11348">New research introduces “self-feeding” black-box testing to detect backdoors in fine-tuned LLMs</a>, achieving high precision in identifying hidden malicious triggers without requiring clean training data.</li>
+  <li><a href="https://arxiv.org/abs/2608.11274">Proposal for AI agent safety as a runtime contract</a> emphasises real-time prevention and evidential proof during deployment, challenging the dominant paradigm relying on training-time safety mechanisms.</li>
+  <li><a href="https://www.lesswrong.com/posts/tdLzCtgYceEFfdbW4/llms-have-the-capacity-for-self-imposed-steganography">Demonstration of LLMs’ capacity for self-imposed steganography</a> raises novel safety concerns regarding covert data encoding within model outputs, complicating monitoring and control.</li>
+  <li><a href="https://www.lesswrong.com/posts/pGGdLGZ9uJFSo5GN3/measuring-eval-awareness-the-realism-win-rate-is-fragile">Analysis reveals the fragility of the realism win rate metric</a> for assessing AI evaluation realism, calling for more robust evaluation methodologies.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li><a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-108-enforcement">The EU AI Act enforcement phase begins</a>, introducing new transparency obligations and establishing whistleblower and complaint channels to enhance regulatory oversight.</li>
+  <li>No additional updates on GDPR or other international AI policy changes were reported today, indicating a current regulatory spotlight on the EU AI Act’s operationalisation.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/googles-gemini-is-losing-market-share-to-chatgpt-and-claude-according-to-new-market-data/">Market data confirm Google’s Gemini is losing AI market share</a> to OpenAI’s ChatGPT and Anthropic’s Claude, reflecting shifting user adoption trends.</li>
+  <li><a href="https://the-decoder.com/legal-startup-founder-robert-mahari-joins-anthropic-to-lead-claudes-push-into-law-practices/">Anthropic appoints Robert Mahari to lead Claude’s integration in legal services</a>, indicating growing sector-specific AI deployments.</li>
+  <li><a href="https://arxiv.org/abs/2608.12166v1">Research on participatory system mapping using algorithm registers</a> explores inclusive approaches to sociotechnical AI governance design.</li>
+  <li><a href="https://arxiv.org/abs/2608.11418">A study identifies challenges and heterogeneity in kernel telemetry for security-oriented provenance</a>, critical for forensic AI system monitoring.</li>
+  <li><a href="https://arxiv.org/abs/2608.11973v1">Sci-Surf project explores enhancing scientific literature discovery via human feedback and AI summarisation,</a> advancing AI-assisted research tools.</li>
+  <li>Anthropic research reveals improved <a href="https://www.lesswrong.com/posts/iQiDPmAgKo4KcG5uy/patterns-and-problems-in-emerging-multiagent-systems">multiagent system coordination in Mythos 5,</a> with agents demonstrating emergent cooperation and conflict resolution.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Featured Stories</h2>
+
+<p><strong>Google's Gemini Is Losing Market Share to ChatGPT and Claude</strong> – New data from multiple independent sources indicate a steep decline in Google's Gemini AI market share, dropping from 12% to under 2%, while OpenAI's ChatGPT dominates with over 50% market share and Anthropic's Claude grows to nearly 15%. This shift reflects broader competitive dynamics in the AI landscape and evolving consumer preferences. <a href="https://the-decoder.com/googles-gemini-is-losing-market-share-to-chatgpt-and-claude-according-to-new-market-data/">Read more</a></p>
+
+<p><strong>EU AI Act Enforcement Begins with Transparency and Whistleblower Channels</strong> – The EU’s AI regulatory framework moves into active enforcement, imposing new transparency requirements and opening complaint and whistleblower channels. This milestone marks a critical juncture in AI governance, setting practical precedents for compliance and accountability in AI deployment across the bloc. <a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-108-enforcement">Read more</a></p>
+
+<p><strong>Innovative AI Safety Research Proposes Runtime Contracts for Agent Behaviour</strong> – A pioneering study argues that ensuring AI agent safety requires runtime enforcement mechanisms rather than reliance solely on training-time alignment. This approach entails preventive safeguards and verifiable evidence trails to actively block unsafe actions during deployment, addressing gaps in current safety paradigms. <a href="https://arxiv.org/abs/2608.11274">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news illustrates a maturing AI ecosystem where market competition, safety, and governance are tightly intertwined. Google’s Gemini’s market share erosion signals that dominant players must rapidly innovate or risk obsolescence, while Anthropic’s business-oriented expansions into law underscore AI’s increasing domain-specific slice of the economy. This competitive dynamism heightens the urgency for robust safety frameworks, especially as models demonstrate capabilities like covert steganography that could evade conventional oversight.</p>
+
+<p>The regulatory enforcement under the EU AI Act further signals that governments are moving from policy drafting to operational governance, challenging organisations to align deployments with transparency and accountability requirements. Research pushing for runtime safety enforcement complements this shift by proposing practical, verifiable safeguards that fit an environment of active monitoring. Taken together, these developments highlight a trend towards integrated, multi-layered AI governance that combines technological, organisational, and regulatory instruments — a crucial direction for maintaining public trust and ensuring beneficial outcomes in AI’s rapid advance.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Google's Gemini Falls Behind in AI Race to ChatGPT and Claude</h1>
+
+<p class="article-lead">New market data reveals Google's Gemini is rapidly losing its grip in the artificial intelligence landscape, trailing behind dominant players like ChatGPT and Claude. This trend signifies a pivotal shift in the AI industry, raising questions about future strategies and innovations.</p>
+            <div class="article-image">
+                <img src="https://the-decoder.com/wp-content/uploads/2026/08/pangram_openrouter.webp" alt="Article image" />
+                
+            </div>
+            
+
+<h2>The Discovery</h2>
+<p>Recent analyses by platforms such as <a href="https://www.pangram.com/blog/pangram-s-model-market-share">Pangram</a> highlight a substantial decline in Google's Gemini AI model market share. Originally at 12 percent, Gemini's market presence plummeted to a mere 1.9 percent by July 2026. Contrastingly, OpenAI’s ChatGPT maintained over 50 percent market share consistently, while Anthropic's Claude rose significantly from 4.3 to 14.9 percent, particularly thriving in technical and scientific domains.</p>
+
+<h2>Why This Matters</h2>
+<p>The dwindling of Gemini’s market share is not just a story of numbers; it underscores a shifting momentum in AI development strategies. As AI technologies become more integral to various sectors—from healthcare to autonomous systems—a company’s dominance in AI can translate into significant competitive advantages. Google's struggle represents challenges in innovation and adaptation amidst an ever-evolving field, affecting not only market dynamics but also research directions and funding priorities.</p>
+
+<h2>How It Works</h2>
+<p>Pangram's analysis, which focuses on AI's application in text recognition and usage patterns, provides a snapshot of these market shifts. While OpenRouter shows trends among open-weight models, and Similarweb offers insights into web-based interactions, each dataset reveals a consistent narrative: Gemini's diminishing user engagement. This analysis reflects logistical and technical hurdles that Google's model might face compared to its competitors, who seemingly cater to specific niche markets more effectively.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The repercussions of Gemini's decline are manifold. The data suggests a pressing need for Google to reassess its AI strategies, potentially driving innovation and diversification in its AI initiatives. It may lead to strategic repositioning, perhaps focusing more on enhancing model efficiency and user engagement. Future research could explore new AI functionalities or integrations that appeal more universally or to currently underrepresented sectors in AI adoption.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Industry experts speculate that the recent <a href="https://the-decoder.com/google-dismantles-deepmind-and-bets-on-a-fresh-start-as-hassabis-heads-for-the-exit/">leadership changes</a> at Google DeepMind, including high-profile departures, might be a response to these market challenges. Such shifts could either foster revitalisation or exacerbate uncertainty, depending on the strategic decisions made in response.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This development ties into broader themes of AI security and ethics. As competitive pressures intensify, there is a risk of compromising on safety and ethical considerations to maintain market positions. The situation also prompts reflection on the broader implications of AI’s role in society, encouraging ongoing dialogue about technology's impact on privacy, employment, and social equity.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://the-decoder.com/googles-gemini-is-losing-market-share-to-chatgpt-and-claude-according-to-new-market-data/">The Decoder</a></p>
+<p><strong>Further Reading:</strong> <a href="https://www.pangram.com/blog/pangram-s-model-market-share">Pangram's Model Market Share</a>, <a href="https://openrouter.ai/rankings#market-share">OpenRouter Rankings</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience news reveals remarkable advances in understanding brain plasticity, repair, and neural rhythms, shining new light on both fundamental brain mechanisms and clinical treatments. A groundbreaking study shows that early experiences can reshape retinal cells in zebrafish—a surprising demonstration of plasticity in sensory input circuits previously thought to be hardwired. Meanwhile, research into interneuron plasticity hints at shared molecular dysfunctions underlying several neurodevelopmental disorders, with promising therapeutic avenues emerging for adulthood intervention.</p>
+
+<p>In clinical neuroscience, the discovery of a distinctive electrical rhythm linked to deep brain stimulation success offers hope for more personalised Parkinson’s therapies. At the same time, insights into astrocytes’ surprising abilities to mend damaged brain tissue challenge long-standing views of the adult brain’s regenerative capacity. Together, these developments mark an exciting step towards bridging basic research with patient care and hint at future AI approaches inspired by these intricate neural processes.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Early sensory experiences reshape zebrafish retinal cells via classical plasticity mechanisms, altering behaviour and challenging previous assumptions about visual system development (<a href="https://www.thetransmitter.org/developmental-neuroscience/early-experience-reshapes-zebrafish-retinal-cells-alters-behavior/">The Transmitter</a>).</li>
+  <li>Loss of an experience-dependent gene regulating interneuron plasticity is identified as a common factor in neurodevelopmental conditions; restoring it in adult mice improves memory and reduces seizures (<a href="https://www.thetransmitter.org/spectrum/loss-of-interneuron-plasticity-may-be-shared-hallmark-of-neurodevelopmental-conditions/">The Transmitter</a>).</li>
+  <li>Scientists have pinpointed a hidden brain network rhythm that drives the benefit of deep brain stimulation in Parkinson’s disease, potentially enabling more tailored treatments (<a href="https://www.sciencedaily.com/releases/2026/08/260811011148.htm">ScienceDaily</a>).</li>
+  <li>Astrocytes, the brain’s support cells, exhibit unexpected regenerative strategies by creating new nuclei and migrating them to damaged areas, boosting the adult brain’s repair capabilities (<a href="https://www.sciencedaily.com/releases/2026/08/260812015158.htm">ScienceDaily</a>).</li>
+  <li>Small-scale neuroimaging studies show poor reproducibility in identifying brain signatures of psychiatric disorders, emphasising the need for larger and more robust datasets (<a href="https://www.thetransmitter.org/spectrum/neuropsychiatric-mri-brain-signatures-fail-reproducibility-test/">The Transmitter</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Restoration of interneuron plasticity genes in adult models reduces seizures and improves memory, suggesting targeted gene therapies for neurodevelopmental disorders could be effective beyond childhood (<a href="https://www.thetransmitter.org/spectrum/loss-of-interneuron-plasticity-may-be-shared-hallmark-of-neurodevelopmental-conditions/">The Transmitter</a>).</li>
+  <li>Identifying a novel brain rhythm associated with deep brain stimulation outcomes opens the door for personalised Parkinson’s disease protocols, potentially increasing the efficacy of this widely used treatment (<a href="https://www.sciencedaily.com/releases/2026/08/260811011148.htm">ScienceDaily</a>).</li>
+  <li>Astrocytes’ ability to rebuild neural networks after injury could inspire new regenerative therapies for brain trauma and neurodegenerative diseases, moving beyond neuron-centric approaches (<a href="https://www.sciencedaily.com/releases/2026/08/260812015158.htm">ScienceDaily</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>Although no direct AI-neuroscience research was reported today, these discoveries have intriguing implications for the field of artificial intelligence. The revelation that early sensory circuits retain a surprising capacity for plasticity encourages AI researchers to explore more dynamic input processing models that adapt based on experience—mirroring biological sensory systems. Similarly, the astrocytes' novel nuclear migration and repair mechanism may inspire new computational frameworks for self-repairing neural networks.</p>
+
+<p>Furthermore, the identification of specific brain rhythms controlling complex behaviours and therapeutic responses could inform AI designs prioritising rhythmic coordination and holistic network states, enhancing learning and adaptability. As our understanding of the brain’s flexible and regenerative capabilities deepens, AI development stands to benefit from embracing these biological principles to create more robust and efficient algorithms.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Early Visual Experiences Rewire Zebrafish Retinal Cells and Influence Behaviour</h1>
+
+<p class="article-lead">A groundbreaking study reveals that early visual experiences reshape the retinal cells of zebrafish, leading to changes in their behaviour. This discovery challenges long-held notions in neuroscience, opening new avenues for understanding brain plasticity.</p>
+            <div class="article-image">
+                <img src="https://www.thetransmitter.org/wp-content/uploads/2025/06/600-siddhant-pusdekar.png" alt="Siddhant Pusdekar." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Researchers at the Friedrich Miescher Institute for Biomedical Research have uncovered that early visual experiences can remodel the retinal interneurons in zebrafish, affecting their subsequent behaviour. The study, published in <a href="https://doi.org/10.1016/j.neuron.2026.05.001">Neuron</a>, challenges the belief that the retina is hardwired and changes only occur in downstream visual circuits. By exposing zebrafish larvae to environments with distinct visual patterns, the researchers documented changes in the shape and function of their retinal amacrine cells, pivotal in processing visual information.</p>
+
+<h2>Why This Matters</h2>
+<p>This discovery extends beyond the realm of zebrafish, suggesting profound implications for our understanding of developmental neuroplasticity. Vision-dependent plasticity, once thought only to influence cortical circuits, appears to impact the retina directly. This finding sheds light on how early sensory experiences shape neural development, potentially influencing learning and adaptability throughout life.</p>
+
+<h2>How It Works</h2>
+<p>The experimental setup involved placing zebrafish larvae in V-shaped channels with striped patterns for five days post-fertilisation. Analysis showed that amacrine cells oriented parallel to observed stripes elongated, indicating a morphological response to visual stimuli. This adaptation biases the retinal output, influencing the fish's orientation preferences and behaviour even after returning to a neutral environment.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The study poses significant implications for future research and understanding sensory processing in vertebrates. Investigating how these cellular changes connect to ganglion cells may unravel the broader mechanisms of sensory-driven behaviour. This research also prompts further exploration into the potential for similar plasticity in humans or other animals, particularly in early developmental stages.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Marla Feller, a professor of neuroscience at the University of California Berkeley, noted, “The field in general doesn’t think that activity has any effect on the retina, and it’s always [acting] downstream.” The study's revelation encourages re-evaluation of retinal plasticity. Alexandre Tiriac from Vanderbilt University emphasised the value of the research in filling critical gaps, linking morphology, function, and behaviour.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This research resonates with broader themes in neuroscience, hinting at the intricate connections between early experiences and lifelong learning and adaptability. Understanding such plasticity can inform therapeutic strategies for neurodevelopmental disorders and enhance AI models that mimic human perception and learning processes.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.thetransmitter.org/developmental-neuroscience/early-experience-reshapes-zebrafish-retinal-cells-alters-behavior/">The Transmitter</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1016/j.neuron.2026.05.001">Original Study in Neuron</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>der Marktanteil</strong> - market share<br><em>Der Marktanteil von Google's Gemini sinkt. (The market share of Google's Gemini is decreasing.)</em></li><li><strong>die Analyse</strong> - analysis<br><em>Die Analyse der Daten zeigt interessante Trends. (The analysis of the data shows interesting trends.)</em></li><li><strong>die Plattform</strong> - platform<br><em>OpenAI ist eine beliebte Plattform für KI. (OpenAI is a popular platform for AI.)</em></li><li><strong>der Rückgang</strong> - decline<br><em>Der Rückgang von Gemini ist besorgniserregend. (The decline of Gemini is concerning.)</em></li><li><strong>die Technologie</strong> - technology<br><em>Die Technologie von KI entwickelt sich schnell. (The technology of AI is rapidly developing.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Nebensätze (subordinate clauses)</h3>
+    <p>Nebensätze sind Satzteile, die nicht alleine stehen können und zusätzliche Informationen geben. Sie beginnen häufig mit Konjunktionen wie 'weil', 'obwohl', oder 'da'. Beispiel: 'Ich kaufe das neue Modell, weil es bessere Funktionen hat.'</p>
+  </div><div class="german-exercise german-hoeren">
+      <h3>Hoeren</h3>
+      <p><a href="https://learngerman.dw.com/de/nachrichten/s-46702750" target="_blank">DW Langsam gesprochene Nachrichten &rarr;</a></p>
+      <p>Hören Sie sich die Nachrichten an und beantworten Sie die Fragen.</p><ol><li>Was sagt der Bericht über die Marktanteile von Google's Gemini?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li><li>Welches Modell hat laut der Analyse die höchste Marktposition?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li><li>Was sind die Gründe für den Rückgang von Gemini?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Bedeutung von KI in der modernen Gesellschaft</strong></p>
+    <p>Künstliche Intelligenz wird zunehmend in vielen Bereichen eingesetzt, von Marketing bis hin zu Gesundheitswesen, und prägt unsere tägliche Interaktion mit Technologie.</p>
+    <p><a href="https://www.bmbf.de/de/kuenstliche-intelligenz-8868.html" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Easy</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>How do you think AI will change job markets in the future?</li><li>What other technologies are you excited about?</li><li>Describe a time when technology helped you solve a problem.</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> In the real Goethe Hoeren exam, most sections play once only (some twice) -- there's no rewinding. Try answering without pausing or replaying, to simulate that pressure.</p></div><ol><li>undefined</li><li>undefined</li><li>undefined</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

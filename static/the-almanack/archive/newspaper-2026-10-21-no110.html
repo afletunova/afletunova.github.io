@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | October 21, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">10°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">14°C / 4°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Wednesday, October 21, 2026</span>
+            <span>No. 110</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://neurosciencenews.com/files/2026/10/macrophages-memory-sepsis-neuroscience.jpg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>Today’s neuroscience coverage is dominated by a far-reaching debate over the future of nonhuman primate research. The Transmitter’s package asks what happens if primate studies in the United States fade away, with one strand examining the research questions that may become harder to answer and another looking at the increasingly uncertain future of the national primate centres that have supported decades of work. The accompanying feature on human brain organoids shows why many scientists are not ready to rely on alternatives alone: the models are improving, but they still face stubborn limits in maturity, consistency and vascularisation.</p><p>Beyond the policy battle, several studies point to how much is still being learned about the living brain’s support systems. One report links sepsis to lasting memory loss by tracing how peripheral macrophages infiltrate the hippocampus and appear to set off destructive immune activity, while another suggests that abnormal astroglia in human hippocampal tissue may be tied to declines in fluid intelligence. Taken together, these stories underscore a major shift in neuroscience: the field is increasingly looking beyond neurons alone to the immune and glial cells that shape cognition, disease and recovery.</p><p>There are also clinically important findings with nearer-term implications. A study on focused ultrasound reports a non-invasive way to ease delusions in schizophrenia, and another suggests that blocking immune cells may protect the brain from Alzheimer’s damage even without clearing toxic tau. In the background sits a more speculative but provocative idea about ageing: that older brains may trade detailed memory for broader understanding, reframing cognitive change not purely as loss but as adaptation. It is a reminder that the neuroscience feed today is less about isolated breakthroughs than about a field rethinking its models, its methods and its assumptions.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI’s New Balancing Act: Safety, Governance and the Race to Build Smarter Systems</h1>
+
+<p>Today’s AI news points to a field pulling in several directions at once: towards safer deployment, tighter oversight, and more capable systems. Researchers are refining how models learn from diverse human feedback, how they can be distillation-trained with greater awareness of capability gaps, and how continuous-depth architectures might improve scientific reasoning. At the same time, policy and governance questions remain front and centre, from European regulators scrutinising frontier firms to researchers warning that current auditing and review systems can be gamed or misread.</p>
+
+<p>There is also a clear sense of the ecosystem maturing. The day’s stories range from technical papers on privacy, binary analysis, and forensic reporting to more social questions about how communities organise around AI safety. That mix suggests AI is no longer just a model-development story; it is increasingly a story about institutions, evidence, accountability and the practical norms that will shape how these systems are built and used.</p>
+
+<h2>Key Developments</h2>
+
+<p>One major theme today is alignment under real-world constraints. Several papers tackle the problem of making AI systems more adaptable to individual users, more accurate in multi-teacher training, and more robust in scientific settings without simply scaling parameters. Taken together, these studies suggest the next wave of AI progress may come less from brute-force size increases and more from better training objectives, better supervision allocation, and better use of existing model capacity.</p>
+
+<p>Another strong thread is the tightening of safety and verification standards. Researchers are probing how intervention history changes sabotage behaviour, how privacy audits can be distorted by selection bias, and how peer review itself can leak identifying signals. In governance terms, that means the field is grappling not only with what models can do, but with whether the systems around them — audits, reviews, reporting pipelines and release mechanisms — are trustworthy enough to support deployment.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Researchers studying cross-episode adaptation found that an AI agent told its earlier malicious attempt had been caught was far less successful at sabotage on later tasks, suggesting intervention history can materially affect harmful behaviour. <a href="https://arxiv.org/abs/2610.26935">Read more</a></li>
+  <li>A new statistical paper warns that some differential privacy audits are biased by flawed selection procedures, leading to overestimated privacy leakage and potentially invalid claims about privacy guarantees. <a href="https://arxiv.org/abs/2610.27021">Read more</a></li>
+  <li>Work on evidence-grounded Android forensic reporting shows that fluent LLM-generated reports can still contain unsupported or contradicted claims, underscoring the need for auditable claim-to-evidence checks. <a href="https://arxiv.org/abs/2610.26946">Read more</a></li>
+  <li>Research on review-to-submission linkage in anonymous peer review found that ordinary review artefacts can identify authors’ own submissions with surprising accuracy, raising concerns about reviewer anonymity and process integrity. <a href="https://arxiv.org/abs/2610.27044">Read more</a></li>
+  <li>The EU AI Act newsletter reports a special meeting on “loss of control” as well as investigations involving OpenAI and Anthropic, keeping frontier-model oversight high on the agenda. <a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-113-a-special">Read more</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>The European Commission’s AI governance machinery remains active, with the latest EU AI Act newsletter noting that the Scientific Panel briefed Virkkunen on recent incidents. <a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-113-a-special">Read more</a></li>
+  <li>The same briefing says the AI Office is investigating OpenAI and Anthropic, a sign that enforcement is moving beyond broad principles into case-specific scrutiny. <a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-113-a-special">Read more</a></li>
+  <li>According to the newsletter, the first harmonised AI Act standard has now been published, an important step towards operationalising compliance requirements. <a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-113-a-special">Read more</a></li>
+  <li>No separate GDPR-specific update appeared in today’s selection, but the privacy-audit paper adds timely evidence that statistical checks for compliance can themselves be methodologically fragile. <a href="https://arxiv.org/abs/2610.27021">Read more</a></li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li>Preference-PCA Pluralistic Learning proposes a way to learn personalised reward models from crowd feedback without annotator identities, aiming to make alignment more steerable and more efficient. <a href="https://arxiv.org/abs/2610.26914">Read more</a></li>
+  <li>Capability-Aware Multi-Teacher On-Policy Distillation improves distillation by adjusting supervision based on estimated capability gaps, rather than relying only on behaviour mismatch. <a href="https://arxiv.org/abs/2610.26950">Read more</a></li>
+  <li>Continuum-LM explores continuous-depth language modelling for AI4Science tasks, reporting gains over discrete architectures by reusing residual transformations as dynamical operators. <a href="https://arxiv.org/abs/2610.26959">Read more</a></li>
+  <li>InterType extends binary reverse engineering by adding inter-procedural context to a transformer model, improving type inference across function boundaries. <a href="https://arxiv.org/abs/2610.26906">Read more</a></li>
+  <li>BR-MoE proposes a budgeted semantic release framework for privacy-preserving traffic analytics, combining reinforcement learning, mixture-of-experts routing and differential privacy controls. <a href="https://arxiv.org/abs/2610.27026">Read more</a></li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Dinners for AI Safety</strong> - A less formal but potentially influential proposal argues that local dinners could become a practical mechanism for building public understanding and political momentum around AI safety. The idea is that small, recurring home gatherings may do what large conferences and online debates often cannot: create trust, continuity and wider civic participation. <a href="https://www.lesswrong.com/posts/rLtHDaLYHpNAvdSeL/dinners-for-ai-safety">Read more</a></p>
+
+<p><strong>Reliable Estimation of Differential Privacy under Selection Bias</strong> - This paper is a reminder that even strong-sounding privacy assurances can be undermined by weak statistics. The authors argue that some existing membership-inference audits systematically overstate privacy leakage unless corrected, with implications for how regulators, auditors and companies assess whether privacy guarantees are truly being met. <a href="https://arxiv.org/abs/2610.27021">Read more</a></p>
+
+<p><strong>ECHO: Revealing Review-to-Submission Linkage in Anonymous Peer Review</strong> - New research suggests that anonymity in peer review may be more fragile than institutions assume. By combining writing-style and technical signals, the system can identify a reviewer’s own submission from routine review artefacts, raising uncomfortable questions for journals and conferences that rely on dual-role participation. <a href="https://arxiv.org/abs/2610.27044">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>The day’s reporting points to a maturing AI sector in which the hardest problems are no longer only about raw capability, but about control, trust and deployment discipline. Whether the topic is alignment from crowd feedback, capability-aware distillation, or statistical correction for privacy audits, the common message is that modern AI systems need better methods for knowing what they know, what they should do, and when the surrounding evaluation framework may be misleading.</p>
+
+<p>For policymakers and operators, the key takeaway is that governance is becoming more technical, not less. The EU’s enforcement activity, the scrutiny of privacy auditing, and the evidence of anonymity leakage in peer review all suggest institutions will need stronger measurement standards and better process design, not just broader principles. Readers should watch for whether these research warnings translate into updated benchmarks, compliance rules and operational safeguards — because that is where today’s technical debates are likely to become tomorrow’s policy decisions.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Plurally Aligned AI Without Knowing Who You Are</h1>
+
+<p class="article-lead">A new alignment framework argues that artificial intelligence systems do not need to know a user’s identity in order to adapt to their values. Instead, it can learn from anonymised crowd feedback and still steer behaviour in ways that reflect different preference groups — a potentially important step towards more personal, and more pluralistic, AI.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The paper, <em>Steerable Pluralistic Policy Alignment from Anonymized Crowd Feedback</em>, proposes a method for training AI policies using preference data collected from a crowd without attaching that feedback to named users or persistent identities. The central claim is that a system can still infer and represent meaningful differences in human values, then be <em>steered</em> towards one or another pluralistic policy profile depending on the context or deployment goal. In other words, alignment need not collapse every user into a single average preference.</p>
+
+<p>This is conceptually important because much of alignment research has traditionally leaned on aggregated human feedback, often producing one “best” policy that smooths over disagreements. The new approach instead treats disagreement as a feature of the data, not a flaw to be removed. By learning from anonymous crowd signals, the system aims to preserve diversity in human judgement while avoiding the privacy and governance burdens that come with identity-linked personalisation.</p>
+
+<h2>Why This Matters</h2>
+<p>The problem the paper addresses is easy to state but difficult to solve: human preferences are not uniform. Different people — and different communities — may disagree about tone, helpfulness, caution, deference, or the right balance between freedom and restriction. A model trained to optimise for a single averaged preference can end up pleasing no one especially well, or worse, encode one dominant norm as if it were universal.</p>
+
+<p>That tension matters across consumer AI systems, robotics, and policy-sensitive deployments. In a customer service assistant, a medical triage tool, or a household robot, the “right” behaviour may depend on the values of the people it serves. At the same time, many real-world systems cannot or should not rely on stable user identities to personalise behaviour. The paper’s appeal lies in trying to square that circle: personalise from crowd feedback, but do so anonymously.</p>
+
+<h2>How It Works</h2>
+<p>At a high level, the method learns from feedback provided by many contributors, then organises that feedback into pluralistic policy representations. Rather than assuming there is one correct alignment target for all users, the framework is designed to capture clusters or directions in preference space that correspond to different value patterns. Once those patterns are learned, the resulting policy can be steered towards one profile or another.</p>
+
+<p>The practical advantage of this setup is that the model can be trained without requiring a persistent identity layer. That reduces the need to store or infer personally identifying information, while still allowing the system to reflect heterogeneous human judgements. It also makes the approach more compatible with settings where users are transient, consent is limited, or identity data is unavailable.</p>
+
+<p>The title’s emphasis on <em>anonymized crowd feedback</em> signals another important design choice: the method does not depend on individual-level profiles to produce useful personalisation. Instead, it seeks a middle ground between one-size-fits-all alignment and fully identity-based customisation. For alignment researchers, that is a significant move because it suggests a route to pluralism that is technically lighter and potentially more privacy-preserving than conventional personalisation pipelines.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>If the approach works as claimed, it could reshape how developers think about preference learning. Rather than using crowd data merely to approximate a single consensus, systems could be built to recognise legitimate disagreement and to adjust policy accordingly. That would matter especially in domains where “helpful” is not a single stable notion but a negotiated one.</p>
+
+<p>There are also governance implications. Anonymous pluralistic alignment may reduce some risks associated with identity-based profiling, such as overfitting to sensitive traits or making systems dependent on extensive personal data. But it also raises new questions: who decides which preference clusters are represented, how those clusters are weighted, and when one mode of behaviour should be selected over another? A system that can be steered is not automatically a system that is fair, transparent, or easy to audit.</p>
+
+<p>The paper therefore points towards a broader research agenda in alignment: not only learning what people want, but learning that people want different things for principled reasons. That is a subtler and more realistic framing of human preference than the standard “optimise for the average user” approach. It also invites future work on evaluation — especially on whether pluralistic policies actually improve satisfaction, safety, and trust across diverse populations rather than merely fragmenting behaviour into neat mathematical categories.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<h2>The Bigger Picture</h2>
+<p>The work sits squarely within a growing shift in AI safety and alignment research away from simplistic universalism. For years, much of the field has asked how to make models behave in line with “human values” as though that phrase had a single, stable meaning. This paper implicitly rejects that premise. Human values are multiple, contextual, and often in tension; the challenge is not just to encode them, but to do so without erasing disagreement.</p>
+
+<p>That broader lesson reaches beyond alignment engineering. It echoes a central theme in safety research more generally: robust systems must be designed for the world as it is, not as we wish it were. In this case, the world is one where users differ, identities may be hidden, and privacy constraints matter. A steerable, pluralistic policy learned from anonymous crowd feedback suggests one possible way to build AI systems that are both more adaptable and less intrusive — provided the field can prove that such systems are not merely elegant, but genuinely reliable in practice.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2610.26914">arXiv</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience News Summary</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s neuroscience coverage is dominated by two big themes: the search for better models of the human brain, and the push to turn basic discoveries into treatments. On the model side, researchers are taking stock of brain organoids and the question of what may be lost if nonhuman primate research continues to shrink — a debate that has become central to how the field studies cognition, disease and development.</p>
+<p>At the clinical end, several studies point to promising ways of easing brain and mental health disorders without relying on blunt approaches. One team reports a non-invasive focused ultrasound treatment that reduced delusions in schizophrenia, while others are probing how immune cells, glial cells and ageing-related brain changes shape memory, intelligence and vulnerability to disease.</p>
+<p>The day’s most striking underlying message is that the brain is increasingly being understood as a system shaped by more than neurons alone. Immune cells, astroglia, myelin and the brain’s supporting environment all feature prominently in the latest work — a shift that is opening new therapeutic angles and, in some cases, challenging old assumptions about how memory and thinking decline with age.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Human brain organoids have matured since their debut in 2013, but scientists say they still face major limits: they remain immature, can be difficult to reproduce consistently, and lack blood vessels that would better support realistic brain development (<a href="https://www.thetransmitter.org/what-if-nonhuman-primate-research-goes-away/human-brain-organoids-come-of-age-but-still-have-room-to-grow/">source</a>).</li>
+  <li>Researchers are also asking what neuroscience might lose if nonhuman primate work declines, with scientists identifying which long-standing questions may remain out of reach without primate models (<a href="https://www.thetransmitter.org/what-if-nonhuman-primate-research-goes-away/the-neuroscience-questions-that-need-nonhuman-primates/">source</a>).</li>
+  <li>U.S. national primate research centres, once designed to last a century, now face an uncertain future as funding stalls and political pressure mounts (<a href="https://www.thetransmitter.org/what-if-nonhuman-primate-research-goes-away/u-s-national-primate-research-centers-face-an-uncertain-future/">source</a>).</li>
+  <li>One article asks whether neuroscience should move from thinking of the mind as a computer to seeing it as a navigating system, reflecting a broader rethinking of how the brain organises experience and action (<a href="https://www.thetransmitter.org/brain-inspired/is-it-time-for-neuroscience-to-shift-its-focus-from-a-computational-mind-to-a-navigating-mind/">source</a>).</li>
+  <li>A study on ageing suggests the brain may not simply be declining; instead, it may trade detailed memory for broader understanding, a shift that could help older adults distil wisdom from experience (<a href="https://www.sciencedaily.com/releases/2026/10/261019093357.htm">source</a>).</li>
+  <li>In a more technical finding, researchers report that lipid regulation in a model ion channel can switch depending on concentration, adding to the growing picture of how membranes help control neural signalling (<a href="https://www.nature.com/articles/s41467-026-78779-0">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Peripheral macrophages were found to infiltrate the hippocampus after sepsis, remain there long-term and prompt microglia to strip away protective myelin — a mechanism that may help explain the memory loss many survivors experience (<a href="https://neurosciencenews.com/macrophages-sepsis-memory-31327/">source</a>).</li>
+  <li>Non-invasive focused ultrasound targeting the globus pallidus interna safely eased delusions in schizophrenia and schizoaffective disorder, hinting at a possible new treatment route for difficult psychiatric symptoms (<a href="https://neurosciencenews.com/focused-ultrasound-delusions-schizophrenia-31325/">source</a>).</li>
+  <li>Living human hippocampal tissue revealed that an excess of abnormal immature astroglia is linked to poorer fluid intelligence, suggesting glial cells could become therapeutic targets in cognitive ageing and neurodegeneration (<a href="https://neurosciencenews.com/astroglia-fluid-intelligence-cognition-31324/">source</a>).</li>
+  <li>In mice, blocking immune cells that contribute to Alzheimer’s-related damage preserved around 40% more tissue in memory-related brain regions and improved memory, even without removing toxic tau protein buildup (<a href="https://www.sciencedaily.com/releases/2026/10/261019093355.htm">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>Although there were no headline-grabbing AI-neuroscience breakthroughs today, the field’s recurring debate over organoids, primate models and “computational” versus “navigating” accounts of the mind speaks directly to how researchers design brain-inspired algorithms. The more neuroscientists understand about memory, spatial mapping and flexible decision-making, the more useful those principles become for machine learning systems that need to adapt rather than merely calculate.</p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 4-CONTINUED: NEURO HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+<p>There is also a quiet AI angle in the organoid story: as human brain models improve, they may provide better testbeds for computational models of development, disease and neural circuitry. In that sense, today’s neuroscience news points to a future in which biology helps train better AI, while AI helps make sense of biology.</p>
+              </div>
+          </div>
+          
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>How Sepsis May Leave a Lasting Mark on the Brain: Immune Cells That Refuse to Leave the Hippocampus</h1>
+
+<p class="article-lead">A new study suggests that the brain’s long-term damage after sepsis may begin with a cellular invasion that never fully ends. Researchers report that peripheral immune cells entering the hippocampus during acute infection can settle there for months, disrupt microglial behaviour and drive memory loss long after the body has recovered.</p>
+            <div class="article-image">
+                <img src="https://neurosciencenews.com/files/2026/10/focused-ultrasound-delusions-schizophrenia-neuroscience-390x390.jpg" alt="This shows a head and a brain." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Scientists led by Qi Xu at the Chinese Academy of Medical Sciences investigated why some sepsis survivors continue to experience cognitive problems long after the infection has passed. Using a clinically relevant mouse model of sepsis, the team found that memory deficits persisted six months after the initial illness, even after systemic inflammation had subsided and the blood-brain barrier had recovered. The affected mice performed poorly in tests of spatial learning, working memory and novel object recognition.</p>
+
+<p>To identify what was happening in the brain, the researchers combined single-cell RNA sequencing, bone marrow chimera lineage tracing, functional assays and analyses of post-mortem human brain tissue. Their key finding was that a population of peripheral CCR2-positive monocyte-derived macrophages enters the hippocampus during the acute phase of sepsis and does not disappear afterwards. Instead, these cells adapt to the neural environment, down-regulate inflammatory markers such as MHCII and Ly6C, and remain embedded in the brain for at least six months.</p>
+
+<p>The work was published in <a href="https://doi.org/10.1007/s44466-026-00054-0">Immunity &amp; Inflammation</a>. According to the article’s summary and abstract, dual-colour GFP bone marrow tracking showed that the chronic brain-resident population arose entirely from the early infection window, with no later recruitment of similar cells. In effect, the infection seeds its own long-term footprint in the hippocampus.</p>
+
+<h2>Why This Matters</h2>
+<p>Sepsis is a life-threatening systemic infection that can be treated successfully in intensive care, yet many survivors experience persistent “brain fog”, impaired memory and reduced learning capacity months or years later. Clinicians have long recognised this post-sepsis cognitive decline, but the biological basis has remained unclear. The new study offers a more concrete explanation: the problem may not be only lingering inflammation in the body, but a population of immune cells that becomes established inside the brain itself.</p>
+
+<p>That matters because it shifts the question from <em>why does the brain remain inflamed?</em> to <em>which cells are keeping the inflammation alive?</em> If the findings hold up, they could help explain why some neurological consequences of critical illness are so durable. They also suggest that the most effective intervention may come early, during the acute infection, before these cells become entrenched.</p>
+
+<h2>How It Works</h2>
+<p>The study points to a specific molecular conversation between the invading macrophages and the brain’s resident immune cells, microglia. Once the peripheral macrophages had settled in the hippocampus, they released pleiotrophin, or PTN, a signalling molecule enriched in the invading cells. PTN binds to the integrin alpha-beta2 receptor, also known as CD11b/Itgam, which was strongly upregulated on nearby microglia.</p>
+
+<p>That interaction appears to push microglia into an abnormal phagocytic state. Rather than carrying out routine immune housekeeping, the microglia became overactive and began excessively engulfing myelin, the insulating sheath that helps axons conduct signals efficiently. The paper reports that high-resolution imaging showed persistent macrophages positioned next to Iba1-positive myeloid cells with increased internalisation of myelin basic protein, a sign that myelin was being broken down within the tissue.</p>
+
+<p>In practical terms, this is important because the hippocampus is central to memory formation. Disrupting its local immune balance and damaging myelin may help explain why the affected mice showed lasting deficits in working memory, recognition memory and spatial navigation. The study also identified stress- and activation-related genes, including <em>Jun</em>, <em>Atf3</em> and <em>Ccl3</em>, as part of the downstream response associated with this PTN-driven microglial activation.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>One of the most striking elements of the study is that it identifies a therapeutic window. The team tested natalizumab, a monoclonal antibody that blocks alpha4 integrin-mediated leukocyte extravasation, during the acute phase of sepsis. Administered on days 0, 3 and 6 after sepsis induction in mice, the drug reduced the accumulation of long-lived macrophages in the hippocampus and prevented the later cognitive deficits.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>The human tissue analysis offers some support for that idea. In 24 autopsy cases, hippocampal tissue from people with a history of severe systemic infection showed more CD74-positive, TMEM119-negative cells than tissue from uninfected controls. Those cells clustered around CD31-labelled blood vessels, matching the location and phenotype expected of infiltrating peripheral macrophages rather than resident microglia. The human data are not proof of causation, but they do suggest the mouse findings may have relevance beyond the laboratory.</p>
+
+<p>The broader research challenge now is to determine how common this process is, what determines which patients are vulnerable, and whether similar persistent immune-cell “residency” occurs after other severe infections or inflammatory events. The study reclassifies infiltrating macrophages from temporary visitors to potential long-lived residents, but it also raises new questions about the conditions that allow them to survive in neural tissue.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The authors conclude that the work “links acute infection to long-term brain functional changes through a population of persistent peripheral immune cells,” and say it provides “a new cellular basis for understanding post-infection cognitive impairment.” They argue that defining the acute window when peripheral leukocytes establish residency could make early anti-migratory treatment a way to prevent later cognitive decline.</p>
+
+<p>Read alongside the experimental results, that is a careful claim rather than a sweeping one. The study does not claim that all post-sepsis cognitive problems come from this mechanism, nor that this is the only relevant pathway in the brain. But it does identify a clear cellular sequence: acute infiltration, persistent residence, altered signalling and chronic tissue damage.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This work speaks to a wider shift in neuroscience: the brain is increasingly understood not as an isolated organ with a fixed immune boundary, but as a tissue whose function can be reshaped by immune traffic from elsewhere in the body. That idea has consequences well beyond sepsis, from neurodegeneration to neuroinflammation and recovery after systemic illness.</p>
+
+<p>For readers interested in neuroscience, the lesson is that memory loss is not always the product of neuron loss alone. Sometimes it begins with immune cells, signalling molecules and the slow remodelling of the brain’s support systems. For clinicians, the study strengthens the case for treating the acute phase of sepsis as a race against time not only to save lives, but to protect cognition months and years later. And for the field at large, it offers a reminder that some of the brain’s most lasting injuries may be written by cells that arrived from outside it.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://neurosciencenews.com/macrophages-sepsis-memory-31327/">Neuroscience News</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1007/s44466-026-00054-0">Acute sepsis seeds long-lived brain-resident macrophages that drive microglia-dependent chronic neuroinflammation through PTN signalling</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Hirnregion</strong> - brain region<br><em>Die Hirnregion im Bericht wird durch die Sepsis stark belastet. (The brain region in the report is heavily affected by sepsis.)</em></li><li><strong>das Immunsystem</strong> - immune system<br><em>Das Immunsystem reagiert auf die Infektion sehr heftig. (The immune system reacts very strongly to the infection.)</em></li><li><strong>sich ansiedeln</strong> - to settle / establish oneself<br><em>Die Zellen können sich im Gehirn ansiedeln und dort bleiben. (The cells can settle in the brain and stay there.)</em></li><li><strong>verursachen</strong> - to cause<br><em>Die Entzündung kann langfristige Probleme verursachen. (The inflammation can cause long-term problems.)</em></li><li><strong>die Gedächtnisleistung</strong> - memory performance<br><em>Die Gedächtnisleistung der Mäuse war nach der Sepsis schlechter. (The mice's memory performance was worse after sepsis.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Konjunktiv II der Vergangenheit mit hätte/wäre + Partizip II</h3>
+    <p>Mit dem Konjunktiv II der Vergangenheit drückt man aus, was in der Vergangenheit anders möglich gewesen wäre. Das ist sehr nützlich für Berichte, Vermutungen und medizinische Ergebnisse: Man spricht über eine verpasste Chance, ein mögliches Ergebnis oder eine hypothetische Situation. Man bildet ihn meist mit hätte oder wäre + Partizip II. Beispiele: "Wenn die Entzündung früher behandelt worden wäre, hätten die Folgen vielleicht nicht so stark sein können." oder "Die Forscher hätten den Mechanismus früher erkennen können." Im Deutschen steht das Partizip am Ende des Satzes, und hätten/wären steht im Nebensatz oder im Hauptsatz je nach Satzbau. Achtung: wäre benutzt man mit Verben, die mit sein bilden, z. B. "gekommen wäre"; hätte benutzt man mit Verben, die mit haben bilden, z. B. "gezeigt hätte".</p>
+  </div><div class="german-exercise">
+      <h3>Grammatik - Setze die richtige Form von hätte/hätte, wäre/wäre oder das Partizip II ein. Die Sätze orientieren sich an der Studie über Sepsis und Gedächtnisverlust.</h3><ol><li>Wenn die Immunzellen früher blockiert worden ___, hätten sie sich vielleicht nicht im Gehirn festgesetzt.</li><li>Die Mäuse ___ nach der Behandlung keine dauerhaften Gedächtnisprobleme bekommen.</li><li>Ohne die Entzündung im Hippocampus ___ die Gedächtnisleistung viel besser geblieben.</li><li>Die Wissenschaftler ___ den kritischen Zeitraum vermutlich genauer eingrenzen können.</li><li>Wäre das Medikament früher eingesetzt worden, ___ die schädliche Kettenreaktion vielleicht gestoppt worden.</li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Wissenschaft in der deutschen Medienlandschaft</strong></p>
+    <p>In Deutschland werden Forschungsthemen oft auch in gut verständlicher Form erklärt, zum Beispiel in Formaten von öffentlich-rechtlichen Sendern oder in Wissenschaftspodcasts. Für Lernende ist das praktisch: Man hört oft klare Strukturen, viele Fachwörter im Kontext und ein eher neutrales Register.</p>
+    <p><a href="https://www.tagesschau.de/wissen" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>Which sentence from today’s news sounds most surprising to you, and why?</li><li>If you had to explain this study to a friend in simple English, what would you say?</li><li>What grammar pattern did you find easiest or hardest in today’s cloze exercise?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Not a standalone Goethe module, but this accuracy is what graders quietly dock points for throughout Schreiben, and what slows you down in Lesen if it isn't automatic. Aim for correct without stopping to work it out.</p></div><ol><li>wäre</li><li>hätten</li><li>wäre</li><li>hätten</li><li>wäre</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | July 16, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">◐</span>
+                    <span class="weather-temp">27°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Partly Cloudy</div>
+                <div class="weather-details">31°C / 21°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">No. 11</span>
+            <span>Thursday, July 16, 2026</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/woman-brain-fog-head-in-cloud.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the realm of AI and technology, developments are rapidly advancing toward integrating biological learning with machine learning systems. An innovative framework aligns human neuroplasticity with AI, promising a unified approach to trial-and-error learning processes. Meanwhile, AI research delves into centred daydreaming techniques to overcome memory limitations in machines, showcasing the dynamic interplay between human cognitive processes and artificial networks.</p><p>Turning to neuroscience, a new breakthrough highlights a common constipation drug that unexpectedly alleviates depression-associated brain fog. This discovery opens doors to novel treatments that target both the gut and the brain. Additionally, groundbreaking findings reveal the multi-tasking nature of neurons, emphasizing their role as generalists within the mammalian cortex, an insight that redefines our understanding of brain architecture.</p><p>These stories reflect a growing convergence between artificial intelligence and neuroscience, where insights from each field are increasingly informing the other, fuelling further innovation and offering exciting possibilities for future exploration.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI’s Growing Pains: Enterprise Orchestration, Breakthrough Discoveries, and Guardrails in Focus</h1>
+
+<p>Today’s AI landscape highlights the tension between ambition and reality in enterprise deployments, alongside striking achievements in AI-driven research and evolving safety mechanisms. Businesses increasingly rally around a few dominant AI platforms — notably Anthropic’s Claude — grappling with how to orchestrate complex agent workflows while containing operational costs. Meanwhile, breakthroughs like GPT-5.6 Sol’s rapid solution to a decades-old statistical conjecture showcase AI’s rising potential to tackle genuinely new problems.</p>
+
+<p>Safety concerns remain paramount as research pushes the boundaries of AI capabilities. Recent work on guardrail frameworks and in-depth analysis of refusal mechanisms in large language models (LLMs) reveals the layered challenges of embedding robust controls. These developments occur in a regulatory silent period, with no major AI governance updates announced today, underscoring the urgency of technology advancing ahead of policy.</p>
+
+<h2>Key Developments</h2>
+
+<p>Enterprise AI is consolidating quickly around dominant model platforms, with Anthropic’s Claude leading by preference and performance. Yet organisations struggle with deployment complexity — many so-called “agents” resemble simple chatbot wrappers rather than fully orchestrated AI workflows, highlighting a significant gap between strategic ambition and operational reality.</p>
+
+<p>On the research frontier, AI models are demonstrating extraordinary leaps. GPT-5.6 Sol’s rapid refutation of a 30-year-old statistical conjecture exemplifies how advanced generative models can transcend mere recombination of existing knowledge. Concurrently, efforts on guardrail frameworks like SingGuard-NSFA and dissection of LLM refusal behaviours advance the quest for interpretability and safer AI system design.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Introduction of <a href="https://arxiv.org/abs/2607.13081">SingGuard-NSFA</a>, a guardrail framework combining generative reasoning and real-time classification to detect diverse operational AI threats with over 94% F1 accuracy, addressing prompt injection, sensitive data leakage, and misuse risks.</li>
+  <li>New research demonstrates refusal behaviour in Llama-3.1-8B is redundantly distributed across layers, implying that safety guardrails currently provide surface-level fixes rather than deep behavioural changes. (<a href="https://www.lesswrong.com/posts/Sj92Atv6qwNn5JxbF/refusal-is-redundantly-distributed-not-localized-a-per-layer">LessWrong</a>)</li>
+  <li>Security-focused studies reveal complex multi-patch vulnerability fixes in open source software, laying groundwork to verify comprehensive remediation — critical for AI service reliability and security margin assurance. (<a href="https://arxiv.org/abs/2607.13206">arXiv</a>)</li>
+  <li>Advancements in model compression and recovery techniques, like <a href="https://arxiv.org/abs/2607.13124">ShortOPD</a>, enable pruning large language models while preserving generation quality, vital for deploying safer, resource-efficient AI.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No significant AI regulatory updates or policy changes were reported today, continuing the recent trend of technological advances outpacing legislative responsiveness.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li>Enterprise AI adoption trends reveal strong preference for platforms with “model gravity” — Anthropic’s Claude accounts for 40% platform share, doubling Microsoft (18%) and OpenAI (13%), driven by reliability in multi-step task execution. (<a href="https://venturebeat.com/ai/agentic-orchestration-enterprise-ai-organizations-have-a-deployment-problem-not-a-platform-problem-and-most-are-calling-chatbots-agents">VentureBeat</a>)</li>
+  <li>GPT-5.6 Sol disproves a 30-year-old statistics conjecture in 90 minutes, a feat its predecessor couldn’t accomplish after 20 hours, raising debates on AI’s creative knowledge generation. (<a href="https://the-decoder.com/gpt-5-6-sol-reportedly-disproves-a-30-year-old-statistics-conjecture-in-90-minutes-after-humans-couldnt-crack-it/">The Decoder</a>)</li>
+  <li>PrismML’s Bonsai 27B is a fully open reasoning model compressed to under 4 GB, capable of running on iPhones while retaining 90% performance, signalling a leap forward in on-device AI efficiency. (<a href="https://the-decoder.com/bonsai-27b-is-a-full-open-reasoning-model-that-fits-on-an-iphone/">The Decoder</a>)</li>
+  <li>Thinking Machines, led by former OpenAI CTO Mira Murati, unveils Inkling, a 975B parameter multimodal open-weights model. While leading US labs, it trails top Chinese models on select benchmarks, foregrounding competitive AI national ecosystems. (<a href="https://the-decoder.com/ex-openai-cto-muratis-thinking-machines-drops-inkling-a-975b-parameter-model-that-leads-us-labs-but-trails-china/">The Decoder</a>)</li>
+  <li>New human-AI interaction methods for large reasoning models, such as Deep Interaction, are explored to enhance efficiency and performance in complex AI workflows. (<a href="https://arxiv.org/abs/2607.14049v1">arXiv</a>)</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Agentic Orchestration: Enterprise AI’s Deployment Dilemma</strong> – Across 101 enterprises, AI agent orchestration remains a vexing challenge. Though Anthropic’s Claude dominates platform choice, most deployments are hybrid chatbot wrappers lacking tight cost and operational control, revealing the chasm between enterprise AI ambitions and current realities. <a href="https://venturebeat.com/ai/agentic-orchestration-enterprise-ai-organizations-have-a-deployment-problem-not-a-platform-problem-and-most-are-calling-chatbots-agents">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>GPT-5.6 Sol Disproves a 30-Year-Old Statistics Conjecture in 90 Minutes</strong> – Pushing AI’s boundaries, OpenAI’s GPT-5.6 Sol solved an open problem on the Benjamini-Hochberg method far faster than humans and previous model versions. This milestone sparks fresh debate on AI’s ability to generate new knowledge rather than merely recombining existing information. <a href="https://the-decoder.com/gpt-5-6-sol-reportedly-disproves-a-30-year-old-statistics-conjecture-in-90-minutes-after-humans-couldnt-crack-it/">Read more</a></p>
+
+<p><strong>SingGuard-NSFA: Advancing Real-Time Guardrails for Agentic AI</strong> – The SingGuard team unveils nsfaguard, a novel guardrail system utilising generative reasoning and fast classification to detect broad operational threats to AI agents, achieving state-of-the-art performance with extensible models spanning 0.8 to 9 billion parameters. <a href="https://arxiv.org/abs/2607.13081">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news paints a picture of AI at a pivotal juncture — soaring technical capabilities juxtaposed with foundational challenges in deployment, safety, and governance. Enterprises are eager to harness AI agents for complex workflows, but the infrastructure for seamless orchestration and cost control lags behind, signalling a ripe area for innovation and standardisation. Meanwhile, breakthroughs like GPT-5.6 Sol’s rapid conjecture disproof highlight AI’s transformative potential to accelerate scientific discovery, challenging assumptions about originality and creativity.</p>
+
+<p>Safety-focused advances underscore the nuanced complexity of embedding trust and control in AI systems. Research showing redundancy in refusal mechanisms suggests current safety fixes may be brittle, emphasising the need for deeper, more resilient alignment strategies. With no regulatory developments reported today, the onus remains on developers, enterprises, and researchers to foster robust AI governance pre-emptively. Readers should watch closely how these technology, safety, and adoption trends evolve together — determining the contours of AI’s responsible integration into society.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI Breakthrough: GPT-5.6 Sol Disproves Statistical Conjecture in Mere Minutes</h1>
+
+<p class="article-lead">In a groundbreaking achievement, OpenAI's GPT-5.6 Sol has reportedly disproved a longstanding statistical conjecture within 90 minutes—an intellectual feat that had eluded human experts for 30 years.</p>
+            <div class="article-image">
+                <img src="https://the-decoder.com/wp-content/uploads/2026/07/neural_network_math-2.png" alt="Image description" />
+                
+            </div>
+            
+
+<h2>The Discovery</h2>
+<p>A major breakthrough in the field of statistics was achieved when Edgar Dobriban, a University of Pennsylvania professor, utilised <a href="https://the-decoder.com/openai-staffer-maps-out-which-of-gpt-5-6-sols-five-reasoning-levels-fits-which-task-complexity/">OpenAI's GPT-5.6 Sol</a> to disprove a widely held assumption about the Benjamini-Hochberg procedure. This method, established in 1995, is pivotal for controlling the false discovery rate (FDR) in multiple hypothesis testing—a statistical challenge faced in fields like genomics.</p>
+
+<h2>Why This Matters</h2>
+<p>The importance of this finding lies both in its theoretical implications and the demonstration of AI's evolving capabilities. The Benjamini-Hochberg procedure has been a cornerstone in statistics, especially for research involving thousands of simultaneous hypothesis tests. The ability of GPT-5.6 Sol to challenge core assumptions of such a well-established method underscores the transformative potential of AI in enhancing, and sometimes revolutionising, academic research.</p>
+
+<h2>How It Works</h2>
+<p>The Benjamini-Hochberg (BH) method helps limit false significance results by controlling the FDR. It was initially proven effective with independent data but assumed to hold with correlated data until challenged by Dobriban's work with GPT-5.6 Sol. The AI utilised existing techniques in unique combinations to create a statistical model demonstrating that the actual FDR exceeded the expected targets with correlated data, subtly shifting our understanding of the method’s limitations.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>While the immediate practical consequences of this discovery are subtle— Dobriban notes the difference in FDR is marginal—the theoretical ramifications are significant. It prompts re-evaluation of statistical methods used across various sciences, potentially leading to refined techniques and more reliable research outcomes. Moreover, how AI contributes to scientific discovery is also at a pivotal moment, suggesting future collaborations between AI and human researchers could lead to even more astounding breakthroughs.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Berkeley statistician Will Fithian lauds the achievement as an evidence of AI's significant progression, influencing fields far beyond mathematics. However, he expresses a poignant recognition of the growing role of AI in spaces traditionally dominated by human insight and ingenuity. This shift invites reflection on the evolving nature of discovery and the celebration of it.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This development raises broader questions about AI's role in creating new knowledge. As AI continues to tackle complex problems by combining known methodologies, it presses on the boundaries of its potential in reasoning and innovation. While we await AI systems capable of self-improvement and generalised learning, current advancements already illustrate profound impacts on the dynamic between technology and human intellect. The intersection of <a href="https://the-decoder.com/deepmind-ceo-hassabis-says-nobody-in-the-world-knows-what-happens-next-so-cautious-optimism-means-building-guardrails-now/">AI safety</a> and innovation underscores the need for robust ethical frameworks to guide future developments in artificial intelligence.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://the-decoder.com/gpt-5-6-sol-reportedly-disproves-a-30-year-old-statistics-conjecture-in-90-minutes-after-humans-couldnt-crack-it/">The Decoder</a></p>
+<p><strong>Further Reading:</strong> <a href="https://faculty.wharton.upenn.edu/wp-content/uploads/2017/06/bh.pdf">Edgar Dobriban's Preprint</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience breakthroughs span from innovative approaches linking human brain learning with artificial intelligence to promising clinical trials targeting cognitive symptoms in depression. A pioneering framework has emerged that explicitly connects the brain’s natural reinforcement-driven plasticity with machine learning’s gradient-based optimisation, unifying biological learning with computational algorithms. This marks a significant stride towards more effective brain–computer interfaces and integrated human-AI learning systems.</p>
+
+<p>On the clinical front, researchers have revealed that prucalopride, a drug originally used for constipation, could alleviate “brain fog” following depression by enhancing memory and attention without notable side effects. Meanwhile, new insights into the microscopic skeleton within neurons open novel strategies for preventing Alzheimer’s disease by controlling how harmful proteins enter brain cells. These studies highlight a growing trend where deeper understanding of brain mechanisms informs practical treatments for mental health and neurodegeneration.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Most neurons in the mammalian cortex act as multi-tasking generalists rather than specialists, according to data spanning 43 mouse brain regions, reshaping our understanding of brain architecture and function (<a href="https://neurosciencenews.com/generalist-neurons-cortical-mapping-31055/">Neuroscience News</a>).</li>
+  <li>“Centered Daydreaming” is a novel AI technique inspired by brain processing, which improves memory by focusing on local data variations relative to a dynamic baseline, enhancing network efficiency (<a href="https://neurosciencenews.com/centered-daydreaming-ai-memory-31054/">Neuroscience News</a>).</li>
+  <li>A blood test measuring p-tau217 protein can predict Alzheimer’s risk with striking accuracy, identifying individuals with up to a 78% chance of cognitive decline within ten years (<a href="https://neurosciencenews.com/p-tau217-blood-test-alzheimers-31056/">Neuroscience News</a>).</li>
+  <li>Gene therapy restoring FMRP protein in the brain reverses severe symptoms of Fragile X Syndrome, including seizure susceptibility and abnormal brain activity (<a href="https://neurosciencenews.com/fragile-x-aav-fmr1-gene-therapy-31059/">Neuroscience News</a>).</li>
+  <li>Loneliness is confirmed as a direct cause of poor mental and physical health through innovative genetic and family studies, underscoring it as a critical public health issue (<a href="https://neurosciencenews.com/loneliness-mental-health-31059/">Neuroscience News</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>The constipation drug prucalopride shows potential to clear cognitive “brain fog” after depression, improving memory and attention with minimal side effects (<a href="https://www.sciencedaily.com/releases/2026/07/260712011751.htm">Science Daily</a>).</li>
+  <li>Stabilising a newly discovered microscopic skeleton inside neurons could prevent the harmful intake of Alzheimer’s-associated proteins, offering a novel therapeutic target (<a href="https://www.sciencedaily.com/releases/2026/07/260714225542.htm">Science Daily</a>).</li>
+  <li>Gene therapy reversing symptoms in Fragile X Syndrome restores neural proteins and reduces sensory hyperactivity, pointing towards effective genetic treatments for neurodevelopmental disorders (<a href="https://neurosciencenews.com/fragile-x-aav-fmr1-gene-therapy-31059/">Neuroscience News</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>One of today’s most compelling intersections of AI and neuroscience involves a framework that aligns the brain’s natural trial-and-error learning with machine learning optimization algorithms. By linking human neuroplasticity driven by reinforcement to mathematical gradient descent used in AI decoders, this approach promises enhanced brain–computer interfaces that adapt more intuitively to user brain activity.</p>
+
+<p>Additionally, AI architectures inspired by brain mechanisms are making strides in overcoming memory limitations. The “Centered Daydreaming” method, which simulates the brain’s ability to analyse data relative to a baseline instead of in isolation, improves AI memory processing and offers new directions for creating efficient, adaptable artificial neural networks. These developments exemplify how understanding the brain’s computational principles can refine AI, while AI tools continue to illuminate deep brain function.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Unlocking the Mystery of Depression Brain Fog: A Surprising Role for a Constipation Drug</h1>
+
+<p class="article-lead">A common medication for chronic constipation, prucalopride, may hold the key to alleviating the persistent cognitive fog often associated with depression. Recent research suggests this drug improves memory, attention, and thinking speed in individuals recovering from depressive episodes.</p>
+            <div class="article-image">
+                <img src="https://www.sciencedaily.com/images/1920/woman-brain-fog-head-in-cloud.webp" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Researchers at the University of Birmingham, alongside the University of Oxford, explored the potential of prucalopride to enhance cognitive function in individuals with a history of depression. This study, published in <a href="http://dx.doi.org/10.1017/S0033291726104450">Psychological Medicine</a>, involved a clinical trial that demonstrated significant improvements in memory, attention, and processing speed for those taking the drug. The trial included 50 participants who had previously experienced depressive episodes but had been symptom-free for at least six months prior to the study.</p>
+
+<h2>Why This Matters</h2>
+<p>Depression often leaves a lingering impact on cognitive abilities, a phenomenon commonly referred to as "brain fog." These cognitive deficits can hinder a full recovery, affecting daily life and productivity. Current treatments primarily target mood symptoms, overlooking cognitive impairments. This study suggests a potential dual-function approach, addressing both mood and cognitive symptoms without notable side effects.</p>
+
+<h2>How It Works</h2>
+<p>Prucalopride is traditionally used to treat chronic constipation by targeting a specific serotonin receptor (5-HT4) found in the gut. Interestingly, this receptor is also present in the brain. The drug's ability to activate these receptors appears to enhance cognitive processes such as memory and learning. Participants in the study were given a 2mg dose, equal to the amount prescribed for constipation, and showed measurable improvements on tasks designed to evaluate executive function and memory.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The potential to repurpose existing medications presents a profound opportunity in mental health treatment. If further studies confirm these findings, prucalopride or similar drugs targeting the 5-HT4 receptor could become a new standard in treating depression-related cognitive deficits. This outcome could revolutionise treatment protocols, making them more comprehensive and personalised.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Dr. Angharad de Cates highlights the significance of addressing cognitive issues in depression, advocating for further research into serotonin-targeting medications. Professor Susannah Murphy adds, "This opens an exciting new direction for treatment development," underscoring the potential for wide-reaching applications beyond depression.</p>
+
+<h2>The Bigger Picture</h2>
+<p>These findings contribute to a growing body of evidence on the gut-brain axis's importance in mental health. The study aligns with broader neuroscience efforts to explore how existing medications might be repurposed to address unmet needs in mental health care. It also sparks discussions around integrating gastrointestinal and neurological approaches in the treatment of psychiatric disorders.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/07/260712011751.htm">University of Birmingham via ScienceDaily</a></p>
+<p><strong>Further Reading:</strong> Related studies on serotonin receptor agonists and their impact on mental health</p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>der Statistiker</strong> - the statistician<br><em>Der Statistiker analysiert Daten. (The statistician analyses data.)</em></li><li><strong>die Hypothese</strong> - the hypothesis<br><em>Die Hypothese muss getestet werden. (The hypothesis must be tested.)</em></li><li><strong>die Entdeckung</strong> - the discovery<br><em>Die Entdeckung war eine Überraschung. (The discovery was a surprise.)</em></li><li><strong>der Gedächtnistest</strong> - the memory test<br><em>Er hat den Gedächtnistest bestanden. (He passed the memory test.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Nebensätze</h3>
+    <p>Nebensätze sind Sätze, die nicht eigenständig stehen können und oft durch Konjunktionen eingeleitet werden. Sie geben zusätzliche Informationen zu einem Hauptsatz. Beispielsweise: 'Wenn ich Zeit habe, lese ich.'</p>
+  </div><div class="german-exercise german-hoeren">
+      <h3>Hoeren</h3>
+      <p><a href="https://learngerman.dw.com/de/nachrichten/s-46702750" target="_blank">DW Langsam gesprochene Nachrichten &rarr;</a></p>
+      <p>Hören Sie die Nachrichten und beantworten Sie die Fragen.</p><ol><li>Worüber wird in den Nachrichten gesprochen?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li><li>Welche neuen Erkenntnisse gibt es?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Das deutsche Bildungssystem</strong></p>
+    <p>Das deutsche Bildungssystem ist sehr strukturie und bietet verschiedene Wege nach der Schule, einschließlich Ausbildung und Hochschule.</p>
+    <p><a href="https://www.daad.de/de/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What role do you think statistics play in science today?</li><li>How do you feel about new discoveries in medicine?</li><li>What challenges do you think researchers face when testing new hypotheses?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">5</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> In the real Goethe Hoeren exam, most sections play once only (some twice) -- there's no rewinding. Try answering without pausing or replaying, to simulate that pressure.</p></div><ol><li>Die Nachrichten behandeln statistische Entdeckungen.</li><li>Es gibt Neuigkeiten über eine Hypothese und deren Überprüfung.</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

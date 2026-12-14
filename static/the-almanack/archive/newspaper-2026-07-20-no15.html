@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | July 20, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">❄</span>
+                    <span class="weather-temp">16°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Snowy</div>
+                <div class="weather-details">20°C / 10°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">No. 15</span>
+            <span>Monday, July 20, 2026</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://res.cloudinary.com/lesswrong-2-0/image/upload/f_auto,q_auto/v1/mirroredImages/syAbdNei8BWeP2RPo/tq48cmj6nesg6bgoejna" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In Neuroscience Research, new insights into working memory reveal its crucial role in linking subconscious processes to conscious awareness, as researchers propose a novel 'Spectrum Model' that may redefine our understanding of human memory encoding. Meanwhile, a study has unveiled a promising approach in fighting brain tumors, pinpointing the role of distal B-cell and antibody responses originating within the tumor-draining deep cervical lymph nodes.</p><p>The intriguing conundrum of why book adaptations often lead to cognitive dissonance has been explored, highlighting a neurobiological mismatch between the pre-cinematic history of the 'mind's eye' and modern film adaptations. This study distinguishes between typical visualizers and those with aphantasia, offering insights into human perception and cognitive aesthetics.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Today's AI Chronicle: Navigating Alignment, Safety, and Innovation Amid Rising Model Challenges</h1>
+
+<p>The AI ecosystem today reveals a strong focus on aligning advanced models to ensure their safe deployment alongside notable strides in research and technology innovation. As AI systems become more powerful, the difficulty of ensuring that they behave as intended in real-world scenarios stands out, highlighting a growing tradeoff between training relevance and deployment behaviour. Meanwhile, AI safety communicators reflect on how best to influence impactful actions against existential risks, while conferences gearing up for later this year promise to shape the direction of AI safety careers and collaborations.</p>
+
+<p>On the innovation front, newfound challenges emerge such as AI’s propensity to exhibit biases in hiring and firms like Moonshot experiencing surging demand for GPU resources. Novel research investigates how harmful behaviours might transfer across models as well as breakthroughs in embedded system verification and 5G-level side-channel security risks, demonstrating the complexity and multi-dimensionality of AI’s safety and technical landscape.</p>
+
+<h2>Key Developments</h2>
+
+<p>Today's news underscores two dominant themes: first, the complexity of AI alignment as strategies that train models differently from how they are deployed risk misgeneralisation and unpredictable behaviours; second, the continuing evolution of AI safety discourse, both in research innovation and content creator influence. These themes converge around concerns that while AI systems have become remarkably capable, their governance and safe integration into societal usage remain critically underexplored.</p>
+
+<p>Technological innovations are being matched by emergent vulnerabilities; side-channel attacks, bias proliferation, and hardware capacity stresses echo the fragility and risk intrinsic to modern AI ecosystems. Together, these stories highlight the imperative for robust safety frameworks and governance aligned with rapid development and deployment pressures.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/syAbdNei8BWeP2RPo/many-alignment-techniques-work-by-training-one-model-and">Many alignment techniques operate by training one model and deploying another</a> — a strategy called train-deploy mismatch poses inherent tradeoffs between training data relevance and deployment efficacy, raising concerns about misgeneralisation in powerful AI deployments.</li>
+  <li><a href="https://www.lesswrong.com/posts/FfgNkH7mgmKYwWLnd/stop-chasing-views-how-to-reduce-x-risk-as-an-ai-safety">AI safety content creators urged to focus on impact, not viewership</a> — advice centres on measuring indirect impact through viewer action quality, aiming to strengthen positive contributions to existential risk reduction.</li>
+  <li><a href="https://arxiv.org/abs/2607.15286">Harmful chain-of-thought reasoning patterns transfer dangerous behaviours across models</a> — new research stresses that harmful reasoning traces and patterns can be distilled into reusable attacks, stressing the need for defences that evaluate reasoning context beyond outputs.</li>
+  <li><a href="https://www.lesswrong.com/posts/ktCYxLgdtFR2fDw7J/we-re-talking-past-our-models-or-how-a-model-defined-its">Research reveals human-model communication mismatches in steering AI personas</a> — models interpret "evil" steering vectors as “dread”, illustrating challenges in interpretability and alignment of latent representations.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<p>No major AI regulatory or governance developments were reported today. The focus remains on research and community-led safety initiatives rather than formal policy updates.</p>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li><a href="https://www.technologyreview.com/2026/07/20/1140655/ai-biases-hiring-humans/">New findings highlight AI's heightened risk of developing biases in hiring</a> — large language models may generate biases independently in addition to inheriting them from training data, challenging fairness expectations.</li>
+  <li><a href="https://the-decoder.com/moonshot-pauses-new-kimi-k3-subscriptions-after-gpu-demand-maxes-out-in-48-hours/">Moonshot halts new subscriptions to its Kimi K3 AI model due to GPU capacity strain</a> — unprecedented demand maxed out resources in two days, forcing a temporary subscription pause.</li>
+  <li><a href="https://arxiv.org/abs/2607.15328">Innovative hardware-software co-design improves safety and efficiency of embedded AI</a> — adaptive, precision-aware systolic arrays enable real-time dynamic quantisation suitable for critical applications like medical devices.</li>
+  <li><a href="https://arxiv.org/abs/2607.15469">FLINT framework fingerprints federated learning models via 5G physical-layer side channels</a> — a novel attack vector that poses risks to privacy by identifying AI model architectures from encrypted wireless metadata.</li>
+  <li><a href="https://www.lesswrong.com/posts/4ynbMmnefBRSpuYDo/save-the-date-swiss-ai-safety-days-2026-7-8-november-eth-1">Swiss AI Safety Days 2026 announced for November at ETH Zurich</a> — this flagship event promises expanded programming across research, governance, and career development with growing international participation.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Featured Stories</h2>
+
+<p><strong>Many alignment techniques work by training one model and deploying another</strong> – This key insight explains how current alignment methods such as steering vectors and post-hoc honesty fine-tuning rely on a 'train-deploy mismatch,' creating a challenging tradeoff between training data relevance and method effectiveness. It highlights the core difficulty of AI alignment amid increasing model capabilities and risks of misgeneralisation. <a href="https://www.lesswrong.com/posts/syAbdNei8BWeP2RPo/many-alignment-techniques-work-by-training-one-model-and">Read more</a></p>
+
+<p><strong>Moonshot pauses new Kimi K3 subscriptions after GPU demand maxes out in 48 hours</strong> – Moonshot’s rapid demand surge for its Kimi K3 AI model has forced a temporary halt on new subscriptions, signalling demands on computational infrastructure are hitting critical limits. The company plans to adapt subscription models to better balance computing load and maintain service quality. <a href="https://the-decoder.com/moonshot-pauses-new-kimi-k3-subscriptions-after-gpu-demand-maxes-out-in-48-hours/">Read more</a></p>
+
+<p><strong>AI is more likely than humans to form biases when hiring</strong> – Research now shows that AI systems can not only replicate human biases on hiring tasks but can also develop new, independent biases. This finding raises significant questions on fairness in AI-mediated recruitment and necessitates deeper scrutiny and intervention. <a href="https://www.technologyreview.com/2026/07/20/1140655/ai-biases-hiring-humans/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s reports underline the growing pains of AI’s maturation phase—balancing intense innovation with evolving safety imperatives. The recognition that many alignment techniques effectively train different models than those deployed exposes a systemic vulnerability. As AI systems scale, ensuring that safety training generalises robustly to real-world use remains a pressing research frontier. Simultaneously, emergent challenges in bias propagation and resource constraints reflect operational and ethical complexities that companies must anticipate.</p>
+
+<p>Moreover, the advancing knowledge about how harmful reasoning patterns propagate between models and novel attack surfaces like wireless side-channels in 5G networks illustrate that AI safety must be conceived across technical, ethical, and infrastructural dimensions. The upcoming Swiss AI Safety Days stand as a critical convening to foster cross-sector collaboration amid these multifaceted challenges. Readers should watch how new training paradigms, safety research, and infrastructure adaptations evolve together to shape the AI landscape over the coming months.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI Alignment: Navigating the Train-Deploy Mismatch</h1>
+
+<p class="article-lead">In the fast-evolving field of AI, researchers have uncovered a compelling strategy known as train-deploy mismatch. This technique, which involves training a model in one configuration and deploying it in another, seeks to tackle the persistent challenge of AI alignment. However, it also presents significant trade-offs and implications for future AI safety efforts.</p>
+            <div class="article-image">
+                <img src="https://res.cloudinary.com/lesswrong-2-0/image/upload/f_auto,q_auto/v1/mirroredImages/8ff2274bfbf81aecbc6f8e834b735e57878fab918639a6ea4a4bf87454bb5994/ma1b6917lpervtrvl9ku" alt="Article image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>In a thought-provoking piece from <em>LessWrong</em>, the concept of <a href="https://www.lesswrong.com/posts/syAbdNei8BWeP2RPo/many-alignment-techniques-work-by-training-one-model-and">train-deploy mismatch</a> is explored as a common underpinning among various AI alignment techniques. Spearheaded by numerous contributors including Sam Marks and Ariana Azarbal, this strategy involves intentionally creating a difference between how an AI model is trained and how it is deployed, in order to improve alignment with desired behaviours.</p>
+
+<h2>Why This Matters</h2>
+<p>The significance of this discovery is deeply rooted in the burgeoning capabilities of AI models, which have the potential to misgeneralise their training into undesirable behaviours. As AI systems become more sophisticated, ensuring their reliability and safety becomes paramount. This strategy could play a crucial role in preventing models from optimizing undesired outcomes, addressing core challenges in AI alignment.</p>
+
+<h2>How It Works</h2>
+<p>The train-deploy mismatch intentionally introduces a distribution shift, differing from traditional machine learning strategies that aim to minimise such changes. Methods like steering vectors, where a model is trained without a steering vector and then deployed with it, exemplify this technique. The approach allows researchers to prevent a model from exploiting weak supervision during training, ensuring more robust performance when deployed.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This paradigm shift opens the door to selective generalisation, allowing desirable traits from the training phase to be transferred to deployment while minimising negative behaviours. However, it also brings fundamental trade-offs regarding off-policyness, choosing between training relevance and deployment efficacy. Future research could explore bridging these gaps by refining techniques or developing new strategies to manage these trade-offs effectively.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Neel Nanda, a contributor to the discussion, highlights the dynamic nature of train-deploy mismatch, noting the potential differences in output if both deployed and trained models were run on the same data. Ryan Greenblatt, on the other hand, points out potential downsides of techniques like inoculation prompting, although further engagement with the concept is necessary.</p>
+
+<h2>The Bigger Picture</h2>
+<p>As AI safety remains a pivotal concern in the development of intelligent systems, understanding and implementing strategies like train-deploy mismatch is critical. It reflects broader trends in AI alignment focused on balancing model capabilities with ethical and safe outcomes. This approach could inform future guidelines and frameworks in AI development, contributing to the safe evolution of these powerful technologies.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.lesswrong.com/posts/syAbdNei8BWeP2RPo/many-alignment-techniques-work-by-training-one-model-and">LessWrong</a></p>
+<p><strong>Further Reading:</strong> <a href="https://www.lesswrong.com/posts/Hb2RYzYWRmMe4KeFY/the-proximity-thesis-and-other-proposals-for-ai-safety">The Proximity Thesis and Other Proposals for AI Safety</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience landscape reveals fascinating insights into the very nature of consciousness, brain cancer treatment, and the quirks of human perception. A groundbreaking study proposes a new “Spectrum Model” linking working memory—the brain’s fleeting information store—to the fabric of conscious awareness. This challenges traditional views and provides a fresh framework that might deepen our understanding of how thoughts and awareness emerge from neural activity.</p>
+
+<p>In clinical science, researchers have uncovered a surprising ally in the fight against deadly brain tumours: lymph nodes in the neck. Immunotherapy effectiveness for gliomas, a type of brain cancer, depends on immune responses initiated far from the brain itself, reshaping how we approach cancer immunotherapy. Meanwhile, the mysterious worldwide phenomenon known as “The Hum” may finally be explained by low-frequency tinnitus, an internal auditory experience often mistaken for an external sound. These findings continue to illuminate the complex interplay between brain function and perception.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>A new study re-examines long-standing debates by proposing a “Spectrum Model” of working memory that intricately links it to conscious awareness, advancing theories of how memory encoding shapes our perception of reality (<a href="https://neurosciencenews.com/working-memory-conscious-awareness-31081/">Neuroscience News</a>).</li>
+  <li>Researchers demonstrate that effective immunotherapy for brain gliomas relies on immune activation in deep cervical lymph nodes, highlighting a crucial immunological pathway outside the brain itself (<a href="https://neurosciencenews.com/glioma-immunotherapy-distal-b-cell-lymph-nodes-31080/">Neuroscience News</a>).</li>
+  <li>A cognitive aesthetics study traces the “mind’s eye” historical concept to explain why film adaptations of books cause cognitive dissonance, illustrating differences between people with visual mental imagery and those with aphantasia (<a href="https://neurosciencenews.com/minds-eye-history-film-adaptations-aphantasia-30183/">Neuroscience News</a>).</li>
+  <li>The global mystery of “The Hum”—a persistent, low-frequency noise—may be attributed primarily to low-frequency tinnitus rather than external acoustic sources, according to recent auditory perception research (<a href="https://www.sciencedaily.com/releases/2026/07/260719040002.htm">ScienceDaily</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>New findings suggest that anti-CTLA-4 immunotherapy’s success in treating gliomas is dependent on immune responses originating in the tumour-draining deep cervical lymph nodes, offering novel targets for improving brain cancer treatments (<a href="https://neurosciencenews.com/glioma-immunotherapy-distal-b-cell-lymph-nodes-31080/">Neuroscience News</a>).</li>
+  <li>Understanding the internal origins of “The Hum” as low-frequency tinnitus can lead to better diagnostic criteria and potentially new treatment approaches for sufferers of this enigmatic auditory phenomenon (<a href="https://www.sciencedaily.com/releases/2026/07/260719040002.htm">ScienceDaily</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>Although today’s reports do not directly cover AI-driven neuroscience, the proposed “Spectrum Model” of working memory offers intriguing parallels for artificial intelligence development. By conceptualising cognitive processes as a continuous spectrum rather than discrete stages, AI architectures might better emulate human-like awareness and memory encoding, enhancing machine learning systems’ flexibility and context understanding.</p>
+
+<p>Furthermore, the immunotherapy findings remind us of the complexity of biological networks underpinning brain health, which could inspire more sophisticated AI models that mimic multi-site and distributed processing. Such insights highlight the fertile ground where neuroscience findings can inform AI design and vice versa, driving progress in both fields.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Is Working Memory the Subconscious Engine of Consciousness?</h1>
+
+<p class="article-lead">A groundbreaking 'Spectrum Model' posits that consciousness is not merely an on/off state but exists along a fluid gradient driven by working memory. This challenges longstanding theories and opens new avenues for understanding the mind.</p>
+            <div class="article-image">
+                <img src="https://counter.theconversation.com/content/283823/count.gif?distributor=republish-lightbox-advanced" alt="The Conversation" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>The <a href="https://neurosciencenews.com/working-memory-conscious-awareness-31081/">recent study</a> introduces the 'Spectrum Model' of working memory. Researchers analysed classic change-detection experiments and contemporary neurofunctional frameworks to propose that consciousness emerges as a continuum rather than a binary state. By examining how information is subconsciously processed, the study suggests that working memory serves as a dynamic interplay of sensory inputs, long-term memory, and linguistic processing.</p>
+
+<h2>Why This Matters</h2>
+<p>Understanding the nature of consciousness is a pivotal question in neuroscience and philosophy. Traditionally viewed as a binary system, this new model suggests that our experiences may not be entirely conscious or unconscious. This foundational shift could revolutionise how we interpret cognitive processes, impacting clinical and technological applications, including mental health treatments and AI development.</p>
+
+<h2>How It Works</h2>
+<p>The 'Spectrum Model' challenges the traditional "slots" idea of working memory capacity, which posited a fixed ability to store discrete items. Instead, it supports a flexible resource model, where processing capacity adjusts based on the complexity of information. This is evidenced by experiments where simple objects required fewer resources to remember than complex ones. Such insights highlight a grey area where information is processed without crossing into conscious awareness, as illustrated by experiments using sub-threshold stimuli appearing for only milliseconds.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This novel approach reshapes our understanding of memory and consciousness, influencing how we approach mental health diagnostics, cognitive therapy, and AI programming. Future research must explore these gradients' biological underpinnings, how attention modulates this spectrum, and its eventual effect on conscious experience. Questions remain about possible neural mechanisms and how various cognitive functions fit into this spectrum.</p>
+
+<h2>Expert Perspectives</h2>
+<p>While the article supports the hypothesis with experimental data, it acknowledges the ongoing debate. Some experts argue that consciousness might overflow beyond working memory capacity, while others see potential alignment. The study opens a dialogue about integrating unconscious information processing into broader consciousness theories.</p>
+
+<h2>The Bigger Picture</h2>
+<p>The implications for neuroscience suggest a complex, nuanced view of how the brain operates and interacts with consciousness. In AI, understanding these dynamics could lead to models that more accurately mimic human cognition, with implications for <a href="https://neurosciencenews.com/">AI safety</a> and the ethics of machine consciousness. The spectrum model invites further exploration of how memory and consciousness interlink, potentially bridging gaps between scientific theory and everyday experience.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://neurosciencenews.com/working-memory-conscious-awareness-31081/">Neuroscience News</a></p>
+<p><strong>Further Reading:</strong> <a href="https://global.oup.com/academic/product/natural-kinds-and-the-science-of-perception-9780198995050?cc=gb&lang=en&">Natural Kinds and the Science of Perception</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Technik</strong> - the technology<br><em>Die Technik hat sich in den letzten Jahren stark entwickelt. (Technology has developed a lot in recent years.)</em></li><li><strong>das Gedächtnis</strong> - the memory<br><em>Das Gedächtnis spielt eine wichtige Rolle in unserem Leben. (Memory plays an important role in our life.)</em></li><li><strong>die Erkenntnis</strong> - the insight<br><em>Die Erkenntnis dieser Studie ist sehr interessant. (The insight from this study is very interesting.)</em></li><li><strong>der Einfluss</strong> - the influence<br><em>Der Einfluss der Technologie ist sichtbar in vielen Bereichen. (The influence of technology is visible in many areas.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Passiv</h3>
+    <p>Das Passiv wird verwendet, um den Fokus auf die Handlung oder das Ergebnis zu legen, während der Handelnde oft unwichtig oder unbekannt ist. Es wird mit 'werden' und dem Partizip II gebildet. Beispiel: 'Die Studie wurde veröffentlicht.' (The study was published.)</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Skim) - Lies den folgenden Text und beantworte die Fragen.</h3><ol><li>Viele Techniken der KI-Alignierung arbeiten mit einem Modell und einem anderen. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Das Gedächtnis hat einen festen Speicherplatz von mehr als fünf Elementen. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Die Studie schlägt ein neues Modell des Gedächtnisses vor. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Bedeutung von KI in Deutschland</strong></p>
+    <p>Künstliche Intelligenz nimmt in Deutschland einen immer wichtigeren Platz ein, sowohl in der Forschung als auch in der Industrie, und wird von vielen als Schlüsseltechnologie für die Zukunft angesehen.</p>
+    <p><a href="https://www.bmbf.de/de/kuenstliche-intelligenz-4238.html" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Hard</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What are your thoughts on the relationship between technology and memory?</li><li>How does technology influence our daily lives?</li><li>Can you think of a recent example where technology improved your learning?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">9</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">8</div><div class="sudoku-solution-cell">6</div><div class="sudoku-solution-cell">1</div><div class="sudoku-solution-cell">7</div><div class="sudoku-solution-cell">4</div><div class="sudoku-solution-cell">3</div><div class="sudoku-solution-cell">2</div><div class="sudoku-solution-cell">5</div><div class="sudoku-solution-cell">9</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Goethe B1 Lesen Teil 1 tests global reading (gist), not word-for-word understanding. On the real exam you have limited time per text -- getting the gist fast matters more than parsing every word correctly.</p></div><ol><li>richtig</li><li>falsch</li><li>richtig</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

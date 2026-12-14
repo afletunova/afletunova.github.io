@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | August 20, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">◐</span>
+                    <span class="weather-temp">22°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Partly Cloudy</div>
+                <div class="weather-details">26°C / 16°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Thursday, August 20, 2026</span>
+            <span>No. 46</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://neuronewsinternational.com/wp-content/uploads/sites/3/2023/11/IpsiHand-system-featured.jpg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the realm of neuroscience, a breakthrough study published in Stroke: Vascular and Interventional Neurology highlights the efficacy of IpsiHand, a brain-computer interface for improving post-stroke motor function. This presents a significant advancement in rehabilitative medicine, offering hope for stroke patients worldwide. Meanwhile, another compelling study investigates the organised pattern of synaptic loss in schizophrenia, revealing potential starting points for the disorder in the brain’s left frontal region.</p><p>On the AI front, researchers are making strides in the development of AI-designed 'intrabodies' that could revolutionise treatments for neurodegenerative diseases such as Alzheimer's and Parkinson's. This groundbreaking approach highlights the potential of AI in transforming medical interventions. Furthermore, advancements in AI are unravelling the deeper workings of the brain's information hub, showcasing the brain's remarkable ability to adapt and reorganise in response to changing situations.</p><p>Collectively, these stories paint a promising picture of progress at the intersection of technology and biology. As AI continues to bridge gaps in neuroscience, the potential for novel treatments and a deeper understanding of complex disorders grows, heralding a new era of integrated scientific exploration.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Advancing Neural Alignment and Enterprise AI Gain New Momentum Amidst Ongoing Risk Assessments</h1>
+
+<p>Today’s AI landscape highlights significant strides in aligning artificial neural networks with their biological counterparts, marking a breakthrough in bidirectional representational geometry. Researchers have developed innovative techniques that improve the predictability and symmetry of these models, which could accelerate the development of more human-like AI systems.</p> 
+
+<p>Meanwhile, Anthropic’s expansive August 2026 Risk Report sheds critical light on catastrophic AI risks, particularly misalignment scenarios in high-stakes contexts. This focus on safety coincides with industry movements to deepen AI enterprise research, exemplified by VentureBeat’s appointment of its first Lead Analyst dedicated to navigating complex AI deployment challenges. These developments paint a vivid picture of an AI ecosystem balancing innovation with caution.</p>
+
+<h2>Key Developments</h2>
+
+<p>The dominant themes in today’s AI news centre around enhancing AI reliability and enterprise readiness. The study on bidirectional representational alignment reveals how tuning representational geometry can recalibrate AI models to better mimic biological neural processes, promoting safer, more interpretable AI behaviours. Concurrently, Anthropic's detailed risk modelling highlights the paramount importance of managing AI misalignment to avert catastrophic outcomes, emphasizing that not all risks — such as job displacement or misinformation — were covered, underscoring ongoing risk complexity.</p>
+
+<p>Complementing these efforts, the enterprise AI sector is evolving rapidly, with a clear shift from experimentation to production at scale. VentureBeat’s latest hire signals growing demand for specialised analytics to address security, optimisation, and vendor orchestration challenges. Meanwhile, innovation continues with AI-powered tools like Replit’s GPT-5.6 Luna expanding software creation accessibility. Together, these narratives reflect a maturing AI industry increasingly attentive to risk and operational excellence.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Researchers introduce a framework enhancing bidirectional alignment between biological and artificial neural networks, improving symmetry in model predictability by 55% through representational geometry steering. <a href="https://arxiv.org/abs/2608.18244">Read more</a></li>
+  <li>Anthropic’s August 2026 Risk Report details three catastrophic threat models, with an analytical focus on misalignment risks in sensitive applications. <a href="https://www.lesswrong.com/posts/P6gLGnjjzZMPyvJGa/making-sense-of-the-misalignment-risk-model-in-the-anthropic">Read more</a></li>
+  <li>Studies in on-policy self-distillation question if performance gains stem from actual knowledge transfer or recovery of existing model reasoning behaviour, signalling nuanced effects in model training strategies. <a href="https://arxiv.org/abs/2608.18271">Read more</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>New research explores the normative environment surrounding the EU AI Act, focusing on qualified cross-references as a verification method, which could influence AI compliance frameworks. <a href="https://arxiv.org/abs/2608.19194v1">Read more</a></li>
+  <li>No major new AI regulatory initiatives or GDPR updates were reported today, though ongoing governance research reflects persistent interest in normative AI oversight mechanisms.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li>VentureBeat appoints Rob Strechay as its inaugural Lead Analyst for enterprise AI, signalling deeper research into AI deployment challenges and infrastructure optimisation. <a href="https://venturebeat.com/ai/venturebeat-names-rob-strechay-as-its-first-lead-analyst-expanding-its-enterprise-ai-research-push">Read more</a></li>
+  <li>Replit launches Free Mode powered by GPT-5.6 Luna, enabling users to create software without token cost concerns, democratizing AI-assisted programming. <a href="https://openai.com/index/replit">Read more</a></li>
+  <li>New benchmarks like ClosureBench offer robust, machine-verified tests for compositional graph reasoning, revealing weaknesses even in leading AI models regarding reasoning over complex data structures. <a href="https://arxiv.org/abs/2608.18242">Read more</a></li>
+  <li>Innovations in on-policy distillation techniques introduced a batched rollout method (HB-SJD) that cuts training time for visual autoregressive models without sacrificing output quality. <a href="https://arxiv.org/abs/2608.18183">Read more</a></li>
+  <li>China’s AI sector sees a novel circular financing scheme tied to robotics, reflecting shifting investment dynamics and raising parallels with Western AI data monetisation debates. <a href="https://the-decoder.com/china-now-has-its-own-ai-circular-financing-scheme/">Read more</a></li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Bidirectional representational alignment between biological and artificial neural networks</strong> – This pioneering research demonstrates that carefully steering the internal representational structure during training enhances AI’s bidirectional predictivity with neural biology. Such advancements mark critical progress towards AI systems that can better understand and replicate human brain function. <a href="https://arxiv.org/abs/2608.18244">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>Making sense of the misalignment risk model in the Anthropic Risk Report (August 2026)</strong> – Anthropic’s detailed report presents the most formalised threat scenario focused on AI misalignment in high-stakes environments, providing an essential framework for understanding catastrophic risks and helping set priorities for AI safety research and governance. <a href="https://www.lesswrong.com/posts/P6gLGnjjzZMPyvJGa/making-sense-of-the-misalignment-risk-model-in-the-anthropic">Read more</a></p>
+
+<p><strong>VentureBeat names Rob Strechay as its first Lead Analyst, expanding its enterprise AI research push</strong> – VentureBeat’s recruitment of a seasoned analyst with deep technical and operational expertise marks an important commitment to furnishing enterprise AI decision-makers with rigorous, actionable insights in a rapidly evolving market. <a href="https://venturebeat.com/ai/venturebeat-names-rob-strechay-as-its-first-lead-analyst-expanding-its-enterprise-ai-research-push">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news underscores a dual trajectory in AI development: the scientific pursuit of tighter alignment between artificial models and human brain processes, alongside pragmatic efforts to manage risks and scale enterprise applications. The convergence of research on representational geometry with detailed risk frameworks reflects a maturing field increasingly focused on safe, trustworthy AI. This signifies a shift from purely capability-driven innovation towards an era privileging alignment and governance.</p>
+
+<p>Further, enterprise AI is emerging from experimental phases into broad adoption, posing new demands for specialised analysis on security, efficiency, and multi-vendor management. Regulatory and governance discussions continue quietly in the background but remain vital, particularly with the EU AI Act shaping normative environments. Stakeholders should watch for how these research insights translate into practical controls and how enterprise tools evolve to meet operational complexities without compromising ethical standards.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            **Breaking the Neural Code: Bridging Biological and Artificial Minds**
+
+<p class="article-lead">Recent research unveils a promising step toward understanding how biological and artificial neural networks can align more closely. This breakthrough sheds light on the potential for enhancing AI predictivity and deepening our grasp of brain functions.</p>
+
+<h2>The Discovery/Development</h2>
+<p>A team of interdisciplinary researchers has pioneered a method to align the representational architectures of biological and artificial neural networks. By utilising techniques such as cross-correlation analyses and decoding tasks, the researchers aimed to bridge the gap between how natural and synthetic systems process information. Their findings, detailed in the paper titled "Bidirectional Representational Alignment between Biological and Artificial Neural Networks," offer a new paradigm for understanding the shared principles governing both types of systems.</p>
+
+<h2>Why This Matters</h2>
+<p>The alignment of these networks holds profound implications for both neuroscience and artificial intelligence. Understanding the representational similarities and differences can foster more robust and efficient AI systems, capable of more human-like cognition and decision-making processes. On a fundamental level, this research addresses critical questions about how our brains operate compared to AI, offering a lens into both the unique and shared facets of cognitive processes. It also addresses pressing concerns in AI safety and ethics by promoting systems that can better mimic human values and behaviours.</p>
+
+<h2>How It Works</h2>
+<p>The core methodology involved mapping the activation patterns of neurons in response to stimuli between biological brains and artificial networks, such as convolutional neural networks (CNNs). Techniques like representational similarity analysis were used to quantify how these patterns overlap or diverge. This enabled the researchers to evaluate the efficacy of different AI architectures in mimicking biological processes and to identify potential pathways for improvement.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The implications of this research are vast. For AI developers, it suggests pathways to design systems that are not only efficient but also more adaptable to complex, real-world environments. This alignment could lead to AI that better understands and predicts human emotions and intentions, facilitating smoother human-AI interactions. Future research may delve into refining models to capture more nuanced neural dynamics and adapt to changes over time, further narrowing the gap between human and machine intelligence.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Not all experts are in unanimous agreement. Some highlight the inherent complexity of biological brains, cautioning against oversimplified comparisons with artificial constructs. Critics point out that while neural networks can model some aspects of brain function, they still lack the richness and adaptability of biological cognition. Nonetheless, the consensus underscores the research as a meaningful push towards more intelligent and ethically aligned AI systems.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This development fits into broader themes in AI that emphasise safety, accountability, and transparency. By aligning AI with human cognitive frameworks, we progress towards machines that operate harmoniously alongside humans, enhancing societal functionality while also safeguarding against unintended consequences. For neuroscience, it brings us a step closer to decoding the brain's architectural intricacies, potentially unlocking new strategies for treating cognitive disorders.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2608.18244">arXiv</a></p>
+<p><strong>Further Reading:</strong> Readers interested in the technical underpinnings can explore related research on neural alignment methodologies and their implications in cognitive science.</p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience landscape is buzzing with promising advances that bring us closer to understanding and treating complex brain disorders. A landmark study on the IpsiHand brain-computer interface (BCI) therapy for chronic stroke patients confirms its ability to significantly improve motor function through an at-home, non-invasive approach. This NIH-sponsored trial marks a hopeful step forward in stroke rehabilitation, blending cutting-edge technology with patient-accessible treatment.</p>
+
+<p>Meanwhile, insights into schizophrenia reveal a surprisingly organised pattern of synaptic loss dominated on the brain’s left side, highlighting new potential targets for early intervention. Complementing these findings, researchers have uncovered dynamic shifts in the brain’s frontoparietal network as it adapts communication strategies in real time to manage uncertainty and decision-making. These discoveries deepen our understanding of brain plasticity and dysfunction, offering fertile ground for future therapeutic breakthroughs.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>The IpsiHand non-invasive brain-computer interface therapy improves motor function in chronic stroke patients, validating at-home rehabilitation effectiveness (<a href="https://neuronewsinternational.com/newly-published-bci-study-confirms-ipsihands-ability-to-improve-post-stroke-motor-function/">source</a>).</li>
+  <li>Specialised brain scans uncover that schizophrenia leads to widespread synapse loss, particularly in the left hemisphere, following a distinct chemical and wiring pattern (<a href="https://www.sciencedaily.com/releases/2026/08/260820002443.htm">source</a>).</li>
+  <li>The brain’s frontoparietal cortex flexibly reorganises its communication pathways in response to uncertainty, adapting rapidly to support decision-making processes (<a href="https://www.sciencedaily.com/releases/2026/08/260819041224.htm">source</a>).</li>
+  <li>Human brain organoids grown over five years exhibit postnatal features, extending beyond typical prenatal mimicking and offering new models for brain development research (<a href="https://www.thetransmitter.org/organoids/five-year-old-human-brain-organoids-aged-on-schedule/">source</a>).</li>
+  <li>Genes show stronger activation during brain development when moving from the nuclear periphery toward RNA-processing structures, suggesting nuclear location controls gene activity timing (<a href="https://www.thetransmitter.org/spectrum/nuclear-location-helps-control-gene-activity-during-brain-development/">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>AI-designed “intrabodies” offer a new approach to disease-fighting molecules that can function inside human cells, potentially revolutionising treatments for Alzheimer’s, Parkinson’s, Huntington’s, and motor neurone disease (<a href="https://www.sciencedaily.com/releases/2026/08/260819041242.htm">source</a>).</li>
+  <li>Optogenetic studies have identified specific medullary brainstem neurons involved in anxiety-like behaviours, providing new targets for potential anxiety disorder therapies (<a href="https://www.thetransmitter.org/behavior/brainstem-neurons-add-new-element-to-already-complex-anxiety-circuitry/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>The newly published trial demonstrating the IpsiHand BCI’s effectiveness is a prime example of how AI and neuroscience can converge to transform rehabilitation. This non-invasive system interprets neural signals to facilitate motor recovery after stroke, showcasing how brain-computer interfaces can harness neural plasticity through AI-driven feedback and control algorithms. Such developments not only advance patient care but also inspire novel computational models of brain function.</p>
+
+<p>Moreover, AI-designed intrabodies illustrate the powerful synergy between artificial intelligence and neuroscience at a molecular level, where machine learning accelerates the creation of therapeutic agents that can enter cells and target disease pathways directly. As these fields continue to intersect, we can expect AI to increasingly inform neuroscience research and clinical innovation, while brain-inspired algorithms refine AI capabilities in turn.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>IpsiHand BCI: A New Frontier in Stroke Rehabilitation</h1>
+
+<p class="article-lead">A groundbreaking study published in <a href="https://www.ahajournals.org/doi/10.1161/SVIN.126.002345">Stroke: Vascular and Interventional Neurology</a> confirms the IpsiHand system's efficacy in enhancing post-stroke motor function. This non-invasive brain-computer interface (BCI) offers renewed hope for chronic stroke patients.</p>
+            <div class="article-image">
+                <img src="https://neuronewsinternational.com/wp-content/uploads/sites/3/2022/03/NN-2022-Logo@4x.png" alt="NeuroNews" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>The recent BCI-REHAB trial, backed by the US National Institutes of Health, examined IpsiHand's ability to improve motor recovery in individuals with chronic stroke. Conducted by Kandu, the study compared the effects of this at-home therapy against conventional exercises, demonstrating IpsiHand's superior results. Over a 12-week period, patients using the BCI exhibited a significant six-point improvement in upper-extremity Fugl-Meyer (UEFM) scores, surpassing those in the control group.</p>
+
+<h2>Why This Matters</h2>
+<p>Stroke is a leading cause of long-term disability, with limited effective interventions for chronic recovery phases. Traditional therapies often see diminishing returns as recovery plateaus. IpsiHand addresses this crucial gap by leveraging preserved neural pathways, potentially revolutionising post-stroke rehabilitation and offering a tangible means of regaining motor function.</p>
+
+<h2>How It Works</h2>
+<p>IpsiHand combines a non-invasive electroencephalogram (EEG) headset with a wearable device that assists hand motion. The system detects the user's intention to move, triggering real-time hand movements that reinforce neural pathways. This technology capitalises on ipsilateral neural signals—those on the same side of the brain as the affected limb—engaging them in the recovery process without the need for surgical intervention.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The implications of this study are profound. By establishing IpsiHand as an effective home-based intervention, it paves the way for more accessible rehabilitation options that can be integrated into daily life. Future research may explore long-term outcomes and expanded applications, potentially widening the scope of BCIs in neurology. However, questions about the scalability and individual variability in response remain.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Eric Leuthardt, the study's principal investigator, emphasised the trial's significance in proving chronic stroke recovery potential. Meanwhile, Leo Petrossian, CEO of Kandu, highlighted the study as a paradigm shift towards setting new care standards. Their insights underscore the transformative potential of such integrative technologies.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This development fits into a broader trend of leveraging advanced neurotechnologies to push the boundaries of rehabilitation science. It reflects a growing recognition of the brain's plasticity and presents a compelling case for continued investment in BCI research. By successfully restoring function post-stroke, IpsiHand exemplifies AI's potential in augmenting human health and well-being.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://neuronewsinternational.com/newly-published-bci-study-confirms-ipsihands-ability-to-improve-post-stroke-motor-function/">Neuron News International</a></p>
+<p><strong>Further Reading:</strong> <a href="https://www.ahajournals.org/doi/10.1161/SVIN.126.002345">Stroke: Vascular and Interventional Neurology</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Verbesserung</strong> - the improvement<br><em>Die Verbesserung der Motorik ist wichtig. (The improvement of motor function is important.)</em></li><li><strong>das Gehirn</strong> - the brain<br><em>Das Gehirn steuert viele Funktionen. (The brain controls many functions.)</em></li><li><strong>die Studie</strong> - the study<br><em>Die Studie zeigt interessante Ergebnisse. (The study shows interesting results.)</em></li><li><strong>das System</strong> - the system<br><em>Das System hilft den Patienten. (The system helps the patients.)</em></li><li><strong>die Therapie</strong> - the therapy<br><em>Die Therapie ist vielversprechend. (The therapy is promising.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Konditionalsätze</h3>
+    <p>Konditionalsätze sind Sätze, die eine Bedingung beschreiben. Sie werden oft mit 'wenn' eingeleitet. Zum Beispiel: 'Wenn die Therapie erfolgt, verbessert sich die Motorik.' Sie zeigen die Möglichkeit oder Bedingung an. Diese Struktur hilft, hypothetische Situationen auszudrücken.</p>
+  </div><div class="german-exercise german-hoeren">
+      <h3>Hoeren</h3>
+      <p><a href="https://learngerman.dw.com/de/nachrichten/s-46702750" target="_blank">DW Langsam gesprochene Nachrichten &rarr;</a></p>
+      <p>Hören Sie den neuesten Bericht und beantworten Sie die Fragen.</p><ol><li>Was verbessert die IpsiHand-Therapie?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li><li>Wann wurde die Studie veröffentlicht?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li><li>Wer hat die Studie unterstützt?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Rolle der Digitalisierung im Gesundheitswesen</strong></p>
+    <p>Die Digitalisierung hat die Patientenversorgung revolutioniert. Telemedizin und digitale Gesundheitsanwendungen ermöglichen eine schnellere und effizientere Behandlung. Dies ist besonders wichtig in der Rehabilitation nach Schlaganfällen.</p>
+    <p><a href="https://www.digitalhealthnews.eu/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What do you find most interesting about how technology is used in healthcare?</li><li>How do you think developments in brain-computer interfaces will change rehabilitation?</li><li>Reflect on a time when technology helped you personally.</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> In the real Goethe Hoeren exam, most sections play once only (some twice) -- there's no rewinding. Try answering without pausing or replaying, to simulate that pressure.</p></div><ol><li>Die IpsiHand-Therapie verbessert die Motorik.</li><li>Die Studie wurde am 20. August 2026 veröffentlicht.</li><li>Die Studie wurde von den NIH unterstützt.</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

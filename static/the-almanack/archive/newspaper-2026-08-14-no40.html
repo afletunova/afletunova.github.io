@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | August 14, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">☼</span>
+                    <span class="weather-temp">31°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Clear</div>
+                <div class="weather-details">35°C / 25°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Friday, August 14, 2026</span>
+            <span>No. 40</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://the-decoder.com/wp-content/uploads/2026/08/claude_logo-1.png" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In Neuroscience, recent breakthroughs highlight the complex interplay between stress and brain health. A new study reveals a stress hormone's potential role in aiding brain repair following injury, offering fresh insights into psychiatric disorders. Another study reports that women taking estrogen-only hormone therapy have a reduced risk of Alzheimer’s, shedding light on potential dementia interventions.</p><p>Elsewhere, researchers have made a surprising discovery about brain cells, finding them more powerful than previously thought. This could elucidate how our brains manage complex functions such as language and imagination, redefining our understanding of cortical neurons.</p><p>Together, these developments reveal the potential for therapeutic advances and a deeper understanding of the human brain's capacities, with far-reaching implications for mental health and cognitive science.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Advances in AI Alignment and Code Automation Mark Today’s AI Landscape</h1>
+
+<p>Today’s AI news highlights significant progress in the ongoing quest for AI alignment alongside breakthroughs in AI-driven software maintenance. Researchers continue to grapple with foundational challenges around the falsifiability of alignment, proposing frameworks that could pave the way for more rigorous solutions. Meanwhile, practical applications such as Anthropic’s Claude Code demonstrate AI’s growing ability to autonomously maintain and improve complex software systems, signalling a potential shift in how technological upkeep is managed.</p>
+
+<p>The competitive landscape for AI models intensifies with Google’s introduction of Gemini 3.7 Flash, a cost-effective and highly capable coding-oriented AI, undercutting previous versions and rivals. At the same time, innovations in multi-agent coordination and latent communication underpin emerging levels of AI complexity, highlighting continued evolution in both research and deployment domains of artificial intelligence.</p>
+
+<h2>Key Developments</h2>
+
+<p>Today's stories reveal two major threads shaping the AI ecosystem: the theorisation of alignment’s falsifiability and progress in autonomous AI tooling. The alignment discourse is moving toward breaking down what many consider an intractable problem into manageable, empirically testable steps. This conceptual advance is complemented by applied AI achievements like Claude Code’s near half-successful integration of automated coding checks, signalling a bridge from theory to practical impact.</p>
+
+<p>Innovation and competition in model capabilities emerge as a strong theme, with Google aggressively improving its Gemini series, aiming to offer high performance at lower costs. This dynamic pushes benchmarks upward and drives rapid iteration in AI performance, particularly in coding and agent behaviour. Such trends underscore the interconnectedness of safety research, model innovation, and commercial deployment.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/N36uzXxfmtoFLbzbN/is-alignment-even-falsifiable-middle-alignment-an-alignment">Is Alignment Even Falsifiable? Middle Alignment, An Alignment Taxonomy, and Breaking The Problem Down Into Steps</a> – Savannah Harlan explores a pragmatic taxonomy to clarify alignment’s complexity and suggests decomposing the problem into falsifiable steps to catalyse progress.</li>
+  <li><a href="https://arxiv.org/abs/2608.13482v1">Synthetic Persona Pretraining: Alignment from Token Zero</a> – Julian Minder presents novel pretraining methods designed to build alignment foundations from the earliest stages of model training, underscoring a bottom-up approach.</li>
+  <li><a href="https://arxiv.org/abs/2608.13345v1">Rules or Character? Scaling Laws for AI Safety Design</a> – Satoshi Takahashi investigates scaling laws relevant to AI safety, comparing rule-based frameworks against character-driven design principles.</li>
+  <li><a href="https://www.lesswrong.com/posts/jT2GmiFsmG8yK8zTP/what-if-we-enforced-ai-model-safety-at-the-level-of-gpus">What If We Enforced AI Model Safety At the Level Of GPUs?</a> – Mayowa Osibodu proposes a novel enforcement technique focusing on GPU-level compliance to mitigate risks posed by open-weight models lacking comprehensive safety monitoring.</li>
+  <li><a href="https://arxiv.org/abs/2608.12853">Beyond Source: An Empirical Study of Python Bytecode Security Risks</a> – Baihong Chen et al. reveal critical security vulnerabilities related to Python bytecode, highlighting interpreter risks and the need for robust analysis tools.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No notable AI regulatory updates, policy announcements, or governance initiatives were reported today.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/claude-code-now-runs-daily-maintenance-on-anthropics-software-with-a-46-percent-merge-rate/">Claude Code Now Runs Daily Maintenance on Anthropic’s Software with a 46 Percent Merge Rate</a> – Anthropic’s Claude Code AI significantly automates software maintenance tasks, generating 388 pull requests with nearly half accepted, signalling promising automation potential.</li>
+  <li><a href="https://the-decoder.com/gemini-3-7-flash-lands-with-coding-gains-and-undercuts-its-three-week-old-predecessors-price-by-50/">Gemini 3.7 Flash Lands with Coding Gains, Undercuts Predecessor’s Price by 50%</a> – Google releases a new version of its Gemini model that improves coding performance and dramatically reduces cost compared to the prior iteration.</li>
+  <li><a href="https://the-decoder.com/anthropic-brings-claude-cowork-to-its-chrome-extension-adding-skills-and-plugins-to-the-browser/">Anthropic Brings Claude Cowork to Its Chrome Extension, Adding Skills and Plugins to the Browser</a> – The Claude Cowork model integrates into a Chrome side panel, enhancing productivity with browser-based AI skills and plugins.</li>
+  <li><a href="https://openai.com/index/previewing-ultrafast">Previewing Ultrafast Mode: GPT-5.6 Sol at Up to 14X the Speed</a> – OpenAI introduces Ultrafast, an API tier powered by Cerebras for rapid GPT-5.6 Sol output, catering to high-throughput application demands.</li>
+  <li><a href="https://arxiv.org/abs/2608.13317v1">StateBridge: Training-free Hidden-state Alignment for Latent Communication in LLM Multi-Agent Systems</a> – Yanwen Peng et al. develop new methods for alignment in latent space to improve multi-agent communication without additional training.</li>
+  <li><a href="https://simonwillison.net/2026/Aug/13/llm-gemini/">llm-gemini 0.33 Released</a> – A new release of llm-gemini enhances accessibility for developer use, facilitating integration with Gemini models.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Featured Stories</h2>
+
+<p><strong>Is Alignment Even Falsifiable? Middle Alignment, An Alignment Taxonomy, and Breaking The Problem Down Into Steps</strong> – Savannah Harlan’s detailed essay dives into the notoriously difficult issue of AI alignment, questioning its falsifiability and suggesting a pragmatic breakdown into testable components. This work is significant for directing efforts toward systematically solvable portions of alignment, potentially accelerating formal safety solutions. <a href="https://www.lesswrong.com/posts/N36uzXxfmtoFLbzbN/is-alignment-even-falsifiable-middle-alignment-an-alignment">Read more</a></p>
+
+<p><strong>Claude Code Now Runs Daily Maintenance on Anthropic’s Software with a 46 Percent Merge Rate</strong> – This story highlights Anthropic’s successful experiment deploying Claude Code as an autonomous maintenance assistant. Producing 388 pull requests with 46% merged, the AI’s contribution marks an important step towards AI systems that can sustain and improve software infrastructure independently. <a href="https://the-decoder.com/claude-code-now-runs-daily-maintenance-on-anthropics-software-with-a-46-percent-merge-rate/">Read more</a></p>
+
+<p><strong>Gemini 3.7 Flash Lands with Coding Gains and Undercuts Its Predecessor’s Price by 50%</strong> – Google’s release of Gemini 3.7 Flash showcases rapid model iteration with enhanced code generation capabilities at half the price of Gemini 3.6 Flash. Its superior benchmark results against competitors reflect ongoing competitive pressures in AI model deployments. <a href="https://the-decoder.com/gemini-3-7-flash-lands-with-coding-gains-and-undercuts-its-three-week-old-predecessors-price-by-50/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news encapsulates a pivotal moment where fundamental AI alignment research is increasingly informed by pragmatic, incremental methodologies. Theoretical clarity on falsifiability and taxonomy promises to bring structure to a field often criticised for its conceptual opacity. Simultaneously, concrete successes in AI-powered code maintenance hint at practical dividends of advanced AI deployment, potentially revolutionising software engineering workflows.</p>
+
+<p>The sharpening competition among AI model providers, especially Google's rapid Gemini iterations, emphasises the accelerating pace of technological innovation coupled with cost efficiency. This dynamic pushes industry standards higher but also raises urgent questions about maintaining robust safety and oversight in a fast-moving environment. Stakeholders should watch for how these advances impact both AI governance frameworks and the accessibility of powerful tools to a broad range of users.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Claude Code Revolutionises Software Maintenance with AI</h1>
+
+<p class="article-lead">Anthropic is pioneering a new era in software maintenance with Claude Code, an AI system now managing daily software upkeep with a notable 46 percent merge success rate. This development could herald a shift in how companies handle routine tech processes.</p>
+            <div class="article-image">
+                <img src="https://the-decoder.com/wp-content/uploads/2026/08/cherny_app_chat.jpg" alt="Slack-Screenshot zeigt, wie Boris Cherny per natürlichsprachlicher Anweisung die KI-Wartungsroutinen für Crash-Fuzzing, Logik-Bugfixes, Dead-Code-Removal und weitere Aufgaben delegiert. | Bild: Boris Cherny / Anthropic" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Anthropic, an AI research company, has embarked on an innovative experiment using Claude Code, a bespoke AI, to manage the daily maintenance of their software systems. Created by engineer Boris Cherny, Claude Code has been responsible for generating 388 pull requests in just a few weeks. Of these, 180 have been successfully merged following human review, indicating a 46 percent merge rate. This initiative is part of a larger effort to alleviate developers from repetitive tasks, thereby enhancing efficiency and focus on more complex projects.</p>
+
+<h2>Why This Matters</h2>
+<p>The significance of this development lies in its potential to redefine the software maintenance landscape. Traditionally, routine code upkeep can occupy valuable time and resources, hindering innovation. By delegating such tasks to AI, companies can streamline operations, reduce human error, and refocus their development talent on strategic and creative work. This is a step towards integrating intelligent systems into the core of software engineering practices, potentially setting a precedent for future industry standards.</p>
+
+<h2>How It Works</h2>
+<p>Claude Code operates through a series of specialised routines aimed at improving the codebase. These routines include tasks like crash fuzzing, which simulates user interactions to detect and fix app crashes, and a "Dup Unifier" that identifies and merges similar code abstractions. Other routines involve dead-code removal, logic bug fixing, and the enhancement of architectural integrity. The AI engages with the system via a dedicated Slack channel, receiving plain-language instructions for its tasks, showcasing a seamless integration with existing communication tools.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The implications of successful AI-driven maintenance are vast. If refined and widely adopted, this approach could increase productivity and precision in software development. Future directions could involve enhancing the AI's decision-making capabilities, improving the merge rate, and expanding its application beyond maintenance to more strategic development roles. However, questions remain regarding the scalability of this approach and its adaptability across diverse technological ecosystems.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Boris Cherny describes the positive outcomes of Claude Code’s implementation as "early signs of life" for autonomous AI maintenance. While the initial results are promising, the experiment also highlights essential areas for growth. The merge rate, though noteworthy, points to room for improvement, indicating that human oversight remains a critical component of the process when integrating AI.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This initiative fits into the broader theme of AI safety and autonomy, raising questions about trust and reliability in AI systems. As AI systems become more embedded in software development, ensuring robust monitoring and control mechanisms will be crucial in maintaining safety standards. This development is a testament to the collaborative potential between human ingenuity and artificial intelligence, emphasising the importance of responsible AI deployment.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://the-decoder.com/claude-code-now-runs-daily-maintenance-on-anthropics-software-with-a-46-percent-merge-rate/">The Decoder</a></p>
+<p><strong>Further Reading:</strong> <a href="https://www.linkedin.com/feed/update/urn:li:activity:7493781303109038080/">Boris Cherny on LinkedIn</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience advances highlight remarkable progress in understanding brain plasticity, memory, and the brain’s capacity to heal itself. A revisited 2007 study revealed that neurons active during learning are also recruited during memory retrieval, underpinning decades of modern memory research tool development. This foundational insight continues to shape how researchers decode complex memory processes.</p>
+
+<p>Meanwhile, new discoveries about stress hormones show they may not only signal harm but also assist in brain repair by influencing cells that rebuild protective myelin sheaths around nerve fibres. This unexpected role of the stress hormone CRH opens fresh avenues to explore links between early life stress, brain development, and psychiatric disorders. Together with studies on hormone therapy’s protective effects against Alzheimer’s disease, today’s findings offer hope for therapeutic innovations in neurodegeneration and mental health.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Neurons involved in learning are reactivated during memory retrieval, a finding from a landmark 2007 study that drove advances in memory research tools (<a href="https://www.thetransmitter.org/this-paper-changed-my-life/a-technical-breakthrough-for-memory-studies/">source</a>).</li>
+  <li>Myelin-producing precursor cells release the stress hormone CRH near brain injuries, promoting repair by regulating their maturation and myelin rebuilding (<a href="https://www.sciencedaily.com/releases/2026/08/260814011044.htm">source</a>).</li>
+  <li>Early sensory experience reshapes zebrafish retinal cells through plasticity previously thought limited to higher visual circuits, altering behaviour (<a href="https://www.thetransmitter.org/developmental-neuroscience/early-experience-reshapes-zebrafish-retinal-cells-alters-behavior/">source</a>).</li>
+  <li>Human cortical neurons perform complex computations resembling tiny biological computers, illuminating how the brain supports sophisticated functions like language and imagination (<a href="https://www.sciencedaily.com/releases/2026/08/260812015216.htm">source</a>).</li>
+  <li>A protein in appetite-regulating brain cells helps prevent overeating fatty foods, with notable differences in males and females that may explain variable obesity risks (<a href="https://www.sciencedaily.com/releases/2026/08/260813045531.htm">source</a>).</li>
+  <li>Immune cells from the blood invade the ageing human brain as early as middle age and convert into microglia, challenging the idea that the brain is immunologically isolated (<a href="https://www.sciencedaily.com/releases/2026/08/260814011033.htm">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Women using estrogen-only hormone therapy showed a 39% reduced risk of dementia and fewer Alzheimer’s disease markers, such as amyloid plaques and tau tangles, in one of the largest cohort studies to date (<a href="https://www.sciencedaily.com/releases/2026/08/260814011028.htm">source</a>).</li>
+  <li>Insights into CRH’s role in myelin repair offer potential new strategies to enhance brain regeneration after injury and address neurodevelopmental and psychiatric disorders linked to early life stress (<a href="https://www.sciencedaily.com/releases/2026/08/260814011044.htm">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>While no direct AI-neuroscience studies emerged today, the discovery that single human brain cells function as complex biological computers invites exciting parallels with artificial intelligence architectures. Understanding this cellular computational sophistication could inspire more powerful, efficient AI models that mimic the brain’s layered and nuanced information processing.</p>
+
+<p>Moreover, the uncovering of brain immune cell integration reshapes our view of brain-body communication, potentially informing AI systems designed to integrate multi-system data dynamically and robustly. These findings emphasise that deciphering the brain’s inner workings remains a key frontier for both neuroscience and AI innovation.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Unraveling the Brain's Role in Our Love for Fatty Foods</h1>
+
+<p class="article-lead">A recent discovery by researchers at Osaka Metropolitan University has revealed a novel brain mechanism that may explain our irresistible cravings for fatty foods and unveils significant differences in obesity responses between males and females.</p>
+            <div class="article-image">
+                <img src="https://www.sciencedaily.com/images/1920/woman-eating-cake-refrigerator.webp" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery</h2>
+<p>In a groundbreaking study led by Professor Shigenobu Matsumura, researchers pinpointed a mitochondrial fusion protein, known as optic atrophy 1 (OPA1), within hypothalamic MC4R neurons. This protein is implicated in managing energy metabolism in the brain. By experimentally removing OPA1 from these neurons in mice, the team observed a marked increase in food intake and weight gain, especially when high-fat diets were available. Interestingly, these effects varied substantially between male and female mice, suggesting sex-specific responses in appetite regulation.</p>
+
+<h2>Why This Matters</h2>
+<p>Obesity remains a global health crisis, elevating the risk of diseases such as diabetes and cardiovascular conditions. Understanding the neurological bases of overeating, particularly concerning the allure of fatty foods, could pave the way for more effective, personalised obesity treatments. Notably, identifying sex differences in dietary responses can elucidate why weight-loss drugs may work differently across genders, a vexing issue in medical treatment plans.</p>
+
+<h2>How It Works</h2>
+<p>The study utilised a controlled experimental approach where researchers compared normal mice to genetically modified mice lacking the OPA1 protein in certain brain cells. Both groups had unrestricted access to soybean oil, a common dietary fat. In males, the presence of soybean oil triggered an increase in OPA1 expression, a response not observed in females. This protein's absence resulted in unregulated dietary fat consumption and subsequent obesity — effects more pronounced in females. The experiment brings to the forefront the vital role of OPA1 in mitigating excess food intake through energy balance regulations in the brain.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This research suggests potential pathways for developing new obesity treatment methodologies that are sex-specific, considering the varying responses to drugs like setmelanotide, an MC4R agonist. While successful in reducing appetite in males, its efficacy was diminished in OPA1-deficient females. By delving deeper into the role of neuronal proteins in dietary habits, future research can explore innovative drugs and other therapeutic strategies that target these brain mechanisms.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Professor Matsumura noted, "Our findings provide key insights into the mechanisms underlying obesity from the perspective of neuronal energy metabolism." Such insights highlight the potential of personalised medicine approaches that consider sex-specific differences in protein response and obesity susceptibility, which could revolutionise weight management practices.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This discovery sits at the intersection of neuroscience and personalised healthcare, offering a nuanced understanding of how brain chemistry influences dietary behaviour. By aligning these findings with broader research into neurotransmitters and neural pathways involved in appetite regulation, this study advances our grasp of neurobiology's role in common health issues like obesity. As our comprehension deepens, the potential for AI and data-driven approaches to personalise dietary recommendations and interventions continues to expand.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/08/260813045531.htm">ScienceDaily</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1096/fj.202600452R">The FASEB Journal</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Software</strong> - the software<br><em>Die Software von Anthropic wird täglich gewartet. (The software from Anthropic is maintained daily.)</em></li><li><strong>der Entwickler</strong> - the developer<br><em>Der Entwickler testet das neue Programm. (The developer tests the new program.)</em></li><li><strong>die Aufforderung</strong> - the request<br><em>Die Aufforderung zur Zusammenarbeit kam schnell. (The request for collaboration came quickly.)</em></li><li><strong>das Ergebnis</strong> - the result<br><em>Das Ergebnis der Tests war positiv. (The result of the tests was positive.)</em></li><li><strong>die Entdeckung</strong> - the discovery<br><em>Die Entdeckung im Gehirn erklärt das Überessen. (The discovery in the brain explains overeating.)</em></li></ul></div><div class="german-exercise german-schreiben">
+      <h3>Schreiben - Forumsbeitrag (40-60 Wörter)</h3>
+      <p>Schreibe einen kurzen Beitrag über die Bedeutung von KI in der Softwareentwicklung, basierend auf dem Artikel über Claude Code.</p>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Rolle von Künstlicher Intelligenz in Deutschland</strong></p>
+    <p>In Deutschland wächst die Nutzung von Künstlicher Intelligenz in verschiedenen Bereichen wie Gesundheit, Automobilindustrie und Softwareentwicklung. Unternehmen investieren in KI, um ihre Effizienz zu steigern und innovative Lösungen zu entwickeln.</p>
+    <p><a href="https://deutschland.de/de/topic/wirtschaft/kuenstliche-intelligenz-in-deutschland" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Hard</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What do you think about the use of AI in daily tasks?</li><li>How does technology affect your daily life?</li><li>Reflect on the potential advantages and disadvantages of automation.</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Graders score three things roughly equally: content (did you address every point in the prompt), communicative design (right register/tone for the format), and language range/accuracy. Missing the word count or using the wrong register (too formal for a friend, too casual for a formal letter) costs real points even when the German itself is correct.</p></div><p><strong>Modellantwort:</strong> Künstliche Intelligenz wie Claude Code spielt eine wichtige Rolle in der Softwareentwicklung. Sie unterstützt Entwickler, indem sie Wartungsarbeiten übernimmt und das Ergebnis der Tests verbessert. Dies ermöglicht es den Entwicklern, sich auf wichtigere Aufgaben zu konzentrieren.</p></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

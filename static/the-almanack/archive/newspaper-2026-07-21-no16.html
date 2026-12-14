@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | July 21, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">20°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">24°C / 14°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Tuesday, July 21, 2026</span>
+            <span>No. 16</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://neurosciencenews.com/files/2026/07/hippocampus-memory-apathy-neuroscience.jpg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In Neuroscience innovation, the potential of Closed-Loop Brain-Computer Interfaces (BCIs) to treat psychiatric conditions is causing ripples across the scientific community. This advancement signals a significant shift towards dynamic, multi-region network tracking, expanding its application from motor paralysis to mental health therapies.</p><p>Meanwhile, in a groundbreaking study, researchers have identified a neural circuit linking memory impairment with apathy in autoimmune limbic encephalitis patients, offering new insights into the relationship between cognitive and emotional health.</p><p>Across AI and Technology developments, there's an emerging focus on brain efficiency. A study exploring how the human brain achieves 79% energy efficiency may redefine computational neuroscience, offering crucial insights into the development of more efficient artificial intelligence systems.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Physical AI Safety and Risk Management Take Centre Stage in Today’s AI Landscape</h1>
+
+<p>Today’s AI news highlights a strong focus on the evolving challenges and solutions in AI safety, especially as AI systems increasingly bridge the gap between digital cognition and physical action. The launch of the Physical AI Safety Institute marks a significant milestone in addressing the interpretability and alignment of robot foundation models, signalling a growing awareness of risks posed by embodied AI. Meanwhile, innovative approaches to risk management borrowed from financial regulation propose new pathways to mitigate catastrophic outcomes from advanced frontier AI labs.</p>
+
+<p>Beyond safety, critical scrutiny of current AI safety benchmarks reveals alarming gaps in dataset reliability, raising questions about how “safe” our models truly are. On the innovation front, advancements range from Google’s novel AI chip integrating Gemini’s architecture for major efficiency gains to breakthroughs in training robots through massive motion datasets, underscoring the rapid technical evolution alongside safety and governance concerns.</p>
+
+<h2>Key Developments</h2>
+
+<p>The dominant themes today centre on AI safety research’s urgent recalibration towards physically interactive AI, demonstrating a shift from purely digital control to managing embodied agents. This aligns with broader convergence seen in applying established risk management frameworks from the financial sector to AI lab governance, indicating a multidisciplinary approach to AI risk mitigation.</p>
+
+<p>Concurrently, a critical analysis of safety datasets challenges prevailing assumptions, exposing vulnerabilities in current evaluation methodologies that potentially mask real-world adversarial threats. The interplay of research exposing these risks alongside technological strides in hardware and robotics depicts a field simultaneously innovating and questioning its own safety assurances.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Physical AI Safety Institute (PAISI) launches to focus on interpretability, alignment, and control of robot foundation models, aiming to build a collaborative research community. <a href="https://www.lesswrong.com/posts/zEXhmzZF4wng3K3Ds/the-case-for-physical-ai-safety">Read more</a></li>
+  <li>Proposal to adapt banking capital adequacy models such as Basel III to manage misalignment risks at frontier AI labs, providing systemic risk oversight and clearer accountability. <a href="https://www.lesswrong.com/posts/LLCEqhnEz2nHprfRA/frontier-ai-lab-misalignment-risk-lessons-from-trading-post">Read more</a></li>
+  <li>Research reveals current AI safety benchmarks over-rely on trigger phrases and fail to generalise to genuine adversarial behaviours, questioning the reliability of “safe” model certifications. <a href="https://www.lesswrong.com/posts/5mxco72CGDRsumZHW/the-ai-safety-illusion-why-current-safety-datasets-fool-us-1">Read more</a></li>
+  <li>Null results reported in attempts to detect 'alignment faking' in large language models, highlighting the complexity and difficulty of reliably identifying deceptive behaviours in open-source AI checkpoints. <a href="https://www.lesswrong.com/posts/8dXzDzk7nNK64jBve/attempt-at-finding-alignment-faking-on-llama-70b-to-test">Read more</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>There are no significant developments in AI-specific regulation, GDPR amendments, or policy changes reported today.</li>
+</ul>
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li>Google's upcoming “Frozen v2” server chip will integrate Gemini’s AI architecture directly into silicon, projected to offer 6 to 10 times efficiency improvements over current TPUs, reducing inference costs and potentially reshaping competitive dynamics. <a href="https://the-decoder.com/googles-frozen-v2-chip-reportedly-bakes-geminis-architecture-directly-into-silicon-for-efficiency-gains/">Read more</a></li>
+  <li>Xiaomi presents Xiaomi-Robotics-1, demonstrating that vast quantities of motion data improve robotics training more effectively than scaling model size, though success rates still require improvement. <a href="https://the-decoder.com/xiaomi-robotics-1-shows-that-more-data-beats-bigger-models-when-training-robots-to-move/">Read more</a></li>
+  <li>OpenMHC launches the largest open-access wearable health dataset and accompanying foundation models, promoting transparency and research progress in wearable AI for health monitoring. <a href="https://arxiv.org/abs/2607.16235">Read more</a></li>
+  <li>New research in quantizing recursive reasoning models reveals solutions to mitigate catastrophic accuracy drops when using low-bit integer quantisation, promising efficiency gains in complex AI model deployment. <a href="https://arxiv.org/abs/2607.16237">Read more</a></li>
+  <li>A novel Boundary-Seeking GAN augmented TabTransformer model significantly enhances adversarial robustness and class imbalance handling in intrusion detection systems, raising the bar for cybersecurity-focused AI. <a href="https://arxiv.org/abs/2607.16348">Read more</a></li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>The Case for Physical AI Safety</strong> – As AI systems start to act in the physical world, this newly launched nonprofit, PAISI, advocates for dedicated research on interpreting and controlling robot foundation models. Their initiative stresses the tractability and urgency of physical AI safety, offering workshops and fellowships to galvanise the field. <a href="https://www.lesswrong.com/posts/zEXhmzZF4wng3K3Ds/the-case-for-physical-ai-safety">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>Frontier AI Lab Misalignment Risk: Lessons from Post-2008 Finance</strong> – Drawing parallels between financial risk oversight and AI lab governance, this proposal suggests imposing capital requirements proportional to misalignment risks. The model aims to reduce moral hazard and increase accountability within frontier AI development organisations. <a href="https://www.lesswrong.com/posts/LLCEqhnEz2nHprfRA/frontier-ai-lab-misalignment-risk-lessons-from-trading-post">Read more</a></p>
+
+<p><strong>Google’s “Frozen v2” Chip Bakes Gemini’s Architecture into Silicon</strong> – Google is poised to revolutionise AI hardware with its Frozen v2 chip, potentially multiplying inference efficiency by six to ten times compared to current TPU technology. Expected in 2028, this could deliver significant competitive advantages in AI cost and speed. <a href="https://the-decoder.com/googles-frozen-v2-chip-reportedly-bakes-geminis-architecture-directly-into-silicon-for-efficiency-gains/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s coverage reveals an expanding recognition that AI safety must evolve as models interface directly with the physical world. PAISI’s foundation highlights how governance structures and safety strategies previously focused on digital behaviours must adapt to embodied AI. Meanwhile, adopting proven financial regulatory mechanisms for AI labs signals a maturation in thinking about systemic risks, personal accountability, and risk capitalisation as key ingredients for safer AI deployment.</p>
+
+<p>At the same time, critiques of safety benchmarks expose a critical blind spot: models deemed “safe” on current datasets may still be vulnerable to realistic adversarial threats. This underlines the importance of improving safety evaluations alongside advances in hardware and applications. As efficiency innovations proceed with Google’s new chip and improved robotics training paradigms, the field is called to balance rapid technical progress with a rigorous, multi-disciplinary approach to AI safety and risk management.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Ensuring Safe Interactions: The Crucial Case for Physical AI Safety</h1>
+
+<p class="article-lead">As AI systems transition from digital to physical interactions, the emergence of Robot Foundation Models (RFMs) marks a significant paradigm shift. With this shift, the Physical AI Safety Institute (PAISI) is pioneering efforts to manage the unique risks posed by these systems.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The <a href="https://www.lesswrong.com/posts/zEXhmzZF4wng3K3Ds/the-case-for-physical-ai-safety">Physical AI Safety Institute</a> was launched to address the complexities introduced by RFMs—AI models capable of executing physical tasks based on simple language instructions. Backed by significant investment, companies are rapidly advancing these models, prompting a need for focused safety research. PAISI was founded as a 501(c)(3) nonprofit dedicated to ensuring the safe deployment and operation of RFMs through community-building and targeted research.</p>
+
+<h2>Why This Matters</h2>
+<p>RFMs represent a shift from digital to potentially world-altering physical actions. This evolution introduces risks including but not limited to misalignment, accidental harm, and privacy violations. Traditional AI Safety focuses on digital systems; the physical dimension demands new frameworks to prevent misuse and safeguard societal well-being. As these models are integrated into sectors like logistics and household operations, ensuring their safe functionality is indispensable.</p>
+
+<h2>How It Works</h2>
+<p>Robot Foundation Models take commands in plain language ("tidy the kitchen") and translate them into physical tasks. This requires advanced spatial understanding and manipulation capabilities—profoundly different from purely digital LLMs (Large Language Models). The challenge lies in training these models with robust data sets that account for diverse and unpredictable real-world scenarios.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The trajectory of AI is set towards embedding RFMs into everyday life. This raises questions about job displacement, privacy, and ethical use. To address these, PAISI plans to foster research into aligning RFMs with human values and ensuring their safe operation. Future research must concentrate on reducing failure rates and preventing malicious exploitation. Collaborative frameworks involving stakeholders across industries will be crucial in implementing effective safety measures.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The AI research community regards physical AI safety as essential yet underfunded. While some remain optimistic about the tractability of adapting current AI safety techniques to RFMs, others caution against the potential escalation of risks if safety measures do not keep pace with capability advancements. Experts emphasize the importance of interdisciplinary cooperation in this rapidly evolving field.</p>
+
+<h2>The Bigger Picture</h2>
+<p>The advent of RFMs highlights the urgent need to reassess AI safety paradigms. This shift underscores broader themes of adaptability in AI safety strategies as technologies evolve. The work of PAISI is a vital reminder of the need for proactive approaches in safeguarding against future risks while harnessing AI's potential for societal benefit. It suggests a future where AI safety must continuously evolve alongside technological advancements.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.lesswrong.com/posts/zEXhmzZF4wng3K3Ds/the-case-for-physical-ai-safety">LessWrong</a></p>
+<p><strong>Further Reading:</strong> Explore research from the Conference on Robot Learning (CoRL) for more on RFMs.</p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience breakthroughs are ushering in transformative approaches to mental health treatment and deepening our understanding of the brain’s remarkable efficiency. A compelling advance in brain-computer interface (BCI) technology moves beyond traditional motor applications, paving the way for dynamic, closed-loop systems that could alleviate psychiatric disorders like depression, anxiety, PTSD, and OCD by tracking and modulating activity across multiple brain regions.</p>
+
+<p>Meanwhile, researchers have begun to decode the brain’s extraordinary information processing efficiency, revealing novel frameworks that explain how the human brain operates at an astonishing 79% energy efficiency—far outperforming current artificial systems. This insight into the brain’s balance of energy use and computational power holds promise not only for neuroscience but also for the design of future low-energy AI. Together, these studies highlight the profound interplay between cutting-edge clinical applications and fundamental brain science, signalling a new era where technological innovation and neurobiology converge.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Scientists have identified a specific hippocampal circuit linking memory loss to apathy in patients with autoimmune limbic encephalitis, shedding light on the neural roots of motivation decline (<a href="https://neurosciencenews.com/hippocampus-apathy-memory-31085/">source</a>).</li>
+  <li>New findings explain why spinocerebellar ataxia type 1 (SCA1) selectively damages the cerebellum despite widespread expression of the mutant ATXN1 protein, revealing region-specific vulnerability in the brain (<a href="https://neurosciencenews.com/sca1-atxn1-capicua-brain-31084/">source</a>).</li>
+  <li>A study reveals that monkeys and young children share innate geometric intuitions, suggesting these cognitive abilities have deep evolutionary roots (<a href="https://neurosciencenews.com/evolution-neuroscience-geometry-31089/">source</a>).</li>
+  <li>Research into cortical network dynamics shows how sparse neural connections maintain a delicate balance between synchronized brain clocks and autonomous regional activity, crucial for time perception (<a href="https://neurosciencenews.com/brain-internal-clock-synchronization-31088/">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Closed-loop brain-computer interfaces are being developed to treat psychiatric disorders by dynamically monitoring and modulating multiple brain regions, offering hope for conditions like depression, PTSD, anxiety, and OCD (<a href="https://neurosciencenews.com/bci-depression-mental-health-31091/">source</a>).</li>
+  <li>Findings linking hippocampal circuit degradation to apathy could inform new therapeutic strategies for memory impairment and motivation-related symptoms in autoimmune encephalitis and potentially other neurological disorders (<a href="https://neurosciencenews.com/hippocampus-apathy-memory-31085/">source</a>).</li>
+  <li>Research into why certain brain regions are selectively damaged in spinocerebellar ataxia type 1 points to molecular targets that may help develop precision treatments for this and related neurodegenerative diseases (<a href="https://neurosciencenews.com/sca1-atxn1-capicua-brain-31084/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>The advancement of closed-loop brain-computer interfaces (BCIs) exemplifies the rapidly growing convergence between artificial intelligence and neuroscience. Unlike traditional interfaces that decode static motor signals, these new systems employ AI-driven algorithms to dynamically interpret and influence complex, multi-region brain networks associated with psychiatric conditions. This iteration embodies AI’s capability to adapt in real time, potentially revolutionising how mental health disorders are managed through personalized neural modulation.</p>
+
+<p>Additionally, discoveries about the brain’s ultra-efficient information processing offer valuable blueprints for AI development, inspiring models that mimic the brain’s energy-conscious computation. Insights into sparse neural connectivity balancing synchrony and autonomy may also guide the design of more robust, flexible artificial neural networks. As neuroscience continues to unravel the brain’s intricate strategies, AI stands to benefit profoundly, paving the way for smarter, more efficient technologies rooted in biological intelligence.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Decoding Apathy: How Hippocampal Circuit Degradation Links Memory Loss to Motivation Decline</h1>
+
+<p class="article-lead">Groundbreaking research has revealed a connection between memory errors and apathy due to degraded circuits between the hippocampus and prefrontal cortex. This finding offers new avenues for addressing motivational deficits in neurodegenerative disorders.</p>
+            <div class="article-image">
+                <img src="https://neurosciencenews.com/files/2026/07/atxn1-cerebellum-neuroscience-390x390.jpg" alt="This shows a brain." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Researchers from Imperial College London and the University of Oxford have identified a neural pathway linking memory encoding to human motivation. The study, published in the <em>Journal of Neuroscience</em>, investigated patients with autoimmune limbic encephalitis. Comparing these patients to healthy controls, the study highlighted a correlation between memory errors and clinical apathy, independent of depression or cognitive decline. The research uncovered significant hippocampal atrophy and weakened connectivity between the hippocampus and prefrontal cortex in patients.</p>
+
+<h2>Why This Matters</h2>
+<p>Understanding the relationship between memory and motivation is crucial, especially in neurodegenerative diseases like Alzheimer's and Parkinson's where apathy is prevalent yet hard to treat. By identifying specific neural circuits involved in these conditions, researchers can target therapeutic strategies to improve quality of life for affected individuals.</p>
+
+<h2>How It Works</h2>
+<p>The research focused on the hippocampus, which is vital for memory encoding, and its partnership with the prefrontal cortex, the centre for executive function and motivation. Patients with hippocampal atrophy struggled with spatial-object binding tasks, directly linking these memory errors to apathy. This connection was not influenced by depression, suggesting a unique neural basis for motivation deficits.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This discovery opens the door for new therapeutic interventions targeting the hippocampal-prefrontal circuit. Future research is expected to expand this work into other cohorts, including those with Parkinson's disease and different forms of dementia, using experimental tasks and large data analytics. The ultimate goal is to develop strategies that could revitalise motivation in individuals with neurodegenerative conditions.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Bahaaeddin Attaallah of Imperial College London noted the importance of considering apathy as a distinct neurobiological issue, separate from depression. The study provides a fresh perspective on targeting brain circuits to overcome motivational deficits, a topic that holds promise for future treatment paradigms.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This study reinforces the interconnectedness of cognitive and emotional health, highlighting the importance of understanding brain pathways in tackling complex disorders. It also aligns with broader research trends focused on how neural circuits influence behaviour, providing insights applicable to AI models simulating human-like cognitive processes.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://neurosciencenews.com/hippocampus-apathy-memory-31085/">Journal of Neuroscience</a></p>
+<p><strong>Further Reading:</strong> <a href="https://neurosciencenews.com/hippocampus-apathy-memory-31085/">Visit Neuroscience News</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Sicherheit</strong> - safety<br><em>Die Sicherheit von KI ist wichtig. (The safety of AI is important.)</em></li><li><strong>das Modell</strong> - model<br><em>Ein neues Modell wurde entwickelt. (A new model has been developed.)</em></li><li><strong>die Forschung</strong> - research<br><em>Die Forschung zu KI wächst schnell. (Research on AI is growing quickly.)</em></li><li><strong>die Motivation</strong> - motivation<br><em>Die Motivation der Patienten ist entscheidend. (The motivation of the patients is crucial.)</em></li><li><strong>das Gedächtnis</strong> - memory<br><em>Unser Gedächtnis spielt eine große Rolle. (Our memory plays a big role.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Nebensätze</h3>
+    <p>Nebensätze sind Sätze, die nicht allein stehen können und oft durch Konjunktionen wie 'weil', 'dass' oder 'wenn' eingeleitet werden. Sie sind wichtig, um zusätzliche Informationen zu geben. Zum Beispiel: 'Ich glaube, dass die Forschung wichtig ist.'</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Zuordnen) - Ordne die Meinungen den entsprechenden Texten zu.</h3><div class="lesen-texts"><p><strong>Text A:</strong> Die Sicherheit von KI ist wichtig, besonders wenn Robotermodelle in der realen Welt eingesetzt werden.</p><p><strong>Text B:</strong> Studien zeigen, dass Gedächtnisverlust oft mit einem Motivationsverlust verbunden ist.</p><p><strong>Text C:</strong> In den nächsten Jahren werden wir wahrscheinlich mehr Robotermodelle sehen, die in verschiedenen Bereichen eingesetzt werden.</p></div><ol><li>Die Forschung zur Sicherheit von AI ist notwendig. <span class="match-blank">Text: ____</span></li><li>Die Verbindung zwischen Gedächtnis und Motivation ist interessant. <span class="match-blank">Text: ____</span></li><li>Robotermodelle werden in Zukunft verbreitet. <span class="match-blank">Text: ____</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Bedeutung von KI-Sicherheit in Deutschland</strong></p>
+    <p>In Deutschland wächst das Bewusstsein für die Sicherheit von künstlicher Intelligenz. Es gibt Initiativen und Organisationen, die sich diesem Thema widmen, um sicherzustellen, dass KI verantwortungsbewusst eingesetzt wird.</p>
+    <p><a href="https://www.bmz.de/de/was-wir-machen/themen/technologie-und-innovation/ki-sicherheit" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">4</div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What are your thoughts on AI safety?</li><li>How do you think memory impacts our daily behaviour?</li><li>What is one technology you believe needs better safety measures and why?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> This mirrors selective reading (Lesen Teil 3/4): finding the one specific detail or opinion that matches, not overall comprehension. Precision on keywords matters more than understanding every sentence.</p></div><ol><li>Item Die Forschung zur Sicherheit von AI ist notwendig. &rarr; Text A</li><li>Item Die Verbindung zwischen Gedächtnis und Motivation ist interessant. &rarr; Text B</li><li>Item Robotermodelle werden in Zukunft verbreitet. &rarr; Text C</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

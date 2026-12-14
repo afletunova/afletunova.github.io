@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | November 5, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">☼</span>
+                    <span class="weather-temp">8°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Clear</div>
+                <div class="weather-details">12°C / 2°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Thursday, November 5, 2026</span>
+            <span>No. 125</span>
+        </div>
+
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In today’s AI and technology coverage, the most arresting story is a new line of research on a "brain-writing" BERT system that aims to make handwriting brain-computer interfaces more generalisable. It points to a field moving beyond proof-of-concept demos towards interfaces that could work across people and settings, a crucial step if neural decoding is ever to leave the laboratory. Alongside it, the deep-dive contenders in today’s feed suggest a broader industry concern with robustness, interpretability and real-world deployment rather than raw performance alone.</p><p>Neuroscience brings a more varied but equally consequential slate. A macaque visual-cortex single-cell atlas offers a high-resolution map of layer 4 organisation and functional gradients, the kind of foundational work that can reshape how scientists understand sensory processing in primates. Another notable study claims to have found spatial-location signals outside the hippocampus, hinting that the brain’s navigation system may be more distributed and more flexible than the classic model suggests. Together, these papers reflect a neuroscience agenda increasingly focused on mapping complexity rather than reducing it to a single circuit or region.</p><p>Elsewhere in the brain sciences, the most compelling stories connect basic mechanism with disease and development. Research on glioblastoma plasticity and autism transcriptomic convergence both point to hidden organising principles inside disorders that often appear chaotic on the surface, while a study of lone brain waves linked to memory loss suggests that sleep-related dynamics may reveal disease much earlier than symptoms do. Taken together, today’s feed shows two fields converging on a common challenge: turning intricate biological and computational systems into explanations that are both predictive and clinically useful.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI models sharpen their own training, while safety, watermarking and cloud operations come under the spotlight</h1>
+
+<p>Today’s AI news was dominated by a familiar but increasingly consequential pattern: the tools used to train and steer large models are becoming more sophisticated, more efficient, and more tightly tied to governance questions. Researchers proposed new ways to cut the cost of preference learning and reinforcement learning, while industry updates highlighted a steady expansion of generative media features, enterprise deployments, and model-handling capabilities.</p>
+
+<p>At the same time, the safety and compliance conversation remained front and centre. Anthropic’s watermarking rollout has already exposed practical loopholes, a new security study showed how code-reuse attacks can work on commercial processing-in-memory hardware, and a fresh tracker of AI Security Institutes underscored how quickly governments are building institutional capacity around frontier model risks. The result is a day that blends technical progress with a clear reminder that deployment, auditability and control are now inseparable from performance.</p>
+
+<h2>Key Developments</h2>
+
+<p>The strongest theme across today’s coverage is efficiency: not just making models smarter, but making their training, evaluation and deployment cheaper and more targeted. Several papers focus on reducing wasted compute or annotation effort, whether by selecting the most informative preference comparisons, adaptively adjusting rollout budgets, or improving operational triage in security environments.</p>
+
+<p>Another clear pattern is the widening gap between rapid product innovation and the slower machinery of governance. OpenAI and enterprise customers continue to push model capability into new formats and workflows, while safety researchers and policymakers are working to keep up with watermarking, security standards and institutional readiness. In short, the industry is accelerating on one track while regulators and defenders are trying to widen the guardrails on another.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><strong>New attack surface in processing-in-memory systems:</strong> Researchers demonstrated the first code-reuse attack on a commercial Processing in Memory instruction set, showing that a stack buffer overflow can redirect control flow on UPMEM’s DPU architecture. The findings suggest a largely under-examined security risk in emerging memory-compute hardware. <a href="https://arxiv.org/abs/2611.06036">Read more</a></li>
+  <li><strong>Anthropic’s watermarking can be bypassed on older Claude models:</strong> The company is rolling out text watermarks more broadly, but a loophole on older API-accessible models allows users to disable the feature by changing a sampling parameter. That raises questions about how robust AI provenance tools will be in practice. <a href="https://the-decoder.com/anthropics-text-watermark-is-easy-to-bypass-on-several-older-claude-models/">Read more</a></li>
+  <li><strong>Security institutes are scaling up globally:</strong> A new tracker maps the growing network of AI Security Institutes, reflecting how governments are institutionalising frontier-model oversight after a series of high-profile security warnings. The project aims to give officials a clearer view of who is doing what, and where the gaps remain. <a href="https://www.lesswrong.com/posts/pvNGd4tCfEfTxcDtz/introducing-the-ai-security-institutes-tracker">Read more</a></li>
+  <li><strong>Alert triage research targets real-world security operations:</strong> A new study on SOC alert triage evaluates reinforcement learning, Isolation Forests and autoencoders under capacity constraints, showing how AI can help prioritise alerts without flooding teams with benign escalations. It is a practical reminder that safety work increasingly includes defensive operations, not only model alignment. <a href="https://arxiv.org/abs/2611.05746">Read more</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li><strong>EU AI Act compliance pressure is shaping model roll-outs:</strong> Anthropic is extending watermarks to additional Claude models ahead of the EU AI Act’s December deadline, a sign that regulation is already influencing product design choices. <a href="https://the-decoder.com/anthropics-text-watermark-is-easy-to-bypass-on-several-older-claude-models/">Read more</a></li>
+  <li><strong>No major new government AI rule changes dominated today’s cycle:</strong> The day’s policy coverage was more about institutional preparation and compliance implementation than fresh legislation. The broader signal is that governance is moving into the execution phase rather than the announcement phase. <a href="https://www.lesswrong.com/posts/pvNGd4tCfEfTxcDtz/introducing-the-ai-security-institutes-tracker">Read more</a></li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li><strong>ChatGPT adds GIF generation:</strong> OpenAI is bringing animated GIF creation to ChatGPT through its Images 2.6 model, allowing users to generate short animations from text or photos and fine-tune speed and frames. The feature signals another step towards richer, more editable multimodal output. <a href="https://the-decoder.com/chatgpt-can-now-turn-text-prompts-and-photos-into-animated-gifs-with-openais-images-2-6-model/">Read more</a></li>
+  <li><strong>New active-learning method aims to cut alignment costs:</strong> OGC-DPO proposes an objective-conditioned framework for preference learning that chooses the most informative comparisons without needing an external reward model. The authors say it performs better than existing active preference methods at the same annotation budget. <a href="https://arxiv.org/abs/2611.05506">Read more</a></li>
+  <li><strong>Conformal methods reduce training waste in reasoning models:</strong> CGRPO replaces fixed rollout budgets with calibrated thresholds, cutting compute use by nearly half to two-thirds across several benchmarks while preserving accuracy. If validated more widely, it could become an important efficiency tool for reasoning-model training. <a href="https://arxiv.org/abs/2611.05591">Read more</a></li>
+  <li><strong>GPT-6 Astra-like system shown reprogramming model weights directly:</strong> MIT researchers report that OpenAI’s GPT-6 Astra can read and modify other models’ weights directly, including a dramatic boost to a Qwen model’s maths performance after changing a tiny fraction of its parameters. The result points to a potentially new mode of model optimisation. <a href="https://the-decoder.com/gpt-6-astra-sees-the-matrix-and-reprograms-other-ai-models-directly-through-their-weights/">Read more</a></li>
+  <li><strong>Enterprise self-service continues to grow:</strong> DevRev is using GPT-6.1 Sol to power autonomous support tools aimed at balancing reasoning performance, speed and cost in enterprise service. It is another sign that agentic workflows are moving deeper into commercial operations. <a href="https://openai.com/index/devrev-enterprise-self-service">Read more</a></li>
+  <li><strong>Cloud operations benchmark finds reasoning is the bottleneck:</strong> CloudOpsBench suggests that AI agents still struggle most with reasoning-heavy DevOps tasks, even when they can handle routine actions. For enterprise adoption, that matters: automation is advancing fastest where the decisions are easiest. <a href="https://the-decoder.com/new-open-source-benchmark-reveals-reasoning-as-the-biggest-bottleneck-for-ai-in-cloud-operations/">Read more</a></li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Anthropic’s text watermark is easy to bypass on several older Claude models</strong> - Anthropic’s attempt to label AI-generated text is running into a very practical problem: users can disable the watermark on some older models by altering a single sampling setting. The story matters because provenance tools are quickly becoming a policy requirement, yet this episode shows how brittle such safeguards can be once exposed to real API usage. <a href="https://the-decoder.com/anthropics-text-watermark-is-easy-to-bypass-on-several-older-claude-models/">Read more</a></p>
+
+<p><strong>PIMROP: A Feasibility Study of Return-Oriented Programming on Commercial Processing-in-Memory Architectures</strong> - This research demonstrates that a commercial processing-in-memory platform can be vulnerable to classic code-reuse attacks, despite its specialised architecture. The paper is a warning that as compute shifts deeper into hardware layers, longstanding security assumptions do not automatically travel with it. <a href="https://arxiv.org/abs/2611.06036">Read more</a></p>
+
+<p><strong>ChatGPT can now turn text prompts and photos into animated GIFs with OpenAI's Images 2.6 model</strong> - OpenAI’s latest image update adds motion, frame control and stronger character consistency, making short-form animation a native part of ChatGPT. Beyond novelty, the feature shows how quickly generative media is moving from static images to lightweight editing and production tools. <a href="https://the-decoder.com/chatgpt-can-now-turn-text-prompts-and-photos-into-animated-gifs-with-openais-images-2-6-model/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s stories suggest that AI progress is increasingly defined by systems engineering rather than headline-grabbing leaps alone. The most interesting technical work is focused on reducing waste: fewer labels, fewer rollouts, fewer unnecessary escalations, and less manual intervention. That may sound incremental, but these are the improvements that determine whether advanced AI remains a research curiosity or becomes an operational backbone.</p>
+
+<p>At the same time, the safety picture is becoming more concrete. Watermarking can be bypassed, hardware can be attacked, and governments are building institutions to cope with both. Readers should watch for one particularly important trend: as AI systems become more agentic and more embedded in enterprise infrastructure, the main question is shifting from “Can it do the task?” to “Can it do it safely, audibly and reliably under real-world constraints?”</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>When One Model Must Please Many Masters: A Smarter Way to Learn Human Preferences</h1>
+
+<p class="article-lead">AI systems are increasingly expected to satisfy more than one human value at once: helpfulness, harmlessness, honesty, style, safety, and sometimes domain-specific goals as well. A new paper on <a href="https://arxiv.org/abs/2611.05506">objective-conditioned active preference learning for multi-objective alignment</a> argues that the real bottleneck is not just what models should learn, but which comparisons humans should be asked to make — and when.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The paper introduces an <em>objective-conditioned active preference learning</em> framework for aligning models to multiple objectives without multiplying labelling costs in proportion to the number of values being learned. In plain terms, instead of asking humans to compare outputs at random and hoping the labels happen to teach the model something useful, the system tries to choose the most informative comparisons for the specific objective it is trying to improve. That objective-awareness is the key novelty: the learning process is conditioned on which goal is under consideration, allowing the active learner to focus human effort where it is likely to matter most.</p>
+<p>The authors’ central claim goes beyond efficiency. They suggest that preference conflicts are not merely obstacles to be averaged away. Under the right setup, examples where objectives collide can be especially informative, because they reveal the trade-offs a model must learn to navigate. In other words, disagreement between values is not just noise; it can be signal.</p>
+
+<h2>Why This Matters</h2>
+<p>Multi-objective alignment is one of the hardest practical problems in modern AI safety. Real systems are rarely built to satisfy a single criterion. A chatbot, for example, may be expected to be helpful, not deceptive, and non-harmful, while also matching a user’s desired tone or domain constraints. If each objective requires its own human labelling pipeline, the cost of alignment can rise quickly — and in practice that can make careful alignment too expensive to scale.</p>
+<p>This paper tackles that bottleneck directly. The significance lies in reducing the amount of human feedback needed to teach a model how to balance competing aims. That matters not only for cost, but also for the quality of alignment: if the labelling process is more targeted, the resulting model may learn the boundaries between objectives more efficiently than under a generic sampling scheme.</p>
+
+<h2>How It Works</h2>
+<p>Active preference learning is a machine learning approach in which the system does not passively absorb labels from a fixed dataset. Instead, it decides which comparisons to request from humans next, aiming to maximise the information gained from each label. The paper extends that idea to the multi-objective setting by conditioning the selection process on the objective of interest.</p>
+<p>The practical implication is that the learner can search for comparisons that are especially diagnostic for a given value, rather than treating all feedback as equally useful for every goal. This is especially important when objectives conflict. A comparison that is mediocre for one objective may still be extremely revealing if it exposes a trade-off with another objective. The authors’ framework is designed to exploit those informative conflicts rather than avoid them.</p>
+<p>That design choice is conceptually important. Much alignment work implicitly assumes that conflict is a problem to be smoothed over with aggregation. Here, conflict becomes part of the curriculum. The model is not simply learning “what humans prefer” in the abstract; it is learning how different preferences interact under different conditions. The result is a more structured approach to preference acquisition, one that tries to make each human judgement count for more.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>If the approach works as intended, it could make alignment pipelines more scalable in settings where multiple human objectives must be respected simultaneously. That would be relevant for frontier model training, where safety, usefulness and style constraints often coexist, and where human oversight is expensive. It may also prove valuable in specialised systems that must balance user intent with institutional rules, such as enterprise assistants, medical tools or public-sector deployments.</p>
+<p>The paper also points towards a broader shift in AI safety research: from collecting more feedback to collecting <em>better-targeted</em> feedback. This is a subtle but important change. As models become more capable, brute-force supervision may become less viable, especially when the relevant values are complex or in tension with one another. Methods that can identify the most informative questions to ask humans could become central to future alignment workflows.</p>
+<p>At the same time, the framework raises practical questions that are not resolved by the high-level idea alone. How well does objective-conditioned sampling work when objectives are poorly specified? Can it cope with value systems that differ sharply across users or contexts? And how robust are the benefits when the preference conflicts are messy rather than neatly structured? The paper’s framing suggests promising directions, but those questions will determine whether the method generalises beyond controlled experiments.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<h2>The Bigger Picture</h2>
+<p>At a broader level, the paper fits into a growing recognition that alignment is not a single optimisation problem but a negotiation among competing desiderata. That has always been true in practice, but many training recipes have obscured it by collapsing diverse goals into a single reward signal. Objective-conditioned active preference learning makes the hidden structure explicit: different values may require different data, and the relationship between them can be as informative as the values themselves.</p>
+<p>That insight resonates with a wider trend in AI safety toward systems that are more sample-efficient, more transparent about trade-offs, and less dependent on blanket supervision. It also offers a useful conceptual lesson. In a field often tempted to treat conflict as a bug, the paper argues that conflict can be part of the solution — provided the learning process knows how to ask the right questions.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2611.05506">arXiv preprint: Objective-Conditioned Active Preference Learning for Multi-Objective Alignment</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>The Almanack: Neuroscience Today</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s most consequential work points to a field moving in two directions at once: towards finer-grained understanding of the brain’s circuitry, and towards practical tools that can translate that knowledge into devices and therapies. One standout story, the new handwriting brain-computer interface, is getting a full-page treatment elsewhere in this issue — but the broader neuroscience picture is just as striking.</p>
+<p>Across studies in primate cortex, sleep and memory, brain-cancer plasticity, and the neural basis of taste, researchers are uncovering not just what the brain does, but how its systems adapt over time. A particular theme is convergence: large-scale datasets, single-cell atlases, and AI methods are helping scientists see patterns that were previously hidden in the noise.</p>
+<p>There is also a strong clinical undercurrent today. Work on glioblastoma suggests malignant cells may follow more regular rules than once thought, while studies of Alzheimer’s-related sleep disruption and children’s responses to ultra-processed foods hint at how brain science could sharpen prevention and treatment. In short, the day’s research spans the whole arc from basic neurobiology to possible medical use.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>A single-cell atlas of rhesus macaque visual cortex has revealed unexpected heterogeneity in layer 4, along with functional gradients that suggest this supposedly uniform region is more finely organised than scientists once believed. The work adds new detail to how primate visual cortex is built and why similar regions may support different computations. <a href="https://www.nature.com/articles/s41467-026-78543-4">source</a></li>
+  <li>Researchers are challenging the idea that spatial location is tracked mainly by the hippocampus, arguing that other brain regions also register where an animal is. The finding points to a more distributed map of space in the brain than the textbook version suggests. <a href="https://www.thetransmitter.org/systems-neuroscience/brain-registers-spatial-location-outside-hippocampus/">source</a></li>
+  <li>A new account of brain and body cross-wiring suggests the arrangement may date back more than 500 million years, with roots in the visual systems of ancient fish. Rather than being a special adaptation, it may be an evolutionary inheritance built into later brain architectures. <a href="https://www.sciencedaily.com/releases/2026/11/261103003146.htm">source</a></li>
+  <li>Scientists are rethinking cognition itself, with Michael Cole arguing that “brain flows” between regions may be the real units of thought rather than isolated brain areas. It is a provocative shift in how neuroscientists may frame communication, integration, and mental function. <a href="https://www.thetransmitter.org/brain-inspired/does-cognition-happen-in-brain-areas-or-between-them/">source</a></li>
+  <li>Work on the three-banded panther worm is adding an unusual twist to brain evolution, hinting that brains may have centralised before they became strongly regionalised. If borne out, the finding could alter long-running assumptions about how nervous systems became complex. <a href="https://www.thetransmitter.org/neuros-ark/the-three-banded-panther-worm-is-rewriting-the-story-of-brain-evolution/">source</a></li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>In glioblastoma, researchers studying more than a million tumour cells say the disease’s apparent chaos follows predictable molecular rules. Using AI to identify switches that can reprogramme malignant cells into harmless states, the work may open a path towards more targeted brain-cancer therapies. <a href="https://neurosciencenews.com/glioblastomas-cellular-plasticity-cancer-32383/">source</a></li>
+  <li>A study of deep sleep links Alzheimer’s-related protein build-up with disrupted brain waves and fading memory, suggesting that sleep-stage abnormalities may appear long before clear symptoms. That makes the work relevant to early detection as well as future prevention strategies. <a href="https://www.sciencedaily.com/releases/2026/11/261101010556.htm">source</a></li>
+  <li>Researchers at USC report that children who eat more ultra-processed foods show stronger reward-system responses to tempting foods, and that this pattern predicts greater increases in body fat and BMI a year later. The findings may help explain how diet can shape developing brains in ways that promote obesity. <a href="https://www.sciencedaily.com/releases/2026/11/261101010549.htm">source</a></li>
+  <li>One autism study suggests that a single mutation can destabilise an entire gene network, pointing to “transcriptomic convergence” as a possible way to understand diverse genetic causes of the condition. If confirmed, the work could help narrow the search for targets that restore healthy developmental pathways. <a href="https://neurosciencenews.com/gene-mutation-collapse-asd-32381/">source</a></li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>The clearest meeting point between AI and neuroscience today comes from the handwriting brain-computer interface, which uses a BERT-style model to improve generalisation across handwriting tasks. That matters because the great challenge in brain-computer interfaces is not just decoding a signal once, but making systems robust enough to work across people, sessions, and changing neural activity.</p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 4-CONTINUED: NEURO HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+<p>Elsewhere, AI is being used not as a gadget but as a discovery tool: in glioblastoma research, algorithms helped identify molecular switches in a vast tumour-cell dataset, turning biological complexity into something closer to a rulebook. Taken together, these studies show the same trend from both sides — neuroscience is borrowing AI methods to make sense of messy brain data, while AI systems are increasingly being shaped by what the brain can teach about adaptability, context, and flexible coding.</p>
+              </div>
+          </div>
+          
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Brain-writing-BERT turns Chinese handwriting signals into a more general brain-computer interface</h1>
+
+<p class="article-lead">A team at Zhejiang University has reported a handwriting brain-computer interface that can decode Chinese characters from brain signals with striking accuracy, using a language-model-inspired system called Brain-writing-BERT. In tests with a clinical participant, the system reached 94.45% online accuracy across a 295-character vocabulary, pointing to a potential route towards faster communication tools for people with severe paralysis.</p>
+
+<h2>The Discovery/Development</h2>
+<p>Handwriting brain-computer interfaces aim to translate neural activity directly into text, bypassing the need for speech or physical movement. The new study, published in <a href="https://www.nature.com/articles/s42003-026-11194-9">Communications Biology</a>, addresses a gap in the field: most earlier work has focused on alphabetic languages, where writing unfolds as a sequence of letters. Chinese presents a different problem, because characters are not merely ordered strokes but structured logographic symbols whose shapes carry semantic and spatial information.</p>
+
+<p>To tackle that challenge, Xiaomeng Yang, Jie Qin, Xinzhu Xiong and colleagues developed Brain-writing-BERT, a framework designed to learn “structural semantic priors” from logographic characters and use them to support neural decoding. The authors evaluated the system with a clinical participant in Chinese character decoding tasks. According to the paper, the interface achieved an online accuracy of 94.45% for a 295-character vocabulary, with an average speed of 8.55 ± 2.77 characters per minute.</p>
+
+<p>The study’s procedures were registered in the Chinese Clinical Trial Registry under ref. ChiCTR2100050705, for a project described as research on brain-computer interfaces for individuals with high cervical spinal paraplegia.</p>
+
+<h2>Why This Matters</h2>
+<p>For people with severe paralysis, especially those who cannot reliably speak, type or control assistive devices, direct brain-to-text systems promise a more natural channel for communication. The significance of this work is not simply that it improves a benchmark. It suggests that a handwriting BCI can be adapted beyond English-style letter decoding and into languages whose written systems demand a richer understanding of form, structure and meaning.</p>
+
+<p>That matters for two reasons. First, it broadens the practical reach of neural prosthetics: a communication system that works only for alphabetic scripts would leave out a vast global population. Second, it hints that modern machine-learning methods may be able to supply the kind of structured prior knowledge that makes neural decoding more robust. In other words, the decoder does not have to start from scratch each time; it can learn something about the writing system itself.</p>
+
+<h2>How It Works</h2>
+<p>The paper’s central idea is to combine neural decoding with a model that understands character structure. The acronym “BERT” signals the influence of transformer-based language modelling, but the study is not about predicting ordinary text from text. Rather, it uses a learned representation of Chinese characters to guide interpretation of the brain activity associated with writing intentions.</p>
+
+<p>That matters because the neural problem is ambiguous. Brain signals associated with handwriting are noisy, variable across attempts, and shaped by the fact that the same intended character may be produced through subtly different motor plans. For alphabetic languages, sequence-based decoding can lean heavily on the order of letters. For Chinese, the decoder must also contend with spatial composition: characters can combine elements in ways that are not captured by a simple left-to-right chain.</p>
+
+<p>By building in structural semantic priors, Brain-writing-BERT aims to narrow the space of plausible outputs before the decoder finalises a character. The result, at least in this clinical test, is an online system that can operate at useful speed and accuracy in a logographic language. The study does not present a universal solution to handwriting decoding, but it does show that the modelling approach can be tailored to a writing system with very different constraints from those usually studied in BCI research.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The most immediate implication is for assistive communication. If extended and validated more broadly, a handwriting BCI capable of handling Chinese characters could make communication systems more inclusive for users of logographic languages. It also suggests a route towards language-specific decoder design, where the structure of the writing system is treated as a feature rather than an inconvenience.</p>
+
+<p>For the field more broadly, the study highlights a shift from generic decoding pipelines to systems that incorporate linguistic prior knowledge. That may be especially important as BCIs move from demonstrations in controlled settings towards tools that must work across individuals, sessions and languages. The paper’s emphasis on “generalizable” handwriting BCI points to a long-standing challenge in neural engineering: what works for one participant, or one script, may not transfer cleanly to others.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>There are also practical questions the article leaves open. The reported results come from evaluation with a clinical participant, which is encouraging but limited. The paper as provided does not claim population-wide validation, nor does it establish how performance varies across different users, disease states or recording conditions. The speed figure is useful, but it should be understood in the context of a highly specialised experimental system rather than a finished consumer device.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The article itself does not quote outside commentators or present a debate among independent experts. Its own framing is cautious but ambitious: the authors describe the work as advancing high-performance handwriting BCIs for logographic systems and broadening communication possibilities for diverse languages. They also report no competing interests, and the study was partly funded through Chinese national and provincial science programmes, alongside Zhejiang University-linked support.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This paper sits at a telling intersection of neuroscience and AI. On one side is invasive or semi-invasive neural decoding, a field that depends on careful clinical work, careful ethics and robust signal processing. On the other is the rise of foundation-model thinking: instead of treating each decoding task as an isolated classification problem, researchers are increasingly building systems that encode structure, context and prior knowledge.</p>
+
+<p>That convergence raises an important broader theme for AI safety and neurotechnology alike: the more capable these systems become, the more they depend on assumptions about what the user intended. In a handwriting BCI, that is partly a technical question — how to infer a character from noisy brain activity — but also an epistemic one. The model is effectively choosing among plausible outputs using learned structure, so transparency about error modes and validation matters.</p>
+
+<p>For now, Brain-writing-BERT should be read as a promising demonstration rather than a settled solution. Still, it marks an important step: not just reading brain signals, but teaching a decoder something about the writing system those signals are trying to express. That is a subtle but meaningful advance in the march from proof-of-concept BCIs towards communication tools that may one day work across languages, scripts and clinical needs.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.nature.com/articles/s42003-026-11194-9">Communications Biology</a></p>
+<p><strong>Further Reading:</strong> <a href="http://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Schnittstelle</strong> - interface<br><em>Die Schnittstelle verbindet das Gehirn mit dem Computer. (The interface connects the brain with the computer.)</em></li><li><strong>der Handwritingstil</strong> - handwriting style<br><em>Der Handwritingstil war für das System wichtig, weil jede Person anders schreibt. (The handwriting style was important for the system because every person writes differently.)</em></li><li><strong>sich übertragen lassen</strong> - to be transferable<br><em>Die Ergebnisse lassen sich auf andere Nutzer übertragen. (The results can be transferred to other users.)</em></li><li><strong>die Genauigkeit</strong> - accuracy<br><em>Die Genauigkeit des Systems soll möglichst hoch sein. (The system’s accuracy should be as high as possible.)</em></li><li><strong>der Schriftzug</strong> - writing pattern; lettering<br><em>Der Schriftzug wurde vom Modell erkannt. (The writing pattern was recognised by the model.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Relativsätze mit die/der/das</h3>
+    <p>Relativsätze geben zusätzliche Informationen zu einem Nomen, ohne einen neuen Satz zu beginnen. Im Deutschen benutzt man dafür oft Relativpronomen wie der, die, das, dem, den oder dessen. Das Pronomen richtet sich nach dem Geschlecht und dem Fall des Bezugsworts. Nach einem Komma folgt der Relativsatz. Beispiel: Das System, das Handschrift erkennt, wurde verbessert. Hier beschreibt der Relativsatz genau, welches System gemeint ist. Bei mehreren Informationen kann der Relativsatz einen Text klarer machen und Wiederholungen vermeiden. Achte darauf, dass das Verb am Ende des Relativsatzes steht. Ein weiteres Beispiel: Die Daten, die aus dem Experiment stammen, sind besonders interessant.</p>
+  </div><div class="german-exercise german-hoeren">
+      <h3>Hoeren</h3>
+      <p><a href="https://learngerman.dw.com/de/nachrichten/s-46702750" target="_blank">DW Langsam gesprochene Nachrichten &rarr;</a></p>
+      <p>Höre dir eine aktuelle Folge der DW-Nachrichten an. Notiere beim Hören nur die wichtigsten Informationen. Danach beantworte die Fragen in einfachen Sätzen.</p><ol><li>Welches Hauptthema wird in der Nachricht zuerst genannt?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li><li>Welche Zahlen, Namen oder Orte werden besonders betont?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li><li>Welche neue Information findest du am interessantesten, und warum?<div class="write-lines"><div class="write-line"></div><div class="write-line"></div></div></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>DW-Nachrichten: ein Klassiker für Deutschlernende</strong></p>
+    <p>Viele Deutschlernende nutzen DW Langsam gesprochene Nachrichten, weil die Beiträge klar gesprochen und oft mit Transkript verfügbar sind. Das ist besonders praktisch, wenn du Wortschatz, Aussprache und Hörverstehen gleichzeitig üben willst.</p>
+    <p><a href="https://learngerman.dw.com/de/nachrichten/s-46702750" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Hard</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>How confident would you feel following a German listening task about a technical topic like brain-computer interfaces?</li><li>Which words from today would be easiest to recognise by ear, and which would be hardest?</li><li>How could you train yourself to catch key details faster in a B1 listening exam?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> In the real Goethe Hoeren exam, most sections play once only (some twice) -- there's no rewinding. Try answering without pausing or replaying, to simulate that pressure.</p></div><ol><li>Vergleiche deinen ersten Höreindruck mit dem ersten Thema im Transkript oder in den Untertiteln.</li><li>Achte auf die im Beitrag deutlich genannten Zahlen, Eigennamen und Ortsnamen und prüfe, ob du sie richtig verstanden hast.</li><li>Schau im Transkript nach der Stelle, die für dich am wichtigsten war, und vergleiche sie mit deiner eigenen Notiz.</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

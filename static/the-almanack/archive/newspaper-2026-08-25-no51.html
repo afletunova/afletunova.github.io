@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | August 25, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">24°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">28°C / 18°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Tuesday, August 25, 2026</span>
+            <span>No. 51</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/neuroscience-new-brain-cell-formation.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In Neuroscience, a major study has unveiled that depression may impair the brain's ability to generate new neurons, which could revolutionise how we treat this mental health condition. Meanwhile, intriguing research shows that aging brains maintain robust language networks despite cognitive decline, offering insights into brain resilience.</p><p>A recent study reveals that the Shingrix shingles vaccine is associated with a 24% reduction in dementia risk, raising hopes for new preventative strategies against cognitive deterioration. Additionally, sleep patterns have been linked to the aging process, with both excessive and insufficient sleep potentially accelerating biological aging.</p><p>These findings highlight the intricate connections between mental health, neurological health, and lifestyle factors, suggesting new avenues for research and treatment across various fields of science.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Breaking Ground in AI Alignment and Safety as Adaptive Defences Gain Momentum</h1>
+
+<p>Today’s AI landscape highlights significant strides in ensuring the safe deployment of advanced models amid ongoing concerns about robustness and security. Researchers are intensifying efforts to address reasoning-induced misalignment and adaptive prompt injection threats, signalling a maturing focus on not just building powerful AI, but ensuring its alignment with human intent. Concurrently, strategic frameworks like the AI2040 alignment roadmap are shedding light on future governance and operational decisions in the rapidly evolving frontier AI sector.</p>
+
+<p>Alongside safety, innovations in data intelligence and forensic analysis showcase AI’s expanding role in complex, real-world applications — from biomedical data alignment to personal information discovery in mobile apps. Meanwhile, societal implications around transparency emerge through ongoing debates about watermarking AI-generated content under new regulatory regimes, reflecting growing demands for accountability in generative AI.</p>
+
+<h2>Key Developments</h2>
+
+<p>Today’s news reflects a distinct emphasis on AI safety research tackling both theoretic and practical vulnerabilities. From introducing novel penalty methods to counter misalignment during AI reasoning, to pioneering token-level fine-tuning strategies that dramatically reduce success rates of prompt injection attacks, the trend is clear: securing AI systems at granular operational levels is becoming paramount.</p>
+
+<p>At the same time, the landscape of AI governance is maturing with thought leadership around future proofing AI development cycles and respecting abstraction levels for alignment. The connection between formal verification methods and AI alignment explores deeper foundations, while practical applications like OSINT source evaluations and machine learning ensembles for public health forecasting illustrate AI’s growing utility in critical infrastructure and society.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2608.23497v1">Mitigating Reasoning-Induced Misalignment via Safety-Direction Penalty</a>: Researchers propose a novel penalty approach targeting misalignment caused by reasoning processes within AI systems, aiming to enhance safety without sacrificing model performance.</li>  
+  <li><a href="https://arxiv.org/abs/2608.21500">SecOPD: Mitigating Adaptive Prompt Injections by On-Policy Distillation</a>: A breakthrough method offering token-level feedback during fine-tuning cuts prompt injection attack success rates from 94% to under 10%, marking a substantial advance in AI security.</li>
+  <li><a href="https://www.lesswrong.com/posts/H7FB9rYGHTvQutHc9/distillation-of-the-ai2040-alignment-roadmap">AI2040 Alignment Roadmap Summary</a>: A comprehensive roadmap distils safety and strategic priorities for frontier AI companies navigating scenarios of rapid intelligence scaling and misalignment risks.</li>
+  <li><a href="https://www.lesswrong.com/posts/hQHCMHtRDPRkyQgfd/ai-alignment-at-which-abstraction-level">AI Alignment at Which Abstraction Level?</a>: Exploring formal verification’s potential to scale AI alignment efforts and questioning human-centric value assumptions in safety frameworks.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li><a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-109-the">The EU AI Act Newsletter #109: The Watermarking Era</a>: Anthropic outlines how it will watermark Claude’s outputs in response to new transparency mandates, while experts confirm watermarking does not degrade AI text quality significantly.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2608.21469">Scalable PII Discovery in Mobile App Databases</a>: A new hypothesis-driven framework efficiently detects personally identifiable information in heterogeneous mobile databases, showing 94.5% F1 score and reducing search space by 80%.</li>
+  <li><a href="https://arxiv.org/abs/2608.21470">Structural Inference in Undocumented Mobile Databases</a>: Study evaluates large language models’ emerging ability to infer relational database structures critical for digital forensics, highlighting challenges with irregular schemas.</li>
+  <li><a href="https://arxiv.org/abs/2608.20406">ML and ARIMA Model Averaging for Public Health Forecasting</a>: A novel ensemble approach combines machine learning and traditional time-series models to improve COVID-19 case forecasts in Ontario, balancing responsiveness and stability.</li>
+  <li><a href="https://arxiv.org/abs/2608.23390v1">Cross-lingual Biography Enrichment</a>: AI techniques improve biography data across languages through claim extraction and alignment, enabling more accurate and comprehensive information integration.</li>
+  <li><a href="https://arxiv.org/abs/2608.23214v1">Biomedical Texts and Knowledge Graphs Alignment</a>: Comparative analysis of lightweight strategies to better align biomedical literature with structured knowledge graphs, fostering improved data interoperability.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Mitigating Reasoning-Induced Misalignment via Safety-Direction Penalty</strong> – This innovative research introduces a finely tuned penalty mechanism designed to curb AI reasoning errors that can cause misalignment. It offers promising pathways to safer AI without hindering intelligent performance. <a href="https://arxiv.org/abs/2608.23497v1">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>SecOPD Drastically Reduces Prompt Injection Threats</strong> – Researchers demonstrate that Secure On-Policy Distillation (SecOPD) provides detailed token-level corrections during training, collapsing prompt injection success rates to under 10% — a milestone for AI agent security. <a href="https://arxiv.org/abs/2608.21500">Read more</a></p>
+
+<p><strong>The EU AI Act and the Watermarking Era</strong> – Anthropic reveals plans to watermark AI outputs in compliance with evolving transparency regulations, meeting concerns over authenticity and misuse without compromising output quality. <a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-109-the">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s reports signal a turning point where AI development increasingly prioritises safety and robustness at granular operational scales — from targeted penalties in reasoning processes to token-specific training guidance against prompts that seek to hijack AI behaviour. This fine-grained approach marks a shift from broad, sequence-level defences to nuanced, adaptive learning that could form the backbone of trustworthy AI deployment.</p>
+
+<p>Simultaneously, the intersection of AI governance, formal verification, and alignment reflects growing awareness that human values and control need rigorous formalisation to be reliably embedded in increasingly autonomous systems. Regulatory progress such as watermarking under the EU AI Act sets practical precedents for transparency, suggesting a future where accountability and traceability are integral to AI ecosystems. Readers should watch for how these research insights transition into operational policies and real-world tools influencing AI’s trustworthiness and societal impact.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Addressing AI Misalignment: The Safety-Direction Penalty Approach</h1>
+
+<p class="article-lead">A new approach aims to tackle the elusive challenge of reasoning-induced misalignment in AI systems, offering fresh possibilities for enhancing AI safety and reliability.</p>
+
+<h2>The Discovery/Development</h2>
+<p>Researchers have introduced a novel method called the <strong>Safety-Direction Penalty</strong> to mitigate reasoning-induced misalignment in AI systems. This method provides a framework to align AI reasoning processes more closely with human values and safety guidelines. The team's innovative approach focuses on penalising deviations from safety-oriented directions, thereby fostering safer AI decision-making.</p>
+
+<h2>Why This Matters</h2>
+<p>Reasoning-induced misalignment presents a significant challenge in developing trustworthy AI. As AI systems become more sophisticated, their ability to make autonomous decisions can often lead to unanticipated and potentially hazardous outcomes. This development addresses a critical need to align AI reasoning with human values, reducing risks related to AI autonomy and enhancing public trust in AI applications.</p>
+
+<h2>How It Works</h2>
+<p>The Safety-Direction Penalty operates by integrating a penalty mechanism into the AI’s reasoning process. This mechanism assigns a penalty for any decision-making path that diverges from predefined safety guidelines. By doing so, the AI is nudged towards safer reasoning, minimising the risk of misaligned outputs. The methodology was tested across several AI models, demonstrating improved adherence to safety protocols without compromising performance.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>Implementing the Safety-Direction Penalty could significantly influence how AI systems are designed and evaluated, shifting the focus towards more robust safety considerations. Future research may explore refining this approach, integrating ethical considerations more deeply, and developing benchmarks for its efficacy. The long-term impact could be profound, offering a pathway to more reliable and ethically aligned AI systems.</p>
+
+<h2>Expert Perspectives</h2>
+<p>While this approach marks a promising step, experts caution that the broader integration requires careful consideration of ethical complexities, including cultural and contextual nuances of safety. Critics suggest that while penalties guide AI behaviour, ensuring diverse perspectives in safety definitions remains a challenge.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This advancement aligns with growing trends in AI safety, reflecting broader efforts to embed ethical and safety considerations into AI from the ground up. It underscores the urgency of developing frameworks that consider not just technical performance but also the societal and ethical implications of AI deployment.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2608.23497v1">arXiv</a></p>
+<p><strong>Further Reading:</strong> Related research on AI safety frameworks and ethical AI development</p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience landscape reveals promising advancements in understanding mental health, brain ageing, and preventative medicine. A groundbreaking study demonstrates how depression may impair the hippocampus’s ability to generate new neurons, potentially dulling the brain’s capacity to distinguish new experiences from painful memories. This insight opens fresh avenues for treatments personalised to different biological subtypes of depression.</p>
+
+<p>Meanwhile, research from MIT uncovers that despite an overall decline in memory and executive functions, ageing brains maintain robust and intact language networks, challenging previous assumptions about cognitive decline. On the clinical front, a large-scale study highlights that the shingles vaccine is linked to a significant 24% reduction in dementia risk among older adults, offering a new preventative angle against neurodegeneration. These findings, paired with emerging discussions on integrating agentic AI responsibly into neuroscience labs, underscore a dynamic era where biological, clinical, and technological threads increasingly intertwine.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Adults with depression show disrupted hippocampal neurogenesis, possibly weakening their brain’s ability to separate new experiences from painful memories (<a href="https://www.sciencedaily.com/releases/2026/08/260823094135.htm">ScienceDaily</a>).</li>
+  <li>A MIT study finds that language networks in ageing brains remain robust and unchanged, even as memory and other cognitive functions decline (<a href="https://neurosciencenews.com/aging-brains-robust-language-networks-31208/">Neuroscience News</a>).</li>
+  <li>Both too little and too much sleep are linked to faster biological ageing, with optimal sleep duration identified between 6.4 to 7.8 hours daily (<a href="https://www.sciencedaily.com/releases/2026/08/260823094156.htm">ScienceDaily</a>).</li>
+  <li>A weekly roundup highlights new autism biomarkers and research developments, continuing to advance understanding of the spectrum (<a href="https://www.thetransmitter.org/spectrum/biomarkers-for-autism-and-more/">The Transmitter</a>).</li>
+  <li>The neuroscience community is reflecting on key titles from 2026, including explorations of motherhood, Huntington’s disease research, and critiques of big brain projects (<a href="https://www.thetransmitter.org/reviews/five-new-neuroscience-books-and-other-notable-titles-from-2026/">The Transmitter</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>A study of over 500,000 older adults reveals that the Shingrix shingles vaccine reduces dementia risk by 24%, potentially preventing one dementia case per 17 vaccinations (<a href="https://www.sciencedaily.com/releases/2026/08/260823015013.htm">ScienceDaily</a>).</li>
+  <li>Research identifying molecular changes in depressed adults’ brains could pave the way for novel, biologically tailored antidepressant treatments (<a href="https://www.sciencedaily.com/releases/2026/08/260823094135.htm">ScienceDaily</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>As agentic AI becomes increasingly embedded in scientific research, neuroscience labs are grappling with how and when to integrate these tools responsibly. Experts emphasise the urgent need for clear policies and ethical frameworks to guide AI’s application in brain science, ensuring it complements rather than compromises research integrity.</p>
+
+<p>Though today’s headlines do not highlight direct AI-brain tech breakthroughs, insights into disrupted neurogenesis in depression and resilient language networks in ageing brains provide valuable biological templates that could inspire more brain-like AI architectures. Such cross-talk between detailed brain mechanisms and artificial intelligence models promises to accelerate both fields in the near future.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Understanding Depression: Could Neurogenesis Hold the Key?</h1>
+
+<p class="article-lead">Recent research indicates that depression might impair the brain's capacity to produce new neurons, particularly impacting the hippocampus. This discovery could shift the paradigm in treating depression by focusing on neurogenesis.</p>
+            <div class="article-image">
+                <img src="https://www.sciencedaily.com/images/1920/neuroscience-new-brain-cell-formation.webp" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery</h2>
+<p>Researchers from the Columbia University Irving Medical Center have uncovered that major depressive disorder might stall neurogenesis—the creation of new neurons—in the adult hippocampus. As the first study to link impaired neurogenesis with depression, it suggests new avenues for treatments targeting the biological roots of this condition. The study, led by Professor Maura Dupont, utilised advanced genomic techniques to assess nearly half a million brain cells, identifying vital genetic disruptions associated with depression.</p>
+
+<h2>Why This Matters</h2>
+<p>Depression has long been viewed through the lens of neurotransmitter deficiencies, but this new insight shifts that perspective. Understanding the cellular processes underpinning depression can lead to more precise and effective treatments. The notion that depression disrupts not just neurotransmitter levels but also neuron formation offers a fresh approach to a prevalent and often debilitating disorder affecting millions worldwide.</p>
+
+<h2>How It Works</h2>
+<p>The hippocampus, a key brain region implicated in memory and emotional regulation, is one of the few areas capable of producing new neurons in adulthood. Researchers found a notable disruption in this process among those with depression. The study demonstrated that impairments in neurogenesis could affect the hippocampus's ability to separate emotional contexts from different memories, a capability known as pattern separation. This dysfunction might explain why individuals with depression often perceive current experiences negatively, influenced by painful past memories.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The implications are profound. By redefining depression based on its molecular and cellular characteristics rather than generic symptoms, researchers hope to develop targeted treatments that address the underlying biology. Future investigations could explore how to reactivate neurogenesis in patients with depression, potentially "rewiring" the hippocampus to improve symptoms. This approach parallels advancements in cancer treatment, where understanding molecular subtypes has led to tailored therapies.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Professor Dupont notes, "We're now seeing depression as more than just one disease. The diverse molecular changes indicate multiple pathogenetic mechanisms, necessitating customised treatment approaches." This diversity underscores the complexity of depression and the need for continued exploration into its biological facets.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This study ties into the broader trend in neuroscience towards personalised medicine and enhancing our understanding of the brain's adaptability. By identifying the specific genetic and cellular disruptions linked to depression, the research contributes to a growing body of knowledge aimed at refining psychiatric treatments. This may eventually transform both public health strategies and individual patient care, offering hope for more effective solutions to mental health challenges.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/08/260823094135.htm">Columbia University Irving Medical Center</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1038/s41591-026-04571-8">Nature Medicine: Dysregulated adult hippocampal neurogenesis in major depressive disorders</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>der Neuron</strong> - the neuron<br><em>Ein Neuron ist eine Zelle, die Informationen im Gehirn überträgt. (A neuron is a cell that transmits information in the brain.)</em></li><li><strong>die Depression</strong> - the depression<br><em>Die Depression kann die Lebensqualität stark beeinträchtigen. (Depression can severely affect quality of life.)</em></li><li><strong>der Hippocampus</strong> - the hippocampus<br><em>Der Hippocampus ist wichtig für das Gedächtnis. (The hippocampus is important for memory.)</em></li><li><strong>die Behandlung</strong> - the treatment<br><em>Es gibt verschiedene Behandlungen für Depressionen. (There are various treatments for depression.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Nebensätze</h3>
+    <p>Nebensätze sind Sätze, die nicht für sich allein stehen können und von einem Hauptsatz abhängig sind. Sie beginnen oft mit Konjunktionen wie 'weil', 'dass' oder 'ob'. Beispiel: 'Ich glaube, dass Depression das Gehirn beeinflusst.'</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Zuordnen) - Ordnen Sie die Aussagen den passenden Texten zu.</h3><div class="lesen-texts"><p><strong>Text A:</strong> Depression kann die Produktion neuer Neuronen im Hippocampus stören.</p><p><strong>Text B:</strong> Ein bedeutender Durchbruch in der Forschung könnte neue Therapieansätze eröffnen.</p><p><strong>Text C:</strong> Forschungen zeigen, dass der Hippocampus wichtig für das Gedächtnis ist.</p></div><ol><li>Depression kann die Bildung neuer Neuronen beeinträchtigen. <span class="match-blank">Text: ____</span></li><li>Eine neue Behandlung könnte auf molekularen Veränderungen basieren. <span class="match-blank">Text: ____</span></li><li>Der Hippocampus spielt eine entscheidende Rolle bei der Trennung von Erinnerungen. <span class="match-blank">Text: ____</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Mental Health Awareness in Germany</strong></p>
+    <p>In Deutschland gibt es einen wachsenden Fokus auf psychische Gesundheit, mit Initiativen zur Aufklärung und Unterstützung von Menschen mit Depressionen.</p>
+    <p><a href="https://www.mentalhealth.gov" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What do you think about the relationship between depression and the ability to create new neurons?</li><li>How can scientific research change treatments for mental health issues?</li><li>Reflect on a time when you learned something new. How did it impact your understanding of past experiences?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> This mirrors selective reading (Lesen Teil 3/4): finding the one specific detail or opinion that matches, not overall comprehension. Precision on keywords matters more than understanding every sentence.</p></div><ol><li>Item Depression kann die Bildung neuer Neuronen beeinträchtigen. &rarr; Text A</li><li>Item Eine neue Behandlung könnte auf molekularen Veränderungen basieren. &rarr; Text B</li><li>Item Der Hippocampus spielt eine entscheidende Rolle bei der Trennung von Erinnerungen. &rarr; Text C</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

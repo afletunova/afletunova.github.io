@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | November 10, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">3°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">7°C / -3°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Tuesday, November 10, 2026</span>
+            <span>No. 130</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/dementia-memory-treatment-brain-puzzle.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>The day’s strongest neuroscience coverage centres on the brain’s hidden architecture: one study suggests Alzheimer’s may begin with damage outside the brain altogether, disrupting nerve-to-muscle communication before memory is affected, while another points to low-frequency theta waves as a master rhythm coordinating thought across the frontal cortex. Together, they hint that the field is moving beyond single-region explanations towards a more connected view of disease and cognition.</p><p>Elsewhere, research continues to probe the practical edges of brain science, from a new cancer therapy that eliminated an aggressive childhood brain tumour in mice to a population study finding no evidence that lifetime exposure to fluoridated water harms cognition or raises dementia risk. The balance of the feed also reflects neuroscience’s broadening scope, with work on the gut-brain pathway behind acquired taste preferences, the mental health effects of psychedelics across age groups, and the social psychology of fleeting human contact.</p><p>There is also a strong undercurrent of how neuroscience is being translated into everyday life: whether in understanding fatigue and “brain fog” after cancer treatment, explaining why some habits become rewarding, or mapping how primates stitch together visual meaning across eye movements. The common thread is a field trying to connect mechanism, behaviour, and public relevance in ways that could reshape treatment, prevention, and even how we think about attention and social connection.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>China, Safety and the Next Wave of AI Systems: Governance, Alignment and New Model Releases Shape the Day</h1>
+
+<p>Today’s AI coverage is defined by a familiar tension: frontier capability is advancing quickly, while the institutions meant to govern it are struggling to keep pace. On one side, new research papers point to deeper questions about alignment, evaluation and how AI systems learn safer behaviour. On the other, policy and ecosystem debates show that the practical realities of AI safety differ sharply across regions, especially between the West and China.</p>
+
+<p>There is also a clear commercial backdrop. Anthropic’s latest model release is being framed as a major competitive moment, while OpenAI is widening ChatGPT Enterprise distribution through AWS Marketplace. Together, these stories suggest a sector still racing on capability, but increasingly preoccupied with whether safety, auditing and governance can be scaled alongside it.</p>
+
+<h2>Key Developments</h2>
+
+<p>The day’s stories cluster around three broad themes: the internationalisation of AI safety, the growing sophistication of technical alignment research, and the push to embed AI products more deeply into enterprise infrastructure. The most striking thread is that “AI safety” is no longer a single conversation. It now spans national policy, model evaluation, research productivity, and the practical mechanics of deploying and auditing systems.</p>
+
+<p>At the same time, there is a growing sense that the field’s assumptions do not travel neatly across borders. A detailed post on China argues that Western safety-building models rely on philanthropic and institutional conditions that simply do not exist in the same form there. That concern sits alongside a wider governance agenda in Europe, where regulators are still trying to answer a basic question: who evaluates the evaluators?</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/AcBzhiaTW9KnB4EBv/the-western-ai-safety-playbook-doesn-t-transfer-to-china-1">The Western AI safety playbook doesn’t transfer to China</a> — A reflective field report argues that Western approaches to building AI safety institutions may backfire if applied uncritically in China, where foreign nonprofit funding is restricted and safety work is more likely to emerge from state-backed institutes, universities and companies.</li>
+  <li><a href="https://www.alignmentforum.org/posts/wPrpnfaNL5JP9i6KT/where-is-all-the-ai-safety-research-uplift">Where is all the AI safety research uplift?</a> — A new discussion suggests AI tools may be accelerating safety research far more than many expected, raising questions about how much of the benefit is real and whether safety work is scaling as fast as capability work.</li>
+  <li><a href="https://arxiv.org/abs/2611.12604v1">Double Blind Evals: Resolving the Dual Confidentiality Dilemma in AI Safety Auditing</a> — This paper tackles a hard practical problem in safety work: how to evaluate powerful systems without exposing sensitive model details or test material, a key issue for credible external auditing.</li>
+  <li><a href="https://arxiv.org/abs/2611.12865v1">Shortcuts and Boundaries: Verifiable RL Misalignment and Contextual Safety Learning</a> — The title alone signals active work on reinforcement learning misalignment, with researchers probing how models may exploit shortcuts and how safety constraints might be learned more robustly.</li>
+  <li><a href="https://arxiv.org/abs/2611.12434v1">Frontier AI Safety and Governance 2026: Risk Understanding and Coordinated Governance</a> — This governance-focused paper points to the continuing effort to map frontier risks and build coordination mechanisms before the next jump in capability.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li><a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-114-who">The EU AI Act Newsletter #114: Who Evaluates the Evaluators?</a> — The EU AI Office is proposing requirements for independent external evaluators of GPAI models with systemic risk, highlighting a growing regulatory focus on testing capacity and oversight quality.</li>
+  <li><a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-114-who">The EU AI Act Newsletter #114: Who Evaluates the Evaluators?</a> — Analysts also examine gaps in incident reporting and the limits of Europe’s current capacity to test advanced models, suggesting that implementation remains as challenging as rule-writing.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/claude-fable-5-2-and-mythos-5-2-cement-anthropics-ai-lead-just-before-its-ipo/">Claude Fable 5.2 and Mythos 5.2 cement Anthropic's AI lead just before its IPO</a> — Anthropic’s newest models are being presented as a major step forward, with reported strengths in physics, cybersecurity and coding, while the company says it has curbed capabilities that could help models improve themselves.</li>
+  <li><a href="https://openai.com/index/chatgpt-enterprise-aws-marketplace">ChatGPT Enterprise now available in AWS Marketplace</a> — OpenAI is making enterprise procurement easier by placing ChatGPT Enterprise inside AWS Marketplace, a move that should widen adoption through existing purchasing and billing channels.</li>
+  <li><a href="https://arxiv.org/abs/2611.12870v1">SWAM: Scaling World Action Models with Cross-Modal Alignment</a> — This research work points to continued momentum in embodied and multimodal AI, especially systems that connect perception with action more effectively.</li>
+  <li><a href="https://arxiv.org/abs/2611.12869v1">Where Does Alignment Emerge and What Does It Mean? A Closer Look at the Platonic Representation Hypothesis</a> — Researchers are revisiting a foundational alignment question: whether useful internal representations emerge naturally in large models, and what that means for interpretability and safety.</li>
+  <li><a href="https://arxiv.org/abs/2611.12886v1">Reframe: Observation-Aligned Multi-Teacher On-Policy Distillation for Agentic Visual Reasoning</a> — Another paper in the day’s batch focuses on agentic visual reasoning, showing how quickly the field is moving beyond text-only systems.</li>
+  <li><a href="https://arxiv.org/abs/2611.12762v1">Sage-Taiyi: A Metacognitive Architecture for Scientific Discovery</a> — This paper reflects a broader trend towards AI systems designed not just to answer questions, but to support scientific discovery and strategic reasoning.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>The EU’s evaluator problem</strong> - Europe’s AI Act debate is moving into implementation, and that means a new question is coming to the fore: who is qualified to test the testers? The newsletter notes that the AI Office is proposing rules for independent external evaluators of high-risk GPAI systems, but also points to weak incident reporting and testing bottlenecks. <a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-114-who">Read more</a></p>
+
+<p><strong>Anthropic’s latest model push</strong> - Anthropic’s release of Claude Fable 5.2 and Mythos 5.2 is being described as a significant competitive advance, with claims of stronger performance in physics, cybersecurity and coding. The company also says it has deliberately limited self-improvement-enabling abilities, underscoring how capability gains are now being paired with explicit safety messaging. <a href="https://the-decoder.com/claude-fable-5-2-and-mythos-5-2-cement-anthropics-ai-lead-just-before-its-ipo/">Read more</a></p>
+
+<p><strong>AI safety beyond the West</strong> - A long-form reflection on AI safety in China argues that Western assumptions about how the field grows do not map cleanly onto Chinese institutions, funding rules or partnership structures. The piece suggests that any serious international safety strategy will need to be far more context-sensitive than many Western advocates have assumed. <a href="https://www.lesswrong.com/posts/AcBzhiaTW9KnB4EBv/the-western-ai-safety-playbook-doesn-t-transfer-to-china-1">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news suggests the AI sector is entering a more mature but more complicated phase. The technical frontier continues to advance, yet the questions around safety are becoming more operational: how to audit models, how to measure research acceleration, and how to build governance systems that work in different political and institutional environments. The field is no longer debating whether safety matters; it is debating how, where and by whom it can be done credibly.</p>
+
+<p>For readers, the key thing to watch is whether governance keeps pace with deployment. Europe is trying to formalise evaluation regimes, companies are shipping more powerful models, and researchers are probing deeper alignment problems at the same time. The result is a landscape in which capability, safety and regulation are all advancing together — but not necessarily at the same speed, or in the same places.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Frontier AI Safety in Search of a Common Rulebook</h1>
+
+<p class="article-lead">A new arXiv paper titled <em>Frontier AI Safety and Governance 2026: Risk Understanding and Coordinated Governance</em> sets out to do something the AI safety field has struggled with for years: turn a sprawling, often abstract debate into a structured account of what frontier model risks look like, how they may emerge, and why coordination across institutions and borders matters. The paper’s central value lies not in a single technical breakthrough, but in its attempt to synthesise risk understanding and governance into one framework.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The paper, published on arXiv under the title <a href="https://arxiv.org/abs/2611.12434v1">Frontier AI Safety and Governance 2026: Risk Understanding and Coordinated Governance</a>, is positioned as a broad analytical treatment of frontier AI safety. From the title alone, it is clear that the authors are not presenting a narrow benchmark, model inspection method, or isolated policy proposal. Instead, they are framing frontier AI governance as a coupled problem: first, understanding the risks posed by increasingly capable systems; second, designing governance arrangements that can coordinate responses before those risks become unmanageable.</p>
+
+<p>That framing matters because it mirrors a growing shift in the field. AI safety work has increasingly moved beyond asking whether a model is “safe” in the abstract, towards asking what kinds of dangerous capabilities appear at scale, how quickly they can diffuse, and what institutions can realistically do about them. The paper appears to anchor itself in that more mature conversation, treating risk assessment and governance design as inseparable rather than separate policy silos.</p>
+
+<h2>Why This Matters</h2>
+<p>Frontier AI systems — the most capable models being built by leading labs — are now widely discussed not just as useful tools, but as systems whose deployment could create new security, economic, and societal pressures. The challenge is that the most serious concerns are often hard to observe directly before they matter. A model may not look dangerous in ordinary use, yet still exhibit capabilities that become harmful when combined with scale, autonomy, or access to real-world systems.</p>
+
+<p>This is why a paper focused on “risk understanding” is significant. In AI governance, vague fears are easy to dismiss and speculative claims are easy to overstate. A synthetic analysis can help separate concrete risk pathways from rhetorical excess. If decision-makers can better understand which frontier risks are plausible, which are already emerging, and which depend on uncertain future breakthroughs, they are better positioned to design proportionate oversight rather than either complacency or panic.</p>
+
+<p>The governance half of the title is equally important. Frontier AI is not developed in a vacuum: it is built by a small number of powerful organisations, deployed across jurisdictions, and often governed by a patchwork of voluntary commitments, corporate policies, and emerging regulation. That makes “coordination” more than a buzzword. Without aligned rules, one actor’s caution can be undercut by another actor’s speed. The result is a classic collective-action problem: every participant may prefer a safer environment, but no single participant can create it alone.</p>
+
+<h2>How It Works</h2>
+<p>Because the source material supplied here does not include the abstract or body text, the paper’s exact framework cannot be reconstructed in full. What can be said from the title is that the paper likely operates at two levels.</p>
+
+<p>First, it addresses <em>risk understanding</em>: a systematic account of what frontier AI risks are, how they arise, and how they might be assessed. In practice, that kind of analysis usually involves distinguishing between different classes of risk — for example, misuse by humans, unintended harmful behaviour, concentration of power, and the possibility that highly capable systems become difficult to control. The phrase “frontier AI” suggests the paper is concerned with the leading edge of model capability, where small increases in performance can have outsized governance consequences.</p>
+
+<p>Second, it addresses <em>coordinated governance</em>: the mechanisms by which institutions can align standards, monitoring, reporting, and intervention across borders and sectors. Coordination can take many forms: shared evaluation practices, disclosure requirements, incident reporting, licensing, international standards, or agreements on when frontier systems should be paused or restricted. The key technical-political question is not simply what rules should exist, but how they can be made legible, enforceable, and consistent across a fragmented global AI ecosystem.</p>
+
+<p>That combination is analytically useful because frontier AI governance tends to fail when these two layers are separated. Risk analysis without governance becomes an academic warning with no enforcement channel. Governance without risk analysis becomes arbitrary or outdated, mis-targeting low-probability issues while missing the ones that matter most. By bringing them together, the paper appears to argue that the field needs a more integrated architecture for both diagnosis and response.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<h2>Implications and Future Directions</h2>
+<p>If the paper’s synthesis is persuasive, its most important implication is that frontier AI safety should be treated as an ongoing institutional process rather than a one-off compliance exercise. That would push the field towards continuous evaluation, periodic reassessment, and cross-border coordination rather than static rules written for a fixed generation of models.</p>
+
+<p>It also suggests a practical lesson for researchers and policymakers: the central problem may not be identifying a single catastrophic failure mode, but managing a shifting portfolio of risks as frontier systems improve. In that sense, governance becomes less like building a wall and more like building a public-health infrastructure — one that can monitor new threats, share information quickly, and update rules as evidence changes.</p>
+
+<p>Still, the title itself hints at unresolved tension. “Risk understanding” implies the field does not yet have a settled taxonomy of frontier harms; “coordinated governance” implies that even if risks are identified, collective action remains difficult. Those are serious uncertainties, not minor footnotes. A major challenge for future work will be converting high-level concern into operational thresholds: what exactly should trigger stronger oversight, and who decides?</p>
+
+<h2>The Bigger Picture</h2>
+<p>The paper fits into a broader maturation of AI safety as a discipline. Early debates often centred on whether advanced AI was dangerous at all. The newer conversation is more granular and more institutional: which capabilities matter, which evaluations are credible, what incentives drive risky deployment, and how states and firms can cooperate without freezing innovation entirely.</p>
+
+<p>That shift matters because frontier AI governance is increasingly a question of systems, not slogans. Technical safety work, policy design, international relations, and corporate strategy are converging around the same bottleneck: the world has powerful model builders, but no universally accepted framework for deciding when capability becomes danger. A paper like this is important precisely because it tries to name that bottleneck and treat it as a coordination problem, not merely a technical one.</p>
+
+<p>In that sense, <em>Frontier AI Safety and Governance 2026: Risk Understanding and Coordinated Governance</em> represents a familiar but still unfinished ambition in AI safety: to build a language that is precise enough for engineers, credible enough for policymakers, and flexible enough for a technology that is still changing under our feet.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2611.12434v1">arXiv</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>The Almanack: Today’s Neuroscience News</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s strongest theme is that the brain’s work may be less about static circuits than about motion: how signals travel, synchronise and change over time. A new review of Michael W. Cole’s <em>Brain Flows</em> argues that dynamic signal movement underpins much of cognition, while fresh experimental work points to rhythms and wave patterns as the brain’s internal traffic system.</p>
+<p>That rhythmic picture shows up across several stories. Researchers at MIT report that low-frequency theta waves help organise frontal-cortex activity during flexible thinking, while a separate primate study suggests the brain stitches meaning together across eye movements with a rapid “semantic novelty signal”. These findings add to a growing view that cognition is not built from isolated moments, but from coordination across time, space and frequency.</p>
+<p>On the clinical side, the most striking signal is that some disease processes may begin far earlier—and farther from the brain—than once assumed. One study suggests inherited Alzheimer’s-related mutations can disrupt nerve-to-muscle connections outside the brain and spinal cord, potentially helping explain early balance and coordination problems. Other work points to practical possibilities, from an oxaloacetate supplement that improved post-cancer brain fog to a large epidemiological study finding no evidence that fluoridated drinking water harms cognition in older adults.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>MIT researchers say low-frequency theta waves appear to coordinate activity in the frontal cortex, synchronising spikes and shaping faster beta and gamma rhythms during flexible cognition (<a href="https://neurosciencenews.com/theta-wave-cognition-neuroscience-32394/">source</a>).</li>
+  <li>Scientists studying humans and monkeys found evidence of a rapid “semantic novelty signal” that helps the brain maintain meaning across eye movements, offering a clearer picture of how we understand dynamic scenes (<a href="https://neurosciencenews.com/primate-vision-eye-movement-32393/">source</a>).</li>
+  <li>A review of Michael W. Cole’s new book argues that the brain is best understood as a system of moving signals, though the review also notes gaps around single-cell and theoretical work that could have strengthened the case (<a href="https://www.thetransmitter.org/reviews/what-brain-flows-gets-right/">source</a>).</li>
+  <li>Autism-related roundup coverage from The Transmitter highlights new work on language development during the first 1,000 days, an especially sensitive window for early brain and communication development (<a href="https://www.thetransmitter.org/spectrum/language-development-during-the-first-1000-days-and-more/">source</a>).</li>
+  <li>Researchers also report that brief, friendly encounters with strangers may meaningfully reduce loneliness by providing small but psychologically potent moments of social recognition (<a href="https://neurosciencenews.com/stranger-loneliness-psychology-32395/">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>One study suggests inherited Alzheimer’s-linked mutations may disrupt nerve-to-muscle connections before the brain or spinal cord are directly involved, raising the possibility of earlier warning signs and new places to look for intervention (<a href="https://www.sciencedaily.com/releases/2026/11/261108233103.htm">source</a>).</li>
+  <li>A large population study from Ireland found no evidence that lifetime exposure to fluoridated drinking water is associated with cognitive decline or dementia risk in older adults, a result likely to inform public health debates (<a href="https://neurosciencenews.com/water-fluoride-cognition-aging-32396/">source</a>).</li>
+  <li>UCLA researchers report that an oxaloacetate supplement improved memory, concentration, mental clarity and fatigue in breast cancer survivors experiencing brain fog after treatment (<a href="https://www.sciencedaily.com/releases/2026/11/261104084013.htm">source</a>).</li>
+  <li>Scientists at UC San Francisco say an engineered CAR-T therapy eliminated aggressive diffuse midline glioma in mouse models, a notable early step towards immunotherapy for one of the deadliest childhood brain cancers (<a href="https://www.sciencedaily.com/releases/2026/11/261104084009.htm">source</a>).</li>
+  <li>A large observational study reports that common osteoporosis drugs were associated with a lower risk of dementia in older adults, hinting that medicines designed for bone health may have unexpected brain benefits (<a href="https://www.sciencedaily.com/releases/2026/11/261108233037.htm">source</a>).</li>
+  <li>Another study found that classic psychedelics were linked with lower anxiety and depression in younger adults, though the association disappeared with age, underscoring how treatment effects may depend strongly on life stage (<a href="https://neurosciencenews.com/psychedelics-depression-anxiety-psychopharmacology-32398/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>There is no direct artificial intelligence headline in today’s batch, but several stories speak directly to the logic that underpins modern AI research: timing, coordination and prediction. The theta-wave study is particularly relevant, because it suggests the brain uses a low-frequency control signal to organise faster activity—an idea that resembles layered control in machine learning systems, where slower modules can help steer more rapid computations.</p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 4-CONTINUED: NEURO HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+<p>The primate vision work points in a similar direction. If the brain is continuously stitching together fragmented input into stable meaning, then neuroscience is edging closer to principles that AI systems also struggle with: integrating partial observations over time, handling novelty, and maintaining context across changing inputs. For researchers building brain-inspired models, today’s findings offer a reminder that intelligence may depend less on raw processing power than on elegant coordination.</p>
+              </div>
+          </div>
+          
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Alzheimer’s May Start Sending Warning Signals Beyond the Brain</h1>
+
+<p class="article-lead">For decades, Alzheimer’s has been treated as a disease of the brain alone — a disorder defined by memory loss, confusion and decline in cognition. Now researchers at the University of Central Florida say some of its earliest warning signs may emerge elsewhere: at the nerve connections that drive muscle movement, even when the brain and spinal cord are absent from the picture.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The new study, led by <strong>James Hickman</strong> of UCF’s Nanoscience Technology Center and research professor <strong>Xiufang “Nadine” Guo</strong>, examined whether inherited Alzheimer’s mutations can directly disturb the peripheral nervous system. Working with scientists at the healthcare technology company <strong>Hesperos</strong>, the team used a <strong>human-on-a-chip</strong> platform to build a miniature model of the <strong>neuromuscular junction</strong> — the site where a motor neuron signals a muscle to contract. Crucially, the system was designed without a brain or spinal cord.</p>
+
+<p>In that stripped-down model, the researchers combined healthy muscle cells with motor neurons derived from stem cells carrying mutations linked to <strong>familial Alzheimer’s disease</strong>, the rare inherited form that often appears between ages 40 and 65. They then measured how well the altered nerve cells communicated with the muscle tissue. The result: Alzheimer’s-associated mutations disrupted normal nerve-to-muscle function. As the study’s authors put it, this is the first time such deficits in the <strong>peripheral nervous system</strong> have been shown to arise directly from these mutations. The work appears in <em>Alzheimer’s &amp; Dementia: The Journal of the Alzheimer’s Association</em> and was funded by the <strong>National Institute on Aging</strong>. <a href="https://doi.org/10.1002/alz.71281">Journal reference</a></p>
+
+<h2>Why This Matters</h2>
+<p>Alzheimer’s is usually discussed as a condition that erodes memory and reasoning. But clinicians have long observed that some patients also develop physical symptoms — changes in <strong>walking, balance and coordination</strong> — before obvious cognitive decline becomes apparent. That pattern has been difficult to explain. Are these movement problems simply downstream effects of damage in the brain, or can the disease also act directly on the body’s wider nerve network?</p>
+
+<p>This study strengthens the second possibility. If Alzheimer’s-related mutations can impair motor function outside the brain, then the disease may not begin — or behave — in a single place. That matters for two reasons. First, it could help explain why early symptoms are so variable from person to person. Second, it suggests that treatments aimed only at the central nervous system may miss part of the disease process. Hickman said the findings mean that drugs targeting the brain “may not fix problems in the rest of the body.”</p>
+
+<p>There is also a practical clinical implication: if motor changes can be detected early in some patients, tests of gait, coordination or nerve-to-muscle activity might one day help flag disease before more obvious neurological symptoms develop. Guo said, “Motor deficits may be an earlier indication [of Alzheimer’s]. If we can detect those changes and intervene earlier, that could help delay the onset of central nervous system symptoms.”</p>
+
+<h2>How It Works</h2>
+<p>The key biological structure in this research is the <strong>neuromuscular junction</strong>. This is the hand-off point where a motor neuron carries an electrical signal to muscle. When the signal arrives, it triggers chemical communication that causes the muscle fibre to contract. Every voluntary movement depends on that circuit functioning properly.</p>
+
+<p>The researchers used their miniature system to test two practical read-outs: how consistently nerve signals prompted muscle contraction, and how long the muscle could keep contracting before tiring. Those measures capture the basic reliability of the nerve-muscle relationship and resemble the kinds of functional checks doctors use when they test reflexes. “You can’t move unless the motor circuit works,” Hickman said. “When a doctor taps your knee to check your reflex, they’re testing that exact connection.”</p>
+
+<p>Because the model contained no brain or spinal cord, any changes in function had to arise from the peripheral cells themselves. That design choice is what makes the experiment so important. It separates out the neuromuscular junction from the central nervous system and shows that Alzheimer’s-linked mutations can disrupt signalling at the body’s edges, not just in the brain’s circuits. The authors also argue that human-on-a-chip platforms offer an advantage over conventional animal models, which do not always replicate human disease accurately.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The most immediate implication is conceptual: Alzheimer’s may need to be understood more broadly than a purely brain-centred disease. If peripheral nerve dysfunction is part of the picture, then researchers may need to look for biomarkers and therapeutic targets outside the brain as well as within it.</p>
+
+<p>The longer-term clinical promise lies in early detection. Movement-based screening is not yet a diagnostic tool for Alzheimer’s, and this study does not prove that motor symptoms always come first in patients. The authors are careful on that point. Their findings come from a laboratory model of familial Alzheimer’s, not from direct tracking of symptom order in people. Even so, the results offer a testable hypothesis: in some patients, subtle changes in walking, balance or coordination could provide an early signal of disease-related change.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>The study also points to a treatment challenge. If the brain and peripheral nervous system are affected differently, one therapy may not address both. That makes the search for effective interventions more complicated — but also more precise. Future research may need to examine whether treatments can preserve physical function alongside cognition, rather than treating them as separate problems.</p>
+
+<p>Beyond Alzheimer’s itself, the work argues for wider use of human-on-a-chip systems in drug development and disease modelling. Hickman said these platforms allow scientists to study disease “in a way that’s closer to what actually happens in the human body,” and to spot both promise and failure earlier in the development process. Because such systems use human cells and can reproduce interactions between tissues, they may help identify mechanisms that are missed in simpler cell cultures or in animals.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The article’s strongest comments come from the study team itself. Guo emphasised the possibility of early intervention if motor changes can be identified in time. Hickman stressed the novelty of the peripheral nervous system finding and its treatment implications. Together, their remarks frame the work as both a biological discovery and a reminder that disease can spread across systems in ways that single-organ models may overlook.</p>
+
+<h2>The Bigger Picture</h2>
+<p>The study fits a broader trend in neuroscience: moving away from neat, brain-only explanations for disorders that affect the whole person. Alzheimer’s has often been treated as a problem of plaques, memory and neuronal loss in the central nervous system. But this research suggests that disease biology may reach further, into the nerves that power movement and daily function. That shift matters because it widens the field of vision for diagnosis, treatment and prevention.</p>
+
+<p>It also echoes a wider scientific lesson: human physiology is interconnected, and models that ignore those connections can miss important disease signals. In that sense, the UCF work is not just about Alzheimer’s. It is also about the growing effort to build experimental systems that reflect the body more faithfully — and, by extension, to understand complex disease as a network problem rather than a single-site failure.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/11/261108233103.htm">ScienceDaily / University of Central Florida</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1002/alz.71281">Evaluating the peripheral nervous system pathology of Alzheimer’s disease utilizing a functional human NMJ microphysiological system</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Koordination</strong> - coordination<br><em>Die Koordination von Bewegungen kann schon vor den ersten Gedächtnisproblemen auffällig sein. (Coordination of movements can become noticeable before the first memory problems.)</em></li><li><strong>die Nerven-Muskel-Verbindung</strong> - nerve-muscle connection<br><em>Die Forschenden untersuchten, ob die Nerven-Muskel-Verbindung durch die Mutation gestört wird. (The researchers investigated whether the nerve-muscle connection is disrupted by the mutation.)</em></li><li><strong>der Fachartikel</strong> - specialist article<br><em>Im Fachartikel wird erklärt, warum die ersten Anzeichen auch ausserhalb des Gehirns auftreten können. (The specialist article explains why the first signs can also appear outside the brain.)</em></li><li><strong>das Governance-Modell</strong> - governance model<br><em>Ein gutes Governance-Modell soll festlegen, wer Entscheidungen trifft und wer Verantwortung trägt. (A good governance model should set out who makes decisions and who bears responsibility.)</em></li><li><strong>einschätzen</strong> - to assess / evaluate<br><em>Die Wissenschaftler müssen einschätzen, wie gross die Gefahr für Fehlentwicklungen ist. (The scientists must assess how great the danger of misdevelopments is.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Relativsätze mit die / der / das</h3>
+    <p>Relativsätze verbinden zwei Informationen über dieselbe Person, Sache oder Situation. Sie beginnen oft mit die, der, das, denen oder dessen und geben zusätzliche Details, ohne einen neuen Hauptsatz zu starten. Das Verb steht am Ende des Relativsatzes. Beispiel: Die Studie, die aus den USA stammt, untersucht frühe Warnsignale. Hier beschreibt der Relativsatz welche Studie gemeint ist.</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Zuordnen) - Ordne die Aussagen den kurzen Texten zu. Achte auf die Informationen über frühe Symptome, das Modell mit menschlichen Zellen und mögliche Folgen für Diagnose und Behandlung.</h3><div class="lesen-texts"><p><strong>A:</strong> In kleinen Laborsystemen aus menschlichen Zellen fanden Forschende Hinweise darauf, dass die Krankheit nicht erst im Gehirn beginnt.</p><p><strong>B:</strong> Einige Betroffene hatten schon vorher Probleme mit dem Gleichgewicht, dem Gehen und der Koordination.</p><p><strong>C:</strong> Die Entdeckung könnte helfen, Alzheimer früher zu erkennen und Behandlungen besser zu planen.</p></div><ol><li>Diese Aussage passt zu einem Text, der erklärt, dass erste Warnzeichen schon vor Problemen mit dem Gedächtnis sichtbar sein können. <span class="match-blank">Text: ____</span></li><li>Diese Aussage passt zu einem Text, der die Forschung mit Mini-Labors aus menschlichen Zellen beschreibt. <span class="match-blank">Text: ____</span></li><li>Diese Aussage passt zu einem Text, der von neuen Folgen für Diagnose und Therapie spricht. <span class="match-blank">Text: ____</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Warum deutsche Medien oft über Forschung berichten</strong></p>
+    <p>In Deutschland haben Wissenschaftsnachrichten einen festen Platz in vielen Tagesmedien und auf öffentlich-rechtlichen Websites wie tagesschau.de oder Deutschlandfunk Nova. Viele Artikel erklären Forschung so, dass auch Nicht-Fachleute sie verstehen können — ideal für Lernende, die aktuelle Themen auf Deutsch lesen möchten.</p>
+    <p><a href="https://www.tagesschau.de/wissen/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>Would you rather read a short science article like this every day, or only one longer article per week? Why?</li><li>Have you ever noticed a health topic first in a non-medical sign, like balance, sleep or tiredness? What happened?</li><li>Do you think new research should be explained more carefully in the news, or more simply for the general public?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> This mirrors selective reading (Lesen Teil 3/4): finding the one specific detail or opinion that matches, not overall comprehension. Precision on keywords matters more than understanding every sentence.</p></div><ol><li>Item Diese Aussage passt zu einem Text, der erklärt, dass erste Warnzeichen schon vor Problemen mit dem Gedächtnis sichtbar sein können. &rarr; B</li><li>Item Diese Aussage passt zu einem Text, der die Forschung mit Mini-Labors aus menschlichen Zellen beschreibt. &rarr; A</li><li>Item Diese Aussage passt zu einem Text, der von neuen Folgen für Diagnose und Therapie spricht. &rarr; C</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

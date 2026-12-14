@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | December 8, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">≡</span>
+                    <span class="weather-temp">7°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Rainy</div>
+                <div class="weather-details">11°C / 1°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Tuesday, December 8, 2026</span>
+            <span>No. 154</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://neurosciencenews.com/files/2026/12/alpha-synuclein-flow-neuroscience.jpg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In neuroscience, today’s most consequential story is the debate over what counts as durable, explainable progress. Tara Mahfoud’s excerpt on the Human Brain Project offers a postmortem on one of Europe’s grandest attempts to map the brain, while new research on Parkinson’s points to a strikingly physical mechanism: gentle fluid flow inside the brain may accelerate toxic protein clumping. Together, they capture two sides of the field — big institutional ambition on one hand, and finely measured mechanistic discovery on the other.</p><p>Other neuroscience studies widen the lens. Work on speech shows that the brain does not neatly separate rhythm from grammar, but blends them dynamically as we listen to natural language; a separate study of aggression suggests that male and female brains may organise the same behaviour through markedly different neural circuits. Meanwhile, a report on first impressions challenges the long-held cliché that words barely matter, arguing instead that language, body language and vocal delivery each pull distinct psychological levers.</p><p>On the AI and computational side, the day’s most notable theme is the search for deeper principles. An essay on the universality of geometric computation argues that brains and machines may obey scientific laws that could sharpen AI safety thinking, a reminder that the field is moving beyond scale alone towards theory. The broader feed also reflects a research ecosystem increasingly shaped by crossovers: AI methods in biology, biology-inspired computation, and a growing appetite for ideas that can be tested across disciplines rather than in isolation.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI Safety, Regulation and Tooling Move in Step as December’s News Mixes Law, Labs and Launches</h1>
+
+<p>Today’s AI news paints a picture of a field moving on several fronts at once: regulators are hardening rules on harmful synthetic content, researchers are pressing labs for better feedback on safety methods, and new technical work continues to push generative systems towards more reliable performance. The result is a familiar but important pattern for the sector: innovation is accelerating even as governance becomes more specific and more demanding.</p>
+
+<p>The clearest policy signal comes from Europe, where the AI Act’s ban on systems that generate non-consensual intimate material and child sexual abuse material has now taken effect. At the same time, a detailed monthly monitor of China’s AI safety regulation suggests courts and commentary there are beginning to distinguish between software agents and embodied systems such as robots and autonomous vehicles, a shift that could matter greatly for liability standards.</p>
+
+<h2>Key Developments</h2>
+
+<p>Across the day’s reporting, one theme stands out: AI governance is becoming less abstract and more operational. Rather than broad warnings about “AI risk” in the abstract, the most consequential updates concern concrete mechanisms — liability rules, evidence standards, content bans and transparency expectations — that will shape how systems are built, deployed and defended in court.</p>
+
+<p>Meanwhile, the technical literature continues to widen. New papers touch on reward alignment for video generation, multimodal data fusion, interaction quality in multi-turn dialogue, and ways to measure whether safety research is actually informing frontier model behaviour. That combination of policy tightening and research specialisation suggests the field is maturing, but also fragmenting into more targeted questions that will matter in practice.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><strong>Labs urged to close the safety feedback gap</strong> — A new essay argues that frontier labs should routinely report what they observe when applying independent safety methods to proprietary models, so outside researchers are not forced to work blind. The author frames this as a small procedural change with potentially outsized impact on the quality of AI safety research. <a href="https://www.lesswrong.com/posts/j7FBW5aQ6mbpYat24/the-missing-feedback-loop-in-ai-safety-research">Read more</a></li>
+  <li><strong>Assurance in AI safety remains an open problem</strong> — Another safety-focused article asks how we would know whether optimisation methods are truly making systems safer, highlighting the difficulty of turning promising techniques into evidence-backed assurance. The piece underscores a central issue for the field: good intentions and theoretical appeal are not the same as demonstrated safety. <a href="https://arxiv.org/abs/2612.11547v1">Read more</a></li>
+  <li><strong>Attention misalignment in multi-turn interaction</strong> — A new paper examines how an AI system’s attention can drift away from what matters most across a conversation, a concern that is especially relevant for assistants handling long, iterative exchanges. The work points to the ongoing challenge of keeping models aligned with user intent over multiple turns. <a href="https://arxiv.org/abs/2612.11568v1">Read more</a></li>
+  <li><strong>Video generation alignment gets a physics-first approach</strong> — Research on inference-time reward alignment for video generation suggests a push towards models that prioritise physical plausibility before aesthetic polish. That matters for safety and reliability, because more convincing output is not necessarily more truthful or more controllable. <a href="https://arxiv.org/abs/2612.11706v1">Read more</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li><strong>EU nudification ban now in force</strong> — The AI Act’s prohibition on AI systems that generate non-consensual intimate material and child sexual abuse material has taken effect, marking one of the law’s most visible early enforcement moments. The move shows the Act is no longer just a framework on paper, but is beginning to bite on specific harms. <a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-116-nudification">Read more</a></li>
+  <li><strong>China monitor says courts are distinguishing software from embodied AI</strong> — A monthly review of China’s AI safety regulation reports that courts are treating software-based generative AI differently from physical systems such as robots and autonomous vehicles. The commentary suggests a more demanding duty of care may apply as systems become more autonomous and more embodied. <a href="https://www.lesswrong.com/posts/DxBm3G6iyzg5gaTLW/china-ai-safety-regulation-monthly-monitor-issue-2-october-1">Read more</a></li>
+  <li><strong>Liability may hinge on fault, not harm alone</strong> — The same China-focused monitor notes that the Supreme People’s Court’s Opinion appears to use a fault-based approach for software-based generative AI. That could make it harder for claimants to establish liability without showing provider negligence or another fault element. <a href="https://www.lesswrong.com/posts/DxBm3G6iyzg5gaTLW/china-ai-safety-regulation-monthly-monitor-issue-2-october-1">Read more</a></li>
+  <li><strong>Stricter standards for autonomous systems</strong> — The monitor also says producers of robots and autonomous vehicles may face product-liability-style treatment under China’s Product Quality Law. If this interpretation holds, embodied AI could face a tougher legal regime than purely digital tools. <a href="https://www.lesswrong.com/posts/DxBm3G6iyzg5gaTLW/china-ai-safety-regulation-monthly-monitor-issue-2-october-1">Read more</a></li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li><strong>Video generation research aims for better alignment</strong> — A paper titled <em>Physics First, Aesthetics Later</em> proposes efficient inference-time reward alignment for video generation, suggesting a route to models that better respect physical constraints while still producing polished results. <a href="https://arxiv.org/abs/2612.11706v1">Read more</a></li>
+  <li><strong>Multimodal fusion work leans into interpretability</strong> — Researchers have proposed an approach using optimal transport alignment and feature graph embedding to improve interpretable multimodal data fusion. The emphasis on interpretability reflects a broader shift from pure accuracy towards systems that can be inspected and explained. <a href="https://arxiv.org/abs/2612.11624v1">Read more</a></li>
+  <li><strong>Dialogue research targets user attention</strong> — <em>What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction</em> looks at how systems prioritise information across a conversation. The topic is directly relevant to assistants, agents and customer-facing tools that must stay on task over time. <a href="https://arxiv.org/abs/2612.11568v1">Read more</a></li>
+  <li><strong>New CLI tool brings reasoning to local workflows</strong> — Simon Willison’s latest write-up describes an LLM command-line tool with reasoning features, OpenAI endpoint support and integration with Datasette. It is a reminder that much of AI’s practical momentum still comes from developer tools rather than headline-grabbing model launches. <a href="https://simonwillison.net/2026/Dec/7/llm/">Read more</a></li>
+  <li><strong>Suno explores music transparency labelling</strong> — Suno says it wants to label AI music by human effort, though it has not explained how it measures creativity. The initiative could become an important test case for transparency in generative media, if the company can make the metric intelligible and credible. <a href="https://the-decoder.com/suno-wants-to-label-ai-music-by-human-effort-but-wont-explain-how-it-measures-creativity/">Read more</a></li>
+  <li><strong>Start-up activity remains active, if uneven</strong> — A German start-up round-up mentions Langdock among several companies in a broader market update, suggesting continued appetite for AI product companies even as the funding environment looks more selective. <a href="https://www.deutsche-startups.de/2026/12/08/tigershark-science-pre-seed-gap-formo-dawn-capital-cellbricks-langdock-pretty/">Read more</a></li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>The EU AI Act Newsletter #116: Nudification Ban Takes Effect</strong> - Europe’s AI rulebook has reached a visible enforcement milestone with the ban on systems that generate non-consensual intimate material and child sexual abuse material now in force. The move is likely to shape compliance priorities for developers of image, video and audio tools, especially those exposed to abuse risks. <a href="https://artificialintelligenceact.substack.com/p/the-eu-ai-act-newsletter-116-nudification">Read more</a></p>
+
+<p><strong>China AI Safety Regulation Monthly Monitor, Issue 2 (October 2026)</strong> - The latest monitor suggests Chinese courts are starting to draw sharper legal lines between software agents and embodied AI systems. If those distinctions harden, they could influence how liability is assigned for everything from chatbots to robots and autonomous vehicles. <a href="https://www.lesswrong.com/posts/DxBm3G6iyzg5gaTLW/china-ai-safety-regulation-monthly-monitor-issue-2-october-1">Read more</a></p>
+
+<p><strong>The Missing Feedback Loop in AI Safety Research</strong> - This essay argues that safety research is hampered by a lack of routine reporting from labs when external methods are tested on frontier systems. Its core claim is simple but consequential: without feedback, outside researchers cannot know which ideas actually work on the models that matter most. <a href="https://www.lesswrong.com/posts/j7FBW5aQ6mbpYat24/the-missing-feedback-loop-in-ai-safety-research">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s stories reinforce a shift from broad AI anxiety to practical governance. Regulators are no longer discussing abstract futures alone; they are targeting specific harms such as sexual deepfakes and beginning to define how liability should work for autonomous systems in the real world. That is a sign the policy debate is moving from principle to enforcement, with courts and regulators increasingly central to the story.</p>
+
+<p>At the same time, the research agenda is becoming more introspective. Safety researchers are asking not only how to align models, but how to know whether alignment methods truly generalise, while product teams are experimenting with transparency labels, reasoning tools and more interpretable architectures. Readers should watch for two developments in the months ahead: whether labs become more willing to share hard evidence about model behaviour, and whether legal systems continue to treat embodied AI as something qualitatively different from software alone.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI Safety, the Hard Question: When Does Optimisation Become Assurance?</h1>
+
+<p class="article-lead">The latest conceptual paper on AI safety cuts to a deceptively simple question: if a system performs well, how do we know it is actually safe? Rather than treating “safety” as a vague aspiration, the paper argues that the field still lacks a clear answer to what should count as evidence of assurance — and that gap sits at the heart of the AI safety problem.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The paper, <a href="https://arxiv.org/abs/2612.11547v1">“AI Safety: How Would We Know? Optimisation, Evidence, and Assurance”</a>, is a conceptual contribution rather than an empirical result. Its central intervention is to separate three ideas that are often blurred together in AI discussions: an AI system can be highly optimised, it can appear to behave well in tests, and it can still remain unassured — meaning we may not have strong grounds to believe it will stay safe in the real world.</p>
+<p>The authors focus on what counts as evidence for safety. That is a crucial distinction because much of modern machine learning is built around optimisation: models are trained to minimise loss, maximise reward, or satisfy a target objective. But optimisation, by itself, does not guarantee that the resulting system is safe under all relevant conditions. The paper’s value lies in making that epistemic gap — the gap between good performance and justified confidence — the centre of analysis.</p>
+
+<h2>Why This Matters</h2>
+<p>AI safety debates often run into a practical problem: organisations can show that a model works well on benchmarks, follows instructions in demos, or passes red-team tests, yet these demonstrations may not settle the deeper question of whether the system is safe when deployed at scale. The paper addresses that issue directly by asking how we should reason from observed behaviour to assurance about future behaviour.</p>
+<p>That matters because the stakes are not just technical. As AI systems are used in more consequential settings, from content generation to decision support, society increasingly needs more than performance claims. We need standards for trust. The paper argues that without a clearer theory of evidence, safety claims risk becoming a matter of rhetoric, impression management, or overconfidence rather than robust justification.</p>
+
+<h2>How It Works</h2>
+<p>The paper’s conceptual framework hinges on the difference between <em>optimisation</em> and <em>assurance</em>. Optimisation describes how systems are built: designers shape model behaviour by tuning data, objectives, reward functions, and evaluation procedures. Assurance, by contrast, is about the strength of the evidence that a system will remain safe in the settings that matter.</p>
+<p>In this framing, passing tests is not the same as proving safety. A model may look reliable in a controlled evaluation because the test environment misses the conditions under which failure would matter most. The problem is not merely that tests are incomplete; it is that safety is a property of behaviour across a space of possible situations, while evidence is always gathered from a limited sample. The paper uses this tension to show why the field needs more than ad hoc reassurance.</p>
+<p>That distinction also helps explain why safety is such a stubborn challenge in machine learning. Systems are often trained and assessed under distributions that differ from the real world. If the deployment context shifts, if the system encounters novel inputs, or if the model has learned an internal strategy that generalises poorly, then strong performance on standard evaluations may offer only weak assurance. The paper’s point is not that evaluations are useless, but that they must be interpreted as evidence with limits, not as final proof.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>If the paper’s argument is taken seriously, it pushes AI safety away from a simple question — “Does the model work?” — towards a harder one: “What kind of evidence would justify believing it is safe enough for this context?” That has implications for research, regulation, and deployment. Safety engineering may need to become more explicit about what level of assurance is being claimed, for which risks, and on what basis.</p>
+<p>The paper also suggests a broader agenda for future work: developing better forms of evidence that connect laboratory evaluations to real-world reliability. That could mean stronger robustness testing, more careful modelling of failure modes, or new conceptual tools for thinking about confidence under uncertainty. But the paper does not pretend that a simple checklist will solve the problem. The central uncertainty remains: optimisation can improve behaviour, but it does not automatically convert into assurance.</p>
+<p>This framing is especially important because AI systems are increasingly judged by visible competence. In that environment, the temptation is to infer safety from fluency, helpfulness, or benchmark success. The paper warns against that leap. Assurance requires an argument, not just a demo.</p>
+
+<h2>The Bigger Picture</h2>
+<p>The paper fits into a wider shift in AI safety from asking whether systems are powerful to asking whether we can trust them. That shift matters because many of the field’s hardest problems are epistemic rather than purely engineering-based. We do not just need models that behave well; we need ways of knowing, with appropriate confidence, that they will continue to do so when conditions change.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+<p>Seen that way, the paper speaks to one of AI’s defining tensions: the more capable systems become, the less adequate it is to rely on intuition, small test suites, or performance metrics alone. The challenge is not merely to optimise for safety-related goals, but to build a science of assurance that can tell us when those goals have really been met. On the authors’ account, that is the question the field still cannot answer well enough — and until it can, claims of AI safety will remain incomplete.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2612.11547v1">arXiv</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience News Summary</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s neuroscience reporting mixes big-picture reflection with solid, mechanistic science. The sharpest research papers probe how the brain handles speech, aggression and pathological protein aggregation, while other pieces explore how new lab methods and computational ideas are changing the field’s toolkit.</p>
+<p>The day’s likely headline story — a sociological postmortem of Europe’s Human Brain Project — deserves full-page treatment elsewhere in this issue. Beyond that, several studies stand out for their practical relevance: one links gentle brain fluid flow to faster Parkinson’s-related protein clumping, another shows how the brain integrates rhythm and grammar in everyday speech, and a third finds that male and female brains organise aggression in strikingly different ways.</p>
+<p>There is also a clear thread connecting neuroscience and artificial intelligence. Researchers are increasingly using AI to identify appetite-regulating peptides, while theoretical work is borrowing ideas from geometry and computation in the brain to think about AI safety and machine intelligence more broadly.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Researchers recorded brain activity during natural storytelling and found that prosody and grammar are processed together, not in separate compartments, suggesting the brain constantly uses sound and sentence structure to interpret meaning (<a href="https://neurosciencenews.com/speech-meaning-neuroscience-32461/">source</a>).</li>
+  <li>A study of aggressive behaviour in mice found that male and female brains recruit different neural circuits even when fights last the same amount of time, hinting that the organisation of aggression is sex-dependent at a systems level (<a href="https://neurosciencenews.com/agression-neural-pathways-neuroscience-32460/">source</a>).</li>
+  <li>Scientists reported that the brain’s gentle fluid movement can mechanically compress alpha-synuclein clusters, helping them seed the toxic fibres implicated in Parkinson’s disease and Lewy body dementia (<a href="https://neurosciencenews.com/alpha-synuclein-parkinsons-flow-32463/">source</a>).</li>
+  <li>Work on speech and social perception challenged the old claim that body language accounts for 93% of a first impression, finding instead that words drive competence judgements while tone and delivery shape warmth and other impressions (<a href="https://neurosciencenews.com/speech-body-language-psychology-32462/">source</a>).</li>
+  <li>In a notable example of science commentary rather than primary research, sociologist Tara Mahfoud offers a postmortem of the Human Brain Project and what it reveals about large-scale brain science in Europe (<a href="https://www.thetransmitter.org/community/a-brain-for-europe-an-excerpt-mahfoud/">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>The Parkinson’s finding may help explain why alpha-synuclein pathology spreads in the living brain, pointing to new ways of thinking about disease progression and potential interventions (<a href="https://neurosciencenews.com/alpha-synuclein-parkinsons-flow-32463/">source</a>).</li>
+  <li>Researchers used artificial intelligence and human biobank genetics to identify two naturally occurring peptides that reduced food intake and fat mass in animal models without the nausea or muscle loss often seen with GLP-1 drugs (<a href="https://neurosciencenews.com/brp-peptides-obesity-neuroscience-32459/">source</a>).</li>
+  <li>A roundup for autism researchers highlights new tools and resources that could improve study design, data analysis and collaboration across the field (<a href="https://www.thetransmitter.org/spectrum/new-tools-and-resources-for-autism-researchers-and-more/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>One of today’s clearest AI-neuroscience stories comes from obesity research, where machine learning helped uncover two natural peptides, BRP and BRP3, that may suppress appetite through brain circuits independent of GLP-1 pathways. That sort of discovery pipeline — using AI to sift biology for unexpected therapeutic signals — is becoming one of the most promising bridges between computation and brain medicine (<a href="https://neurosciencenews.com/brp-peptides-obesity-neuroscience-32459/">source</a>).</p>
+<p>On the theoretical side, a Transmitter essay argues that the brain may point towards “geometric computation” — a framework that could matter not only for neuroscience but also for the future of safe and interpretable AI. The broader message is that brain science is no longer just borrowing tools from computer science; it is increasingly helping to shape the questions AI researchers ask about intelligence itself (<a href="https://www.thetransmitter.org/artificial-intelligence/the-universality-of-geometric-computation-in-brains-and-machines/">source</a>).</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Brain Fluid Flow May Help Trigger the Protein Clumps Behind Parkinson’s</h1>
+
+<p class="article-lead">A new physics-led study suggests that the brain’s own fluid motion may do more than bathe tissue and carry nutrients: it may also help drive the dangerous clumping of alpha-synuclein, the protein linked to Parkinson’s disease and Lewy body dementia. Researchers at Tokyo Metropolitan University found that gentle flow can squeeze tiny pre-existing protein clusters into dense seeds that rapidly grow into toxic fibres.</p>
+            <div class="article-image">
+                <img src="https://neurosciencenews.com/files/2026/12/Vocal-Pitch-and-Variety-Shape-Trust-in-90-Seconds-390x390.jpg" alt="This shows two people speaking. Caption reads &quot;Vocal Pitch and Variety Shape Trust in 90 Seconds&quot;." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>For years, scientists have known that alpha-synuclein can misfold into long, thread-like fibrils that are a hallmark of Parkinson’s disease and Lewy body dementia. What has been harder to explain is why simple shaking or stirring of a protein solution can speed up this process so dramatically. In work led by Professor Rei Kurita at <a href="https://tmu.ac.jp">Tokyo Metropolitan University</a>, the team used <strong>small-angle X-ray scattering</strong> (SAXS) to watch what happens in solution at nanoscale resolution. Their measurements showed that once alpha-synuclein reaches a certain concentration, it does not remain entirely as separate molecules: it begins to form small, non-fibrous “precursor” clusters, each tens of nanometres across.</p>
+
+<p>Those clusters turned out to be essential. When they were absent, fluid motion failed to accelerate fibril formation. When they were present, even gentle motion helped drive the protein towards toxic fibres. The researchers combined the SAXS observations with <strong>polymer physics</strong> and a <strong>two-fluid model</strong> to explain the mechanism: weak flow can create local pockets of higher concentration and pack these clusters together, making them more likely to nucleate fibrils. The findings are due to appear in <em>PNAS</em>, according to the source material.</p>
+
+<h2>Why This Matters</h2>
+<p>This is important because it shifts the story of Parkinson’s-related protein aggregation beyond chemistry alone. Traditional research has largely focused on the molecular events that make alpha-synuclein misfold, stick together and damage neurons. This study argues that the <em>physical environment</em> matters too. In other words, how brain fluids move may influence whether dangerous aggregates form in the first place.</p>
+
+<p>That matters for two reasons. First, it helps explain a long-observed laboratory mystery: why apparently mild shaking can greatly speed alpha-synuclein fibril growth. Second, it introduces a new target for therapy. If fluid dynamics inside the brain can influence disease-related clumping, then researchers may eventually need to think not only about biochemistry but also about <strong>brain rheology</strong> — the study of how fluids and soft tissues flow and deform in the nervous system.</p>
+
+<p>Parkinson’s disease and Lewy body dementia are both closely associated with alpha-synuclein pathology. The source describes alpha-synuclein fibrils as toxic aggregates that disrupt neural communication and contribute to cell death. A mechanism that explains how these aggregates begin to grow, especially one grounded in physical conditions that may exist in living brain tissue, could reshape how the field thinks about disease initiation.</p>
+
+<h2>How It Works</h2>
+<p>The key idea is that alpha-synuclein does not need to become a fibril all at once. According to the study, it first gathers into tiny precursor clusters, which are not themselves fibrils but are poised to become them. These clusters are small enough to exist in solution, but once fluid starts moving, they do not behave like isolated protein molecules. Instead, they respond to the combined action of <strong>mechanical stress</strong> and <strong>diffusion</strong>.</p>
+
+<p>Under the two-fluid model used by the team, even a weak current can cause protein-rich regions to condense locally. Importantly, this does not require the flow to be strong enough to stretch or deform single alpha-synuclein molecules. Rather, the motion helps bring precursor clusters into denser contact, increasing the chance that one cluster seeds the growth of a fibril. In practical terms, the flow does not “build” the fibril directly; it creates a physical setting in which fibril formation becomes much more likely.</p>
+
+<p>The source material says the researchers’ modelling showed that natural fluid-flow conditions inside the human brain fall within the regime needed to trigger this condensation. That is the study’s most striking claim: the physical forces present in living tissue may be sufficient, at least in principle, to help initiate the pathological process associated with synuclein-linked neurodegeneration.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>There is also an important boundary to keep in mind. The article notes that this is a research finding from a laboratory and modelling study, with the journal paper to be reviewed in full upon release. The source does not claim that brain fluid flow alone causes Parkinson’s disease, nor that this mechanism explains all cases. Instead, it identifies a physical pathway that could help accelerate a process already known to be biologically harmful.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The source material does not include outside commentary or quoted reactions from independent experts. What it does provide is the researchers’ own interpretation: that brain rheology may represent a “fresh strategy” for understanding and potentially intervening in neurodegeneration. Their claim is measured but ambitious — not that physics replaces biochemistry, but that the two may be inseparable in the earliest stages of proteinopathy.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This study fits a growing trend in neuroscience: the recognition that the brain is not only a network of cells and molecules, but also a physical system shaped by flow, pressure and material properties. That broader perspective matters because neurodegenerative diseases often emerge from slow, cumulative processes rather than sudden molecular failures. Understanding those processes may require tools from chemistry, biology and physics at once.</p>
+
+<p>For the wider public, the paper offers a useful reminder that major brain diseases are often driven by more than one cause. For the field, it highlights a shift towards mechanisms that are harder to see but potentially just as important as the genes and proteins that have dominated the conversation. If future work confirms that ordinary brain fluid motion can help seed alpha-synuclein clumping, then the mechanics of the brain may become a more central part of the Parkinson’s puzzle than many researchers previously assumed.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://neurosciencenews.com/alpha-synuclein-parkinsons-flow-32463/">Neuroscience News</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Strömung</strong> - current / flow<br><em>Die Strömung im Gehirn kann feine Teilchen bewegen. (The flow in the brain can move tiny particles.)</em></li><li><strong>sich zusammenlagern</strong> - to clump together / aggregate<br><em>Unter bestimmten Bedingungen können sich Proteine zusammenlagern. (Under certain conditions, proteins can clump together.)</em></li><li><strong>die Fibrille</strong> - fibril<br><em>Die Forscher beobachten, wie sich aus kleinen Clustern Fibrillen bilden. (The researchers observe how fibrils form from small clusters.)</em></li><li><strong>der Ansatz</strong> - approach<br><em>Der neue Ansatz verbindet Physik und Biologie. (The new approach combines physics and biology.)</em></li><li><strong>die Vorstufe</strong> - precursor stage / early form<br><em>Die Vorstufe eines Problems ist oft schwer zu erkennen. (The precursor stage of a problem is often difficult to spot.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Relativsätze mit Präpositionen</h3>
+    <p>Relativsätze mit Präpositionen verbinden zwei Informationen über eine Sache oder Person. Sie sind nützlich, wenn du genauer erklären willst, worüber du sprichst, ohne einen neuen Hauptsatz zu beginnen. Die Präposition steht am Anfang des Relativsatzes, zum Beispiel: 'das Thema, über das viele Forschende diskutieren'. Im Relativsatz richtet sich das Relativpronomen nach dem Genus und Numerus des Bezugsworts, aber auch nach der Präposition: 'über das', 'mit dem', 'für die'. Das ist wichtig im B1-Niveau, weil du dadurch präziser und natürlicher schreiben und sprechen kannst. Beispiel: 'Die Studie, an der das Team gearbeitet hat, ist sehr interessant.'</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Zuordnen) - Ordne die Meinungen den passenden kurzen Texten zu. Achte darauf, welche Aussage zu welchem Abschnitt über Gehirnfluss, Protein-Cluster und Sicherheitsprüfung passt.</h3><div class="lesen-texts"><p><strong>A:</strong> Im Artikel über KI-Sicherheit geht es darum, wie man ein System nicht nur nach seiner Leistung beurteilt, sondern auch nach robusten Prüfungen und klaren Kriterien.</p><p><strong>B:</strong> Die Neuro-Studie beschreibt, dass natürliche Flüssigkeitsbewegungen im Gehirn winzige Protein-Cluster beeinflussen und so die Bildung schädlicher Fasern beschleunigen können.</p><p><strong>C:</strong> Die Forschenden sprechen über Vorstufen der Proteinbildung. Gerade diese frühen Cluster könnten ein wichtiger Angriffspunkt sein, wenn man Nervenerkrankungen verhindern will.</p></div><ol><li>Diese Person betont, dass man nicht nur auf ein Ergebnis schauen sollte, sondern auch darauf, wie sicher ein System in vielen Situationen ist. <span class="match-blank">Text: ____</span></li><li>Diese Person findet die Forschung spannend, weil schon eine schwache Strömung im Gehirn grosse Folgen haben kann. <span class="match-blank">Text: ____</span></li><li>Diese Person sagt, dass man zuerst verstehen muss, welche frühen Zwischenformen entstehen, bevor man eine Behandlung entwickelt. <span class="match-blank">Text: ____</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Warum „Achten auf Sicherheit“ auch in der deutschen Tech-Debatte wichtig ist</strong></p>
+    <p>In Deutschland wird bei neuer Technologie oft nicht nur nach dem Nutzen gefragt, sondern auch nach Haftung, Transparenz und Kontrolle. Das sieht man besonders bei Diskussionen über KI, Medizin und Forschung: Viele erwarten, dass Systeme gut geprüft werden, bevor sie breit eingesetzt werden.</p>
+    <p><a href="https://www.bundesregierung.de/breg-de/themen/digitalisierung" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Hard</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>Which of today's two articles feels easier to explain in simple German, and why?</li><li>How would you describe the idea of 'hidden danger' in the brain or in AI systems to a friend?</li><li>What kind of evidence would make you trust a scientific claim more?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> This mirrors selective reading (Lesen Teil 3/4): finding the one specific detail or opinion that matches, not overall comprehension. Precision on keywords matters more than understanding every sentence.</p></div><ol><li>Item 1 &rarr; A</li><li>Item 2 &rarr; B</li><li>Item 3 &rarr; C</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

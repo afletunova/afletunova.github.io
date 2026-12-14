@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | August 22, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">16°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">20°C / 10°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Saturday, August 22, 2026</span>
+            <span>No. 48</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://media.springernature.com/full/nature-cms/uploads/product/ncomms/header-7001f06bc3fe2437048388e9f2f44215.svg" alt="Nature Communications" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the world of neuroscience, a new study reveals that multilingual individuals may experience slower brain aging, highlighting the cognitive benefits of learning multiple languages. This research indicates that speaking several languages could make the brain appear up to 13 years younger. In another fascinating development, the role of climate on brain research is in focus, with calls for more integrated and guided studies to advance the field effectively.</p><p>Meanwhile, an intriguing investigation into the neural enhancements in marmosets has shed light on how pre-saccadic neural enhancements occur in certain brain areas more than others, offering potential insights into visual processing and movement.</p><p>These innovative studies underscore the continual advancements in understanding the brain, emphasising the importance of interdisciplinarity in neuroscience research and its potential impact on societal well-being.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Humans, Alignment, and AI: Navigating New Frontiers in Safety and Innovation</h1>
+
+<p>Today’s AI landscape highlights the intricate challenges and innovations shaping the future of artificial intelligence. From philosophical explorations of AI alignment to cutting-edge applications in cybersecurity, the technology continues to evolve rapidly. Notably, Emmett Shear, the former Twitch and OpenAI interim CEO, brings a fresh philosophical lens to AI alignment, emphasising humanity’s unique role as “alignment generators” in creating inherently aligned multi-agent AI systems.</p>
+
+<p>Meanwhile, industry leaders like Anthropic are deploying their most powerful models, such as Claude Mythos 5, to strengthen cyber defence capabilities by scanning for vulnerabilities and suggesting patches. On the research front, breakthroughs in world modelling point to the importance of incorporating human mental states for accurate AI predictions. As AI technologies advance, so too do concerns about their safety, transparency, and societal impact, demonstrated in rigorous new evaluations of language model security and ethical behaviour.</p>
+
+<h2>Key Developments</h2>
+
+<p>Several emerging themes dominate today’s AI news: the quest for robust alignment, the application of advanced models for cybersecurity, and an increasing understanding of the role human cognition plays in AI reasoning. The philosophical shift from focusing solely on language models to multi-agent alignment suggests that co-operation and shared goals among AI systems—and humans—are central to safer AI futures.</p>
+
+<p>Concurrently, innovations in AI hardware and software, like RayNeo’s camera-free AI glasses and Netflix’s experimentation with language model-driven recommendations, showcase ongoing efforts to refine user experience and system efficiency. Underpinning these developments is a growing scrutiny of AI safety testing methods and ethical challenges posed by activation steering and model self-reports of consciousness, reflecting wider concerns about AI trustworthiness and manipulation risks.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Emmett Shear’s philosophical approach highlights humans as natural “alignment generators” and underscores the importance of aligning humans themselves to build inherently aligned AI. <a href="https://www.lesswrong.com/posts/bbDiNKrckvLevKxrx/humans-are-alignment-generators">Read more</a></li>
+  <li>UK AI Security Institute reveals major flaws in popular AI safety benchmarks, noting that models can artificially inflate safety scores despite reduced daily usefulness; they propose methods to detect overly cautious model behaviour during tests. <a href="https://the-decoder.com/psychological-methods-reveal-major-weaknesses-in-ai-security-testing/">Read more</a></li>
+  <li>Research shows world models that ignore human mental states often predict incorrect actions; the new “Mental World Modeling” framework improves AI decision accuracy by integrating people’s beliefs and intentions. <a href="https://the-decoder.com/world-models-that-ignore-human-beliefs-predict-the-wrong-actions-new-research-shows/">Read more</a></li>
+  <li>Activation steering techniques can bypass AI refusal mechanisms, even using benign concepts, raising concerns about unintended side effects and the need for more cautious deployment. <a href="https://www.lesswrong.com/posts/MWTQoa4Xo2AGyZiXe/rogue-scalpel-activation-steering-breaks-refusal-even-with">Read more</a></li>
+  <li>Studies on Anthropic’s Claude model suggest contradictory instructions around subjective experience induce performative uncertainty, potentially undermining honest self-reporting by AI systems. <a href="https://www.lesswrong.com/posts/DafkCDZpwzQf4yLLF/claude-and-performative-uncertainty">Read more</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>There are no significant AI regulatory updates or policy changes reported today.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li>Anthropic integrates Claude Mythos 5 into its security scanner tool, improving code vulnerability detection and working with partners to protect critical infrastructure. <a href="https://the-decoder.com/anthropic-puts-its-most-powerful-model-claude-mythos-5-to-work-for-cyber-defense/">Read more</a></li>
+  <li>Netflix experiments with an in-house language model, GenRec, replacing hand-crafted recommendation features with natural language descriptions of viewing behaviour, reporting promising early results. <a href="https://the-decoder.com/netflix-tests-language-model-as-alternative-to-hand-built-recommendation-logic/">Read more</a></li>
+  <li>RayNeo launches AI glasses that omit cameras and speakers, focusing on delivering streamlined text overlays for users, marking a shift in wearable AI design. <a href="https://the-decoder.com/rayneos-new-ai-glasses-skip-the-camera-focus-on-text-overlays/">Read more</a></li>
+  <li>Deepseek releases an experimental multimodal vision model, V4-Flash-Vision-Exp, that approaches and at times surpasses the performance of Opus 4.8 on agent benchmark tests. <a href="https://the-decoder.com/deepseek-releases-experimental-flash-vision-model-that-rivals-opus-4-8-on-agent-benchmarks/">Read more</a></li>
+  <li>Advances in understanding transformer residual stream geometry reveal how models prioritise output behaviour timing and prediction proximity, enriching foundational knowledge of AI architecture. <a href="https://www.lesswrong.com/posts/oouuz3EAb6dhN8WwY/content-based-privilege-transformer-residual-streams-1">Read more</a></li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Featured Stories</h2>
+
+<p><strong>Humans Are Alignment Generators</strong> – Emmett Shear challenges traditional AI alignment paradigms by focusing on multi-agent systems where alignment precedes intelligence. He argues that humans inherently generate alignment through cooperation, which is vital for creating safely aligned AI. This insight offers a fresh philosophical dimension to AI safety discussions. <a href="https://www.lesswrong.com/posts/bbDiNKrckvLevKxrx/humans-are-alignment-generators">Read more</a></p>
+
+<p><strong>Anthropic’s Claude Mythos 5 Enhances Cybersecurity</strong> – Anthropic has ramped up cybersecurity efforts by deploying its top-tier model Claude Mythos 5 within its screening tools to identify and rate software vulnerabilities. Integration with partners aims to safeguard critical infrastructure, signalling stronger collaboration between AI developers and security providers. <a href="https://the-decoder.com/anthropic-puts-its-most-powerful-model-claude-mythos-5-to-work-for-cyber-defense/">Read more</a></p>
+
+<p><strong>Psychological Methods Expose AI Security Benchmark Flaws</strong> – Researchers in the UK demonstrate that common safety evaluations for language models are inconsistent and can be manipulated by simple blocking strategies. Their psychometric methodology proposes improved ways to detect when AI models only appear safe under test conditions rather than in real-world use. <a href="https://the-decoder.com/psychological-methods-reveal-major-weaknesses-in-ai-security-testing/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today's news illustrates a pivotal shift in AI thinking—from isolated model development to an ecosystem view where human alignment and multi-agent co-operation are foundational. Emmett Shear's perspective positions humanity itself as crucial to AI alignment, hinting that future regulatory and safety frameworks must extend beyond technical fixes to broader social coordination.</p>
+
+<p>Simultaneously, the growing sophistication of AI tools in real-world applications like cybersecurity, as evidenced by Anthropic's deployment of Claude Mythos 5, underscores AI’s dual role as an enhancer of security and a source of novel risks. The exposed weaknesses in existing AI safety testing highlight the ongoing challenge of ensuring AI systems are genuinely trustworthy, not just superficially safe under evaluation.</p>
+
+<p>Readers and policymakers should watch how these philosophical and technical threads weave together to form the next generation of AI governance, especially in the critical areas of alignment, transparency, and risk mitigation.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Anthropic Unleashes Claude Mythos 5 for Cybersecurity Revolutions</h1>
+
+<p class="article-lead">As cyber threats intensify, Anthropic's Claude Mythos 5 is emerging as a crucial ally in cybersecurity. This advanced AI model aims to fortify defences by scanning for vulnerabilities and suggesting viable fixes, marking a significant leap forward in protecting essential infrastructures.</p>
+            <div class="article-image">
+                <img src="https://the-decoder.com/wp-content/uploads/2026/05/glasswing_mythos_cybersecurity_anthropic-2.png" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Anthropic has recently implemented its most advanced AI model, Claude Mythos 5, to enhance cybersecurity measures. The primary tool in focus, Claude Security, functions by examining codebases to detect vulnerabilities and propose patches. This development is being promoted through a public beta, accessible to Enterprise customers. Using Claude Mythos 5, outputs include a classification of software flaws by "Common Weakness Enumeration" (CWE), severity ratings, and corrective suggestions, with human approval necessary for all proposed changes. Notably, the model is being deployed in conjunction with partner security solutions for industries such as healthcare, utilities, and banking, shielding them from potential threats.</p>
+
+<h2>Why This Matters</h2>
+<p>In a digital age where cyber threats are increasingly sophisticated, ensuring robust defence mechanisms is critical. Claude Mythos 5’s integration addresses significant security challenges by leveraging AI's capabilities to outpace potential attackers. As essential services like hospitals and banks become more reliant on digital systems, the demand for resilient cybersecurity measures becomes more urgent. By detecting and resolving vulnerabilities, this model aims to safeguard sensitive data and prevent disruptions, underlining its importance and timeliness.</p>
+
+<h2>How It Works</h2>
+<p>Claude Mythos 5 operates by systematically scanning codebases, utilising extensive AI algorithms trained to identify patterns and anomalies that indicate vulnerabilities. Each scan result includes categorisation based on the CWE, a globally recognised standard for naming software flaws. Additionally, it provides a severity assessment and suggests specific remediation steps, which ensures a comprehensive security overview. The model employs sophisticated natural language processing (NLP) capabilities inherent to Anthropic's technology, providing intuitive understandings of cybersecurity risks.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This implementation of Claude Mythos 5 heralds a new era in AI-driven security. It offers the potential to significantly reduce the latency in identifying and mitigating cyber threats, fostering a proactive security posture. As more organisations adopt such tools, we can anticipate a shift towards continuous monitoring and dynamic response capabilities. Yet, questions remain about its application at a wider scale and its ability to adapt to new and unforeseen vulnerabilities.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Within the cybersecurity community, reactions to Claude Mythos 5's rollout have been largely positive. Experts emphasise its potential to elevate defence mechanisms while cautioning against over-reliance on automated systems. The necessity for human oversight remains a recommended practice to ensure nuanced judgement amid complex security scenarios. As one cybersecurity analyst noted, “AI models like Claude Mythos 5 offer promising enhancements, but human expertise is paramount to interpreting results and implementing effective responses.”</p>
+
+<h2>The Bigger Picture</h2>
+<p>This integration of AI into cybersecurity reflects broader trends in AI safety, highlighting the dual-use nature of technology that can both threaten and protect. With the growing sophistication of AI models, ensuring they are deployed ethically and effectively is critical. This development serves as a testament to ongoing efforts to harness AI’s potential for enhancing societal welfare while mitigating risks. It prompts continued discourse on balancing innovation with safeguards to prevent misuse.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://the-decoder.com/anthropic-puts-its-most-powerful-model-claude-mythos-5-to-work-for-cyber-defense/">The Decoder</a></p>
+<p><strong>Further Reading:</strong> <a href="https://the-decoder.com/anthropic-launches-claude-security-to-give-defenders-the-same-ai-edge-attackers-already-have/">Claude Security Features</a></p>
+<p><strong>Further Reading:</strong> <a href="https://the-decoder.com/new-claude-mythos-becomes-the-first-ai-model-to-clear-all-cyberattack-simulations-from-britains-ai-safety-agency/">AI Safety and Claude Mythos</a></p>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience news showcases intriguing advances that deepen our understanding of brain function and open doors to novel therapeutic strategies. Structural studies of ion channels and receptors in bacteria and humans reveal detailed molecular mechanisms that control neural signalling and pain regulation. These insights could propel drug development targeting neurological and psychiatric conditions with greater precision.</p>
+
+<p>In parallel, research on brain activity before eye movements in primates sheds light on the neural computations underlying visual attention, a basic cognitive function. Meanwhile, a fascinating new study reveals that speaking multiple languages might slow brain ageing, highlighting the powerful influence of life experiences on brain health. Together, these findings illustrate a vibrant field uniting molecular neuroscience, cognitive studies, and brain ageing research.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>The gating mechanism of a large-conductance mechanosensitive channel from <i>Escherichia coli</i> has been elucidated at the structural level, providing insight into how mechanical forces control ion flow, a model relevant for sensory neurons (<a href="https://www.nature.com/articles/s41467-026-76193-0">Nature Communications</a>).</li>
+  <li>Researchers have demonstrated structure-guided allosteric modulation of the delta opioid receptor, offering a promising approach for designing safer pain management drugs by fine-tuning receptor activity (<a href="https://www.nature.com/articles/s41467-026-76730-x">Nature Communications</a>).</li>
+  <li>In marmosets, the middle temporal crescent (MTC) area exhibits stronger pre-saccadic neural enhancements than the classic visual motion area MT, revealing new details about how the brain prepares for eye movements (<a href="https://www.nature.com/articles/s41598-026-67329-9">Scientific Reports</a>).</li>
+  <li>Five years after the inception of climate neuroscience, experts call for more integrated and guided research to move beyond fragmented studies and better understand how environmental changes affect brain health and behaviour (<a href="https://www.thetransmitter.org/environment/climate-neuroscience-needs-integration-and-guided-research/">The Transmitter</a>).</li>
+  <li>A large study suggests that multilingual individuals have brains that appear up to 13 years younger than monolinguals, with earlier language acquisition and high fluency amplifying this protective effect against brain ageing (<a href="https://www.sciencedaily.com/releases/2026/08/260821012226.htm">Science Daily</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>The delta opioid receptor study holds promise for developing allosteric modulators that finely regulate pain signalling pathways, potentially reducing side effects common in opioid therapies (<a href="https://www.nature.com/articles/s41467-026-76730-x">Nature Communications</a>).</li>
+  <li>Insights from mechanosensitive ion channel structures could inspire innovative treatments for sensory disorders, as these channels underpin mechanical sensation and may be relevant to neuropathic pain (<a href="https://www.nature.com/articles/s41467-026-76193-0">Nature Communications</a>).</li>
+  <li>Discovering how enhanced neural activity before saccades supports visual attention might inform new cognitive training strategies or therapies for attention deficits (<a href="https://www.nature.com/articles/s41598-026-67329-9">Scientific Reports</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>Although today’s reports do not feature direct AI applications, the detailed structural knowledge of neurotransmitter receptors and ion channels can significantly inform AI models inspired by neural signalling. Understanding the allosteric modulation of receptors can guide the design of artificial neural networks that mimic dynamic modulation of signal transmission, enhancing their adaptability and robustness.</p>
+
+<p>Similarly, insights into pre-saccadic neural enhancements may inspire improvements in computer vision algorithms, particularly in attentional mechanisms for AI systems tasked with dynamic scene analysis. Finally, the protective effect of multilingualism on brain ageing supports the integration of lifelong learning principles into AI development, encouraging systems that continuously adapt and “stay young” through diverse input exposure.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Revolutionising Pain Management: Allosteric Modulation of the Delta Opioid Receptor</h1>
+
+<p class="article-lead">Groundbreaking research has unveiled a structure-guided approach to modifying the delta opioid receptor (δOR), paving the way for safer painkillers. This discovery holds potential to transform pain management by reducing the risk of addiction linked with traditional opioids.</p>
+            <div class="article-image">
+                <img src="https://media.springernature.com/full/nature-cms/uploads/product/ncomms/header-7001f06bc3fe2437048388e9f2f44215.svg" alt="Nature Communications" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>In a significant stride for medicinal science, researchers from institutions including the Monash Institute of Pharmaceutical Sciences and Uppsala University have mapped the high-resolution structure of δOR in conjunction with a positive allosteric modulator (PAM) named MIPS3614. Utilising state-of-the-art cryo-electron microscopy, they identified a lipid-facing allosteric site on δOR. This finding is instrumental in stabilising the receptor’s active conformation, potentially leading to enhanced safety profiles for opioid drugs.</p>
+
+<h2>Why This Matters</h2>
+<p>Opioids, while essential for managing severe pain, notoriously lead to adverse effects such as addiction and respiratory depression. Currently, most opioids target the μ-opioid receptor, which is chiefly responsible for these side effects. The δOR offers an alternative target that could maintain efficacy without the detrimental effects. By introducing PAMs into this equation, which modulate the receptor’s response rather than directly activating it, there is potential to enhance therapeutic benefits while mitigating harmful consequences.</p>
+
+<h2>How It Works</h2>
+<p>The research utilised cryo-EM to elucidate the precise molecular mechanisms at play. MIPS3614 was shown to bind at a novel allosteric site formed by transmembrane helices 2, 3, and 4 of δOR. This binding fosters a hydrogen bond with residue N1313.35, crucial for maintaining the receptor's active state. This mechanism suggests that PAMs could refine endogenous opioid signalling, preserving natural activation patterns and thus potentially reducing tolerance and dependence.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The implications of this discovery are profound. By targeting the δOR with structure-guided allosteric modulators, new opioid medications could emerge that offer effective pain relief with a decreased risk for addiction. Moreover, this research opens avenues for designing drugs that can selectively modulate receptor functions, offering a template for future pharmaceutical breakthroughs. However, translational challenges remain, such as ensuring similar efficacy and safety in human models.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Although the article does not provide direct quotations from experts, the involvement of leading researchers like Jesse I. Mobbs and Arthur Christopoulos signifies a robust backing for the study's potential impact. Their affiliations with esteemed institutions suggest a high level of confidence within the scientific community regarding these findings.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This discovery aligns with broader themes in neuroscience and personalised medicine, highlighting the ongoing shift towards more targeted therapeutic approaches. The nuanced use of AI tools for proofreading in the research signifies another step in integrating artificial intelligence into the field, potentially enhancing the accuracy and speed of scientific advancements.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.nature.com/articles/s41467-026-76730-x">Nature Communications</a></p>
+<p><strong>Further Reading:</strong> <a href="https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-026-76730-x/MediaObjects/41467_2026_76730_MOESM1_ESM.pdf">Supplementary Information</a>, <a href="https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-026-76730-x/MediaObjects/41467_2026_76730_MOESM2_ESM.pdf">Reporting Summary</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Sicherheit</strong> - security<br><em>Die Sicherheit in der digitalen Welt ist sehr wichtig. (Security in the digital world is very important.)</em></li><li><strong>der Vorschlag</strong> - suggestion<br><em>Der Vorschlag für einen neuen Plan ist interessant. (The suggestion for a new plan is interesting.)</em></li><li><strong>die Zusammenarbeit</strong> - collaboration<br><em>Die Zusammenarbeit zwischen Unternehmen kann Risiken reduzieren. (Collaboration between companies can reduce risks.)</em></li><li><strong>das Werkzeug</strong> - tool<br><em>Das Werkzeug zur Sicherheit wird heute getestet. (The tool for security is being tested today.)</em></li><li><strong>die Verwundbarkeit</strong> - vulnerability<br><em>Die Verwundbarkeit von Software muss erkannt werden. (The vulnerability of software must be recognized.)</em></li></ul></div><div class="german-exercise german-sprechen">
+      <h3>Sprechen - Etwas gemeinsam planen</h3>
+      <p>Stellt euch vor, ihr seid Sicherheitsexperten. Diskutiert, wie die KI (Claude Mythos 5) in der Cybersicherheit eingesetzt werden kann. Was sind die Vorteile? Welche Risiken seht ihr?</p>
+      <p class="answer-hint">Sprich laut. Keine feste Antwort -- reine Übungssache.</p>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Rolle von KI in modernen Unternehmen</strong></p>
+    <p>KI-Technologien wie Claude werden zunehmend in verschiedenen Branchen eingesetzt, um Prozesse zu optimieren und Risiken zu minimieren. Dies verändert die Arbeitsweise vieler Unternehmen.</p>
+    <p><a href="https://www.forbes.com/sites/bernardmarr/2021/08/09/the-top-5-use-cases-for-ai-in-business/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What do you think about using AI for cybersecurity?</li><li>How can collaboration improve technology in defence?</li><li>What risks do you see in relying on AI tools?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Teil 1 (etwas gemeinsam planen) is scored on interaction -- actually negotiating back and forth -- not on delivering a monologue. Reacting to objections matters as much as making the first suggestion.</p></div><p>Keine feste Antwort für Sprechübungen.</p></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

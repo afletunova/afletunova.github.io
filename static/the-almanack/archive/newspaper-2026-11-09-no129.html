@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | November 9, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">3°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">7°C / -3°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Monday, November 9, 2026</span>
+            <span>No. 129</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/brain-fog-woman-head-in-clouds.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In neuroscience, the most arresting story is the possibility that a simple supplement could ease the long shadow of cancer treatment. UCLA researchers say oxaloacetate improved memory, concentration, mental clarity and fatigue in breast cancer survivors, a finding that could reshape how clinicians think about post-treatment recovery if it holds up in larger trials.</p><p>Another major theme is the brain’s vulnerability to common, chronic conditions. A large study linking osteoporosis drugs with a lower risk of dementia points towards unexpected crossovers between bone health and neurodegeneration, while new imaging work on sleep disorders suggests that disturbed rest leaves measurable structural traces in regions governing attention, decision-making and emotion. Together, these studies hint that neurological health may be more interconnected with the rest of the body than many treatments currently assume.</p><p>The week also brings a striking reminder of how far experimental brain cancer research has advanced. UCSF scientists report a cell therapy that switches on only in the brain and erased diffuse midline glioma in mice, a result with obvious promise for one of the deadliest childhood cancers. At the same time, graduate neuroscience programmes are contending with funding strain, shifting training models and uncertainty over the future pipeline of young scientists — a quieter story, perhaps, but one with profound implications for the field’s long-term health.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI’s speed-up era deepens as safety, compute and export politics collide</h1>
+
+<p>The day’s AI coverage points to a field moving at two speeds at once: faster product-building on one side, and escalating concern about how quickly AI is accelerating AI itself on the other. The most striking thread running through the news is not just capability growth, but the growing belief among researchers that AI systems are materially amplifying the pace of AI research, including safety work.</p>
+
+<p>At the same time, practical infrastructure questions are becoming harder to ignore. From shared compute for safety teams to the economics of GPU access, today’s stories show the field wrestling with the basics of how research gets done, even as the strategic stakes rise. A separate political shock around Nvidia and chip exports also underlines how AI supply chains are now firmly inside the geopolitics of tech regulation.</p>
+
+<h2>Key Developments</h2>
+
+<p>The dominant theme today is acceleration — not only in model capability, but in the institutions around it. Multiple posts argue that AI is already speeding up AI R&amp;D enough to alter the competitive balance between capabilities research and safety research. That matters because it suggests the industry may be entering a phase where research throughput itself is becoming an AI-driven variable.</p>
+
+<p>Another recurring theme is operational maturity. The safety community is discussing shared compute infrastructure, hiring bottlenecks, and how to make research teams less dependent on ad hoc cloud setups. In parallel, product-focused stories show how quickly AI tooling can be turned into useful systems when paired with large-scale human curation, as demonstrated by Andrej Karpathy’s weekend-built video platform.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.alignmentforum.org/posts/wPrpnfaNL5JP9i6KT/where-is-all-the-ai-safety-research-uplift">Where is all the AI safety research uplift?</a> — A detailed argument that if AI is speeding up capabilities work by several-fold, the same may be true for safety research, raising the question of whether safety teams are actually keeping pace.</li>
+  <li><a href="https://www.alignmentforum.org/posts/8tL9f5HZxsTvn2LHp/ajeya-ai-is-dramatically-accelerating-ai-research-right-now">Ajeya: AI is dramatically accelerating AI research right now</a> — The post says Anthropic may already have crossed its “dramatic acceleration” threshold, based on evidence that capabilities progress has roughly doubled in pace.</li>
+  <li><a href="https://www.lesswrong.com/posts/pmQHeHndgXW3c8Z49/how-scientists-can-work-on-ai-safety">How Scientists Can Work on AI Safety</a> — A practical view of the talent market, arguing that fast growth, uncertain hiring practices and rapid change are reshaping how safety organisations recruit.</li>
+  <li><a href="https://www.lesswrong.com/posts/oeApGSjrCjXzsxxBu/advocating-for-a-shared-ai-safety-and-compute-cluster">Advocating for a Shared AI Safety and Compute Cluster</a> — Safety researchers propose pooled infrastructure to reduce duplicated effort, wasted GPU spend and the repeated setup burden facing small teams.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No major AI Act, GDPR or formal policy announcement was highlighted in today’s article set.</li>
+  <li><a href="https://the-decoder.com/nvidia-espionage-scandal-weakens-huangs-lobby-against-tighter-ai-chip-export-controls/">Nvidia espionage scandal weakens Huang's lobby against tighter AI chip export controls</a> — While not a formal regulation update, the story signals renewed political momentum in Washington for tighter chip export scrutiny and anti-smuggling enforcement.</li>
+</ul>
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li><a href="https://the-decoder.com/andrej-karpathy-built-a-curated-video-platform-in-a-weekend-using-claude-and-20-years-of-hacker-news/">Andrej Karpathy built a curated video platform in a weekend using Claude and 20 years of Hacker News</a> — Karpathy reportedly used Claude Opus 5.5 to sift 43 million Hacker News comments into 6,454 curated videos, a striking example of AI-assisted curation at scale.</li>
+  <li><a href="https://www.lesswrong.com/posts/oeApGSjrCjXzsxxBu/advocating-for-a-shared-ai-safety-and-compute-cluster">Advocating for a Shared AI Safety and Compute Cluster</a> — Beyond governance implications, the post is a technical case for more efficient GPU provisioning, model reuse and infrastructure coordination in safety research.</li>
+  <li><a href="https://www.simonwillison.net/2026/Nov/9/details-summary/">Hide your slop PR descriptions behind &lt;details&gt;&lt;summary&gt;</a> — A small but revealing software workflow note about managing AI-generated text in developer tooling.</li>
+  <li><a href="https://www.simonwillison.net/2026/Nov/9/hn-50421091/">The Web Is More Than Enough, by Paul Ford</a> — A reminder, via Simon Willison’s link log, that the web’s existing infrastructure still shapes how people consume and distribute AI-related content.</li>
+  <li><a href="https://www.simonwillison.net/2026/Nov/8/sqlite-parse-number-c-vs-rust/">parse_number() as a SQLite extension: C vs Rust</a> — A technical comparison that reflects the continuing practical interest in lightweight, maintainable developer tooling around data handling.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Featured Stories</h2>
+
+<p><strong>Where is all the AI safety research uplift?</strong> — This analysis asks a sharp question: if AI is already accelerating AI capabilities research, why wouldn’t it be accelerating safety research too? The implication is that the field may be underestimating just how much more output AI tools can produce, and whether those gains are evenly distributed between safety and frontier development. <a href="https://www.alignmentforum.org/posts/wPrpnfaNL5JP9i6KT/where-is-all-the-ai-safety-research-uplift">Read more</a></p>
+
+<p><strong>Advocating for a Shared AI Safety and Compute Cluster</strong> — This proposal highlights a very practical bottleneck: safety teams often waste time and money duplicating the same cloud setup work, even when funding for compute is available. A shared cluster could improve efficiency, reduce friction for smaller groups and professionalise the infrastructure behind safety research. <a href="https://www.lesswrong.com/posts/oeApGSjrCjXzsxxBu/advocating-for-a-shared-ai-safety-and-compute-cluster">Read more</a></p>
+
+<p><strong>Nvidia espionage scandal weakens Huang's lobby against tighter AI chip export controls</strong> — The report suggests that personal scandal at the top of Nvidia could weaken one of the chip industry’s most influential voices in Washington. With a newly elected Democratic Congress reportedly poised to tighten scrutiny, the story points to a more restrictive phase for advanced chip exports and AI supply-chain oversight. <a href="https://the-decoder.com/nvidia-espionage-scandal-weakens-huangs-lobby-against-tighter-ai-chip-export-controls/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s reporting suggests AI governance is moving from abstract warnings to concrete operational questions. If AI is genuinely boosting research productivity by multiples, then the central issue is no longer whether AI can help safety work, but whether safety institutions can scale fast enough to matter. That makes funding, compute access and hiring capacity feel less like back-office concerns and more like strategic variables.</p>
+
+<p>Meanwhile, the Nvidia story shows how quickly geopolitics can reshape the AI landscape. Export controls, chip smuggling and political lobbying are now part of the same ecosystem as model development and safety research. Readers should watch for two things: whether claims of rapid AI-driven acceleration are borne out by independent evidence, and whether governments respond by tightening the hardware choke points that underpin the entire sector.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Ajeya: AI Is Now Speeding Up AI Research — and That Could Change the Field’s Trajectory</h1>
+
+<p class="article-lead">A new argument from alignment researcher Ajeya Cotra says the evidence now points to something once treated as speculative: AI systems are already materially accelerating AI research. The claim is not that machines have replaced human scientists, but that they are beginning to shift the pace of work in ways that may matter for capability development, safety planning, and the timeline debate.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The central claim in Cotra’s piece is straightforward but consequential: AI is “dramatically accelerating AI research right now.” She frames this as a live empirical question rather than a distant forecast, arguing that there is already enough evidence to say the effect is real and meaningful. The article is written as part of a broader debate about how much present-day AI tools are already improving the research that builds the next generation of AI systems, and how quickly that feedback loop may strengthen.</p>
+
+<p>Cotra situates this claim alongside recent measurement work and policy discussion. In particular, she connects the issue to METR’s attempt to measure how much AI systems speed up real tasks, and to Anthropic’s policy threshold for deciding when AI assistance becomes powerful enough to alter risk calculations. The significance lies not just in whether AI helps researchers write code or summarise papers faster, but in whether those gains are now large enough to affect the overall rate of AI progress.</p>
+
+<h2>Why This Matters</h2>
+<p>If AI is already helping build better AI, then the field may have entered a self-reinforcing phase. That matters because even modest productivity gains can compound when applied across a large, fast-moving research ecosystem. A tool that helps engineers prototype faster, compare approaches more efficiently, or debug more quickly does not merely save time; it can help shorten iteration cycles, increase experimental throughput, and potentially accelerate the arrival of more capable systems.</p>
+
+<p>This is also a safety issue. For years, much of the discussion around advanced AI assumed that substantial acceleration from AI assistance would arrive later, after systems had become much more capable. Cotra’s argument pushes back against that assumption. If the acceleration has already begun, then timelines to more powerful models may be shorter than some planning frameworks assume, and governance or safety processes may need to account for a faster-moving landscape sooner than expected.</p>
+
+<h2>How It Works</h2>
+<p>The article’s logic rests on a distinction between anecdotal usefulness and measurable impact. It is easy to observe that AI systems can help with coding, summarising, or drafting. The harder question is how much those gains translate into net acceleration of AI research itself. Cotra points to the need to treat this like a productivity question: how much faster do humans complete research tasks when using AI tools, and what is the cumulative effect on the rate of progress?</p>
+
+<p>That is where METR’s work becomes relevant. The organisation has been measuring AI’s effect on task completion, aiming to estimate whether the tools save time in a way that is large enough to matter at the organisational level. Cotra uses this kind of evidence to argue that the industry should no longer think of AI assistance as a minor convenience. Instead, it should be treated as an increasingly important input into research workflows — one that may already be changing the speed at which frontier capabilities are discovered and deployed.</p>
+
+<p>The piece also references Anthropic’s policy threshold, which matters because it shows that major labs are beginning to formalise the point at which AI assistance becomes strategically important. A threshold is not just a technical milestone; it is a recognition that once AI systems are sufficiently useful, they can alter incentives, workflows, and risk profiles. Cotra’s broader point is that the threshold may not be a future line in the sand, but something researchers are approaching — or may already have crossed in some settings.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>If Cotra is right, the most immediate implication is that AI progress may be more recursive than many public discussions assume. The research pipeline that produces stronger models is itself becoming partially automated or augmented. That does not imply an uncontrolled runaway, but it does suggest that capabilities research may enjoy a growing advantage from AI tools, potentially widening the gap between firms with access to the best systems and those without.</p>
+
+<p>There is also an important policy implication. If AI is accelerating AI research now, then safety evaluations, compute governance, and lab-level oversight may need to account for faster cycles of model development and deployment. A shorter iteration loop means less time to evaluate risks before the next leap in capability arrives. It also raises a harder question: if AI systems are helping produce the next wave of AI, how should society measure the overall risk of letting the pace of development continue to rise?</p>
+
+<p>At the same time, the article leaves room for uncertainty. “Accelerating AI research” is not a single, easily measured quantity. Some gains may be concentrated in mundane engineering tasks rather than core scientific insight. Some research workflows may benefit more than others. And even if the effect is already real, the size of the acceleration may still be contested. Cotra’s argument is therefore less a final verdict than a strong push to treat the question as urgent, measurable, and strategically important.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<h2>Expert Perspectives</h2>
+<p>The article itself is the perspective piece: Cotra is making an explicit case rather than reporting a consensus. Her intervention is notable because it ties together empirical measurement and strategic interpretation. Rather than simply saying AI tools are useful, she argues that the usefulness has crossed into territory where it could materially affect the pace of AI development.</p>
+
+<p>That framing is likely to sharpen an existing divide in the field. One camp will see the claim as evidence that AI productivity gains are beginning to compound, strengthening the case for stronger safety measures. Another may see it as overstating early signals from tools that still fall far short of independent research capability. Cotra’s article does not pretend that the debate is over; it argues that the burden of proof has shifted.</p>
+
+<h2>The Bigger Picture</h2>
+<p>The broader significance of the article lies in how it reframes the AI story. Much of the public debate still treats AI as an external technology that humans build and then deploy into the world. Cotra’s argument suggests a more unsettling and more consequential picture: AI is increasingly participating in the process of making better AI. That shifts the discussion from simple adoption to feedback loops, from static capability to accelerating capability, and from “what can the model do?” to “how quickly is the model changing the system that creates the next model?”</p>
+
+<p>This theme sits at the heart of AI safety debates. If the tools are improving the research process itself, then the field may be entering a period where capability growth outpaces the institutions meant to assess it. For researchers, policymakers, and the public, the key challenge is not only understanding what AI can do today, but recognising when it starts to reshape the speed at which tomorrow arrives.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.alignmentforum.org/posts/8tL9f5HZxsTvn2LHp/ajeya-ai-is-dramatically-accelerating-ai-research-right-now">The Alignment Forum</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Today</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s neuroscience news is led by a striking mix of potential treatments, from a simple supplement that may ease cancer-related brain fog to evidence that widely used osteoporosis drugs could lower dementia risk. The day also brings a reminder that the brain’s future may depend as much on funding and training as on laboratory breakthroughs, with several reports charting how graduate neuroscience programmes are adapting to an unsettled research landscape.</p>
+<p>On the clinical front, researchers are edging closer to therapies that could make a real difference: a brain-activated CAR-T strategy wiped out aggressive tumours in mouse models, while imaging studies continue to sharpen our understanding of how sleep disorders reshape the brain. Taken together, the day’s stories suggest a field that is both deeply practical and increasingly interdisciplinary, with AI, medicine and basic neuroscience converging in useful ways.</p>
+<p>One standout story — the UCSF work on brain-targeted CAR-T cells for diffuse midline glioma — is likely getting full-page treatment elsewhere in this issue, but it remains one of the day’s most consequential developments.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Researchers at UCLA report that an oxaloacetate supplement may help breast cancer survivors recover from persistent brain fog, with participants showing improvements in memory, concentration, mental clarity and fatigue after eight weeks (<a href="https://www.sciencedaily.com/releases/2026/11/261104084013.htm">source</a>).</li>
+  <li>A large study of more than 120,000 older adults suggests that common osteoporosis drugs are associated with up to a 24% lower risk of Alzheimer’s disease and other dementias, raising fresh questions about how medications for bone health may influence brain ageing (<a href="https://www.sciencedaily.com/releases/2026/11/261108233037.htm">source</a>).</li>
+  <li>Sleep disorders appear to leave detectable structural signatures in the brain, according to a review of 57 imaging studies that linked disrupted sleep with changes in regions governing attention, decision-making and emotion (<a href="https://www.sciencedaily.com/releases/2026/11/261104012303.htm">source</a>).</li>
+  <li>A study of more than 17,700 US adults found that people who use cannabis in multiple forms are far more likely to show signs of daily use and cannabis use disorder than those who mainly rely on one method (<a href="https://www.sciencedaily.com/releases/2026/11/261106174520.htm">source</a>).</li>
+  <li>New work in <em>Nature Communications</em> describes the structure of OmcZ-type cytochrome nanowires in anaerobic methanotrophic archaea, a reminder that neuroscience headlines often sit alongside broader advances in bioelectric and microbial systems science (<a href="https://www.nature.com/articles/s41467-026-78976-x">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Oxaloacetate, a naturally occurring molecule, may offer a low-cost route to easing post-treatment cognitive symptoms in breast cancer survivors, a population that often has few good options for brain fog and fatigue (<a href="https://www.sciencedaily.com/releases/2026/11/261104084013.htm">source</a>).</li>
+  <li>The osteoporosis findings hint at a possible repurposing opportunity: if the dementia link holds up, a familiar class of drugs could one day play a role in prevention strategy for older adults (<a href="https://www.sciencedaily.com/releases/2026/11/261108233037.htm">source</a>).</li>
+  <li>By identifying shared and disorder-specific brain changes in sleep disorders, the imaging review may help clinicians move towards more targeted diagnosis and treatment rather than one-size-fits-all sleep care (<a href="https://www.sciencedaily.com/releases/2026/11/261104012303.htm">source</a>).</li>
+  <li>Although still confined to animal studies, the brain-activated CAR-T approach for diffuse midline glioma points towards a future in which immune therapies can be switched on only where they are needed, potentially reducing harm to healthy tissue (<a href="https://www.sciencedaily.com/releases/2026/11/261104084009.htm">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>There are no direct AI-neuroscience breakthrough stories in today’s batch, but the education coverage makes the intersection impossible to miss. As The Transmitter’s reports show, neuroscience training is being reshaped by data-heavy methods and by debate over what future researchers need to know, and several scientists are explicitly asking how AI should alter the graduate curriculum (<a href="https://www.thetransmitter.org/special-report-graduate-education-in-flux/rethinking-neuroscience-graduate-education-in-the-age-of-ai/">source</a>).</p>
+<p>That question matters beyond the classroom. Imaging-heavy work on sleep disorders, population-scale studies of dementia risk and emerging tumour-targeting therapies all depend on computational tools for pattern-finding, prediction and design — exactly the sort of tasks where AI is becoming indispensable. In that sense, today’s neuroscience news is also a preview of a more AI-assisted discipline: one where machines help sift signals from noise, and where brain science continues to inspire new ways of thinking about learning, adaptation and control.</p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 4-CONTINUED: NEURO HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>More on Neuroscience Education</h2>
+<ul>
+  <li>Graduate neuroscience programmes in the United States are adapting to funding uncertainty, with many directors saying that securing lab placements for incoming students is among their biggest worries (<a href="https://www.thetransmitter.org/special-report-graduate-education-in-flux/amid-funding-uncertainty-graduate-neuroscience-programs-in-the-u-s-adapt/">source</a>).</li>
+  <li>Another Transmitter essay argues that the neuroscience Ph.D. is changing shape, with concerns over the loss of international students, the future of training grants and the long-term health of the research pipeline (<a href="https://www.thetransmitter.org/special-report-graduate-education-in-flux/the-changing-nature-of-the-neuroscience-ph-d/">source</a>).</li>
+</ul>
+              </div>
+          </div>
+          
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>A simple supplement may ease the brain fog that haunts some breast cancer survivors</h1>
+
+<p class="article-lead">For many breast cancer survivors, the end of treatment does not mean the end of cognitive difficulties. A small UCLA study now offers early evidence that oxaloacetate — a naturally occurring molecule involved in cellular energy production — may improve memory, concentration, fatigue and mental clarity after cancer treatment.</p>
+
+<h2>The Discovery/Development</h2>
+<p>Researchers at the <a href="https://www.uclahealth.org/cancer">UCLA Health Jonsson Comprehensive Cancer Center</a> tested oxaloacetate in a phase II clinical trial involving 18 women who had been diagnosed with early-stage breast cancer one to five years earlier and were still experiencing substantial cognitive problems. The women, who were about 50 years old on average, took 500 milligrams of oxaloacetate twice daily for eight weeks. Most had received chemotherapy, and nearly 90% were still on endocrine therapy during the trial.</p>
+
+<p>By the end of the study, 16 participants had completed the full course. Every woman who finished reported significant improvements in her cognitive symptoms. The average score on the study’s main measure of perceived cognitive impairment rose from 29.1 before treatment to 55.5 after eight weeks — a shift into the range considered normal rather than impaired. Participants also reported less fatigue and better physical functioning, while standardised tests showed improvements in processing speed and executive function. The findings were published in <a href="https://ascopubs.org/journal/oa">JCO Oncology Advances</a>.</p>
+
+<p>“Cancer-related cognitive impairment can persist long after treatment ends and can have a significant impact on a person's daily life, yet we still have very few effective treatments for it,” said <a href="https://www.uclahealth.org/providers/patricia-ganz-md">Dr Patricia Ganz</a>, the study’s first author and a distinguished professor of medicine at UCLA’s David Geffen School of Medicine and UCLA Fielding School of Public Health.</p>
+
+<h2>Why This Matters</h2>
+<p>The problem the study targets is often called “chemo brain” or “brain fog”, but the source material makes clear that chemotherapy is not the only possible cause. Researchers estimate that roughly 15% to 25% of breast cancer survivors experience ongoing problems with memory, concentration or other thinking abilities after diagnosis and treatment. These symptoms can linger for years, affecting work, relationships and the ordinary tasks of daily life.</p>
+
+<p>That makes this a clinically important issue, not a minor side effect. Cancer survival rates have improved, but many survivors are left with persistent symptoms that are harder to measure and treat than the cancer itself. The UCLA team’s results matter because they point towards a possible intervention for a problem that has long resisted straightforward solutions.</p>
+
+<p>What is especially notable is that the study is not simply asking whether a supplement makes people “feel better”. It combines patient-reported outcomes with cognitive testing. That matters because cancer-related cognitive impairment is notoriously difficult to pin down: some people feel profoundly affected even when routine tests miss subtler changes, while others may show changes on tests that do not fully reflect daily experience. This trial attempted to examine both sides of that divide.</p>
+
+<h2>How It Works</h2>
+<p>Oxaloacetate is not an exotic laboratory compound. It is already present in the human body and plays a role in how cells generate energy. The UCLA researchers were interested in it because it also participates in regulating glutamate, a key neurotransmitter involved in communication between nerve cells.</p>
+
+<p>The study’s background points to two overlapping biological processes that may contribute to cancer-related cognitive impairment: inflammation and disrupted energy metabolism. Inflammation linked to cancer and its treatments may interfere with glutamate signalling and with the cellular machinery that allows brain cells to produce and use energy efficiently. If those systems are impaired, the result could be mental fatigue, slower processing speed and difficulty sustaining attention.</p>
+
+<p>In that context, oxaloacetate is being explored as a way to support the brain’s metabolism and potentially counter some of the downstream effects of inflammation. The source material does not claim the mechanism is proven; rather, it identifies a biologically plausible pathway that helped motivate the trial. The researchers are also carrying out preclinical work in mice to better understand how the molecule affects the body and brain.</p>
+
+<p>One practical detail is worth noting: the supplement was generally well tolerated over eight weeks. The most common side effects were gastrointestinal — indigestion, bloating, constipation, diarrhoea and nausea. Two women stopped taking it because of those symptoms, but no serious adverse events were reported.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The study’s main significance lies in what it does <em>not</em> yet prove. It is encouraging, but it is also small and single-arm, meaning there was no placebo group or other comparison group. Without that control, it is impossible to know whether oxaloacetate itself caused the improvement, or whether factors such as expectation, natural fluctuation in symptoms or participation in a closely monitored trial played a role.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>That limitation is central. The improvements were substantial enough to justify further study, but not enough to establish efficacy on their own. UCLA has therefore been preparing a randomized, placebo-controlled phase II trial involving breast cancer survivors with cancer-related cognitive impairment. According to the source material, that study was expected to begin enrolling participants in late 2026. Such a design should help determine whether the benefits observed here hold up under more rigorous testing.</p>
+
+<p>If confirmed, the finding could be important for an area of oncology that has received less therapeutic attention than cancer recurrence or tumour control. Breast cancer survivors frequently live for years after treatment; a therapy that reduces cognitive fog and fatigue could improve quality of life in a very direct way. It would also strengthen the case for targeting the biology of survivorship symptoms, not just the cancer itself.</p>
+
+<p>For now, the result should be read as an early signal rather than a recommendation. But it is a meaningful signal: a naturally occurring molecule, already part of human metabolism, appears to merit proper clinical testing as a potential treatment for a difficult and common survivorship problem.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The clearest expert perspective in the source comes from the study’s lead author. Dr Ganz said the early findings provide “a strong reason to continue studying oxaloacetate as a potential approach for managing cognitive problems after breast cancer treatment”.</p>
+
+<p>That measured language reflects the state of the evidence. The team is not claiming a breakthrough cure; it is arguing that the preliminary data justify a larger, more definitive trial. The researchers also pointed to a broader scientific rationale, linking cancer-related cognitive problems to inflammation, glutamate signalling and energy metabolism — mechanisms that may be relevant beyond this single supplement.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This study sits within a larger shift in neuroscience and medicine: growing recognition that brain function can be altered by disease processes outside the brain itself. Cancer-related cognitive impairment joins other conditions, such as long COVID, in which patients describe real and disabling “brain fog” while standard treatments remain limited.</p>
+
+<p>The broader lesson is that cognition is not a single switch but a network of biological processes — energy supply, inflammation, neurotransmission, sleep, mood and physical health all interact. That complexity helps explain why simple fixes are rare. It also explains why supplements and other low-toxicity interventions continue to attract scientific interest: if a compound can safely nudge one of those systems in the right direction, it may offer meaningful relief.</p>
+
+<p>For neuroscience, the work is a reminder that the field is increasingly moving beyond the classic boundaries of neurodegenerative disease and psychiatric illness. It is now grappling with cognitive symptoms that emerge after cancer treatment, during chronic illness and across the lifespan. For patients, that expansion matters. The question is no longer only whether people survive cancer, but how well they live afterwards.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/11/261104084013.htm">ScienceDaily / University of California - Los Angeles Health Sciences</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1200/OA-26-00063">Results From a Phase II Single-Arm Trial Evaluating the Safety and Efficacy of Anhydrous Enol-Oxaloacetate on Improving Cognitive Complaints in Breast Cancer Survivors</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Nahrungsergänzung</strong> - dietary supplement<br><em>Die Nahrungsergänzung wurde acht Wochen lang genommen. (The dietary supplement was taken for eight weeks.)</em></li><li><strong>die Klarheit</strong> - clarity<br><em>Nach der Behandlung berichteten viele Frauen von mehr Klarheit im Kopf. (After the treatment, many women reported more clarity in their minds.)</em></li><li><strong>die Erschöpfung</strong> - exhaustion<br><em>Die Erschöpfung war auch Monate nach der Therapie noch stark. (The exhaustion was still strong months after the therapy.)</em></li><li><strong>nachlassen</strong> - to ease, to diminish<br><em>Die Beschwerden ließen mit der Zeit langsam nach. (The symptoms slowly eased over time.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Modalverb + Infinitiv im Nebensatz</h3>
+    <p>Heute üben wir Sätze mit einem Modalverb und einem Infinitiv im Nebensatz, zum Beispiel: „Forscher sagen, dass ein Supplement helfen könnte.“ Im Nebensatz steht das konjugierte Verb am Ende. Das Modalverb zeigt Möglichkeit, Notwendigkeit oder Absicht: kann, muss, will, soll, möchte, könnte. Diese Struktur ist im B1-Niveau sehr wichtig, weil man damit vorsichtig formulieren kann, was wahrscheinlich, möglich oder geplant ist. Ein typisches Muster ist: Hauptsatz + dass + Subjekt + andere Satzteile + Infinitiv am Ende. Beispiel: „Die Studie zeigt, dass das Präparat die Konzentration verbessern könnte.“</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Skim) - Lies den Text kurz und entscheide: Sind die Aussagen richtig oder falsch?</h3><ol><li>Eine neue Studie der UCLA deutet darauf hin, dass ein natürliches Supplement Gehirnnebel nach einer Krebsbehandlung lindern könnte. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Die Frauen in der Studie nahmen das Supplement nur drei Tage lang ein. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Laut dem Artikel verbesserten sich unter anderem Gedächtnis, Konzentration und mentale Klarheit. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Der Artikel behauptet, dass es sich um ein Medikament gegen alle Krebsarten handelt. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>UCLA Health und wissenschaftliche Pressemitteilungen</strong></p>
+    <p>Viele internationale Medienberichte starten mit einer Pressemitteilung einer Universität oder Forschungseinrichtung. In Deutschland gibt es das auch: Hochschulen und Kliniken veröffentlichen oft kurze, allgemein verständliche Texte für die Öffentlichkeit. Für Deutschlernende sind solche Texte nützlich, weil sie aktuelle Fachsprache in vereinfachter Form zeigen.</p>
+    <p><a href="https://www.uclahealth.org/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>How would you explain this article to a friend in simple English, and which detail would you highlight first?</li><li>Do you think people trust supplements too quickly, or are they sometimes a useful option alongside medical care?</li><li>What words from today’s article could you imagine using in a Goethe B1 speaking task about health and recovery?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Goethe B1 Lesen Teil 1 tests global reading (gist), not word-for-word understanding. On the real exam you have limited time per text -- getting the gist fast matters more than parsing every word correctly.</p></div><ol><li>richtig</li><li>falsch</li><li>richtig</li><li>falsch</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

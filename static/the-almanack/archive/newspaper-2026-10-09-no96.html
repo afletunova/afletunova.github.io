@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | October 9, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">13°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">17°C / 7°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Friday, October 9, 2026</span>
+            <span>No. 96</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.thetransmitter.org/wp-content/uploads/2026/10/Primate-research-centers-1200.png" alt="Illustrated collage of a monkey profile, a gloved hand holding a vaccine syringe touching an outline of the United States with two primates sitting near it, a strand of DNA, and flags of the United States and China in the background." />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the realm of Neuroscience, significant attention has been directed towards the future of U.S. national primate research centres. With funding stagnation and growing political pressures, the question of sustaining this vital research infrastructure looms large. Experts fear that a shift away from nonhuman primate research could leave many neuroscientific questions unanswered, as indicated by a compelling investigation presented by The Transmitter.</p><p>Another headline-grabbing study explores the link between higher BMI and longer survival after a dementia diagnosis, providing intriguing insights into metabolic reserves and longevity. Meanwhile, in a breakthrough that could reshape current approaches, new analyses have more than tripled the number of genes linked to autism, offering deeper understanding of genetic susceptibility.</p><p>These developments collectively point to a period of intense scrutiny and potential innovation within the field of neuroscience, prompting vital conversations about the direction of future research and its impact on public health.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI Accelerates Scientific Frontiers and Sharpens Focus on Safety Challenges</h1>
+
+<p>Today’s AI news highlights a remarkable blend of technological innovation and critical reflection on AI safety career dynamics. Anthropic’s Claude Science has powered astrophysicists to create the first complete ultraviolet map of the sky, an achievement previously unattainable without advanced AI processing. Meanwhile, Claude’s capabilities continue to expand with new features that generate animated explainer videos and live data dashboards from text, underscoring AI’s growing influence across scientific and business tools.</p>
+
+<p>However, alongside these breakthroughs, the community is grappling with mounting challenges around AI safety talent saturation and policy updates. Calls for more people to pivot into AI safety face scepticism due to the fierce competition and limited job openings, despite lucrative compensation in select roles. Anthropic’s revised terms of service introducing account suspensions for abusive behaviour towards AI systems also spotlight evolving governance of AI-human interaction norms.</p>
+
+<h2>Key Developments</h2>
+
+<p>AI innovation today is dominated by advancements in enabling scientific discovery and enhancing AI model utility through new modalities. Anthropic’s Claude is central to several stories, from pushing the frontiers of ultraviolet astronomy to launching new creative and analytic tools, illustrating integrated AI platforms’ growing role in diverse domains.</p>
+
+<p>Simultaneously, AI safety remains a vital theme but reveals growing pains: an oversupply of talent chafing against limited fellowship placements and job availability. This indicates an urgent need to balance enthusiasm with realistic career guidance and institutional capacity growth. On the security front, Ethereum researchers are alert to AI-driven cryptographic risks, underlining AI’s disruptive potential across tech sectors.</p>
+
+<h3>AI Safety Updates</h3>
+
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/xLgJJC3CD3y3AhtKn/stop-telling-people-to-pivot-to-ai-safety-i-beg-you">Frustration mounts over calls urging mass pivots into AI safety</a> amidst intense competition for fellowships such as Anthropic’s, which recently had over 10,000 applicants. Salaries for some roles now outpace broader research scientist compensation.</li>
+  <li><a href="https://arxiv.org/abs/2610.12410v1">Research on predicting AI alignment generalisation</a> through value representation models promises improved understanding of model behaviour across tasks.</li>
+  <li><a href="https://arxiv.org/abs/2610.12409v1">Psychometric auditing of AI safety benchmarks</a> explores nuanced metrics like "harmful refusal," advancing evaluation tools for safety performance.</li>
+  <li><a href="https://arxiv.org/abs/2610.10623">New frameworks like LoopOPD propose recurrent self-improvement in reasoned language models,</a> potentially enhancing autonomous safety validation.</li>
+  <li><a href="https://the-decoder.com/being-mean-to-claude-can-now-get-your-account-suspended-under-anthropics-new-tos/">Anthropic’s new Terms of Service penalise sustained abuse of AI models,</a> marking a shift toward protecting AI entities and managing user conduct.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+
+<ul>
+  <li>No major regulatory or policy updates specifically related to AI governance, data privacy, or international AI legislation were reported today.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+
+<ul>
+  <li><a href="https://the-decoder.com/anthropics-claude-science-creates-the-first-complete-ultraviolet-map-of-the-sky/">Claude Science enables the first comprehensive ultraviolet sky map,</a> showcasing AI’s transformative role in astrophysics.</li>
+  <li><a href="https://the-decoder.com/claude-can-now-generate-animated-explainer-videos-and-live-data-dashboards-from-text-prompts/">Anthropic launches new Claude beta features creating animated videos and live data dashboards from text prompts,</a> expanding creative and analytical AI applications.</li>
+  <li><a href="https://the-decoder.com/claude-haiku-5-5-arrives-with-massive-price-cuts-proving-the-ai-pricing-arms-race-is-far-from-over/">Claude Haiku 5.5 delivers major performance gains and price reductions,</a> intensifying the AI pricing competition.</li>
+  <li><a href="https://the-decoder.com/ai-math-breakthroughs-have-ethereum-researchers-debating-how-fast-wallet-security-could-collapse/">Emerging AI-driven mathematical advances raise Ethereum wallet security concerns,</a> prompting calls for industry preparedness despite no practical exploits yet.</li>
+  <li><a href="https://arxiv.org/abs/2610.10992">Cryptographic research finds subtle key-dependent patterns in ML-DSA signatures,</a> informing future security assessments.</li>
+  <li><a href="https://arxiv.org/abs/2610.12401v1">New AI methods improve kilometre-scale weather prediction models,</a> highlighting AI’s growing impact on climate science and forecasting precision.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Stop telling people to pivot to AI safety, I beg you</strong> - The AI community faces an oversaturation problem, with far more applicants chasing AI safety positions than roles available. Despite top salaries, the bottleneck in fellowships and hiring calls for a strategic and sustainable approach to AI safety talent pipeline development. <a href="https://www.lesswrong.com/posts/xLgJJC3CD3y3AhtKn/stop-telling-people-to-pivot-to-ai-safety-i-beg-you">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>AI breakthroughs in robotics won’t change your life any time soon</strong> - Despite impressive demonstrations, the article stresses that robotics innovations supported by AI remain far from delivering widespread transformative impact. Technical and practical challenges delay broader adoption and integration into daily life. <a href="https://www.technologyreview.com/2026/10/08/1145923/ai-breakthroughs-in-robotics-wont-change-your-life-any-time-soon/">Read more</a></p>
+
+<p><strong>AI math breakthroughs have Ethereum researchers debating how fast wallet security could collapse</strong> - Researchers warn of a hypothetical but alarming risk where AI-driven advances in mathematics might soon undermine existing cryptographic wallet protections, urging proactive risk mitigation across the crypto ecosystem. <a href="https://the-decoder.com/ai-math-breakthroughs-have-ethereum-researchers-debating-how-fast-wallet-security-could-collapse/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s developments underscore the tightening intertwine between cutting-edge AI innovation and the deeper structural considerations of safety and security. Anthropic’s range of advances, from space maps to video and dashboard generation, reflect progressively versatile and multimodal AI platforms transforming scientific workflows and business processes alike. Yet, the community’s growing pains in AI safety recruitment reveal that human infrastructure needs to catch up with technology’s rapid evolution.</p>
+
+<p>Moreover, the emerging focus on protecting AI systems themselves through policy, alongside concerns over AI’s disruptive potential in cybersecurity such as wallet signature systems, illustrates the broadening scope of AI governance challenges. Stakeholders must balance accelerating adoption and experimentation with measured investments in safety, responsible use, and talent development. Keeping an eye on these dynamics will be crucial for shaping resilient and trustworthy AI ecosystems.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Anthropic's Claude Science Unveils First Complete Ultraviolet Map of the Sky</h1>
+
+<p class="article-lead">In a groundbreaking achievement, Anthropic's Claude Science has created the first full ultraviolet map of the sky. This remarkable development not only fills significant gaps in our cosmic understanding but also highlights the transformative potential of AI in scientific research.</p>
+            <div class="article-image">
+                <img src="https://the-decoder.com/wp-content/uploads/2026/10/earth_ultraviolet.png" alt="Article image" />
+                <p class="caption">Image: Anthropic</p>
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Anthropic's Claude Science utilised advanced AI technologies to map the entire sky in ultraviolet (UV) light—an accomplishment previously deemed unfeasible due to Earth's ozone layer blocking UV rays. Johns Hopkins astrophysicist Brice Ménard explained that past efforts, like NASA's GALEX mission, left a third of the sky unmapped. By coordinating AI agents to gather and integrate data from multiple space missions, Claude Science successfully created a comprehensive UV map. Key to their process was "inpainting," a technique allowing AI to predict and fill missing data, crucially reconstructing areas the map couldn't capture initially.</p>
+
+<h2>Why This Matters</h2>
+<p>The implications of this complete ultraviolet map are vast. Ultraviolet light is essential in revealing cosmic phenomena such as dust illuminated by starlight, the clouds surrounding new stars, and remnants of stellar explosions. Until now, the lack of a full UV map left astronomers with an incomplete understanding of these critical aspects of the universe. By addressing this gap, the map serves as an invaluable resource for educators and researchers alike, offering fresh insights into previously invisible celestial structures.</p>
+
+<h2>How It Works</h2>
+<p>The technology behind Claude Science's achievement involves a sophisticated AI framework that streamlines data from various space missions. This AI harmonises and calibrates disparate datasets, then applies inpainting to methodically reconstruct gaps within the UV data. The process's accuracy is impressive, with AI predictions deviating by only about ten percent from actual measurements.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This development paves the way for AI to tackle similar unresolved projects in astrophysics and other scientific fields, where data analysis and processing have traditionally been bottlenecks. It demonstrates AI's potential to enable new discoveries by efficiently managing and interpreting extensive datasets. The UV map can now facilitate a deeper exploration of cosmic phenomena, potentially leading to breakthroughs in understanding star formation and galactic evolution.</p>
+
+<h2>Expert Perspectives</h2>
+<p>In the words of Brice Ménard, the AI-driven approach taken by Claude Science might encourage scientists to reconsider the feasibility of projects long considered too complex or labor-intensive to execute. The project exemplifies how AI can be leveraged to augment human capabilities, thus expanding the frontiers of knowledge.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This achievement underscores a significant trend in AI safety and neuroscience—using AI not only as a tool for automation but as a catalyst for scientific innovation. By handling laborious data tasks, AI enables researchers to focus on creative problem-solving and hypothesis generation, reflecting an essential shift in how scientific research is conducted. The work of Anthropic's Claude Science might inspire further integration of AI methodologies across various domains, ushering in a new era of discovery.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://the-decoder.com/anthropics-claude-science-creates-the-first-complete-ultraviolet-map-of-the-sky/">The Decoder</a></p>
+<p><strong>Further Reading:</strong> <a href="https://www.anthropic.com/research/the-missing-map-of-the-sky">Anthropic / UV Sky Map</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Today: Highlights from 9 October 2026</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today's neuroscience landscape offers critical insights into how fundamental brain processes and disease outcomes may be influenced by factors ranging from genetic underpinnings to metabolic health. Among the notable advances is the exploration of new gene candidates linked to autism, which significantly expands our understanding of the condition’s genetic architecture. This development sets the stage for future studies that could ultimately inform targeted interventions and personalised therapies.</p>
+
+<p>Simultaneously, emerging research into the noradrenergic system demonstrates the potential of non-invasive neuromodulation techniques that target specific brain regions, such as the locus coeruleus, which plays a pivotal role in attention and arousal. These breakthroughs hint at novel strategies for modulating brainwide states in neurological and psychiatric disorders.</p>
+
+<p>However, a pressing issue looms over neuroscience’s future: the uncertain status of U.S. national primate research centres. With political and financial pressures mounting, the potential phase-out of nonhuman primate research could leave key questions—especially those requiring complex brain models—unanswered, emphasizing a crossroads for the field’s experimental foundations.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Recent work sheds light on mechanisms involved in tuberculosis bacterial cell wall transport, which may deepen our understanding of molecular transport processes related to neural immunity (<a href="https://www.nature.com/articles/s41467-026-78496-8">Nature Communications</a>).</li>
+  <li>Scientists have employed transcranial ultrasonic stimulation to modulate the brainstem's locus coeruleus in awake mice, revealing avenues for precise control of the noradrenergic system linked to arousal and cognitive function (<a href="https://www.nature.com/articles/s41386-026-02576-y">Neuropsychopharmacology</a>).</li>
+  <li>A comprehensive analysis more than triples the number of genes associated with autism, providing fresh insights into genetic susceptibility and new targets for research and treatment (<a href="https://www.thetransmitter.org/spectrum/number-of-autism-linked-genes-more-than-triples-in-new-analyses/">The Transmitter</a>).</li>
+  <li>Studies reveal that “dark” personality traits such as boldness and meanness distinctly shape speech patterns, illuminating the complex neural and psychological basis of social behaviour (<a href="https://neurosciencenews.com/language-psychopathy-psychology-31302/">Neuroscience News</a>).</li>
+  <li>MacroH2A, a histone variant, represses gene expression through nucleosome compaction, elucidating epigenetic mechanisms that could impact neural gene regulation and neurodevelopmental conditions (<a href="https://www.nature.com/articles/s42003-026-10969-4">Communications Biology</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>New findings indicate that individuals diagnosed with dementia who have an overweight or obese body mass index (BMI) survive longer, highlighting the potential protective role of metabolic reserves in neurodegenerative diseases (<a href="https://neurosciencenews.com/bmi-dementia-longevity-21304/">Neuroscience News</a>).</li>
+  <li>A precision phenotyping approach combining genetic and audiometric data now predicts sensorineural hearing loss well before clinical symptoms emerge, offering promise for early interventions to preserve hearing (<a href="https://neurosciencenews.com/can-we-predict-hearing-loss-long-before-symptoms-ever-start/">Neuroscience News</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>While today’s batch of reports does not include direct advances in AI-powered neuroscience tools, the molecular and systems-level findings enrich the foundation on which AI models of brain function may be built. For example, greater insight into genetic contributions to autism and neural epigenetic regulation provides crucial biological data sets that can inform machine learning algorithms designed to predict neurological outcomes.</p>
+
+<p>The study demonstrating ultrasonic modulation of the locus coeruleus also suggests future integration of AI for closed-loop brain stimulation therapies, where neural signals could be decoded and modulated dynamically with algorithmic precision. Such interfaces embody the exciting convergence of neuroscience, bioengineering, and AI, promising smarter interventions for brain disorders in the years ahead.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Uncertainty Looms Over U.S. Primate Research Centres Amid Funding Woes</h1>
+
+<p class="article-lead">In a rapidly shifting global landscape, U.S. national primate research centres face an existential challenge, grappling with stagnant funding and increased political scrutiny. This evolving scenario threatens to upend vital research efforts in neuroscience and public health.</p>
+            <div class="article-image">
+                <img src="https://www.thetransmitter.org/wp-content/uploads/2024/10/calli-transmitter-600.png" alt="Calli McMurray." />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Recently, a U.S. Congress-commissioned scientific committee highlighted the precarious state of the country's seven federally funded primate research centres. These centres, designed to support scientific advancements in brain disorders and public health, are experiencing flat funding despite growing needs. Furthermore, political pressures have led to initiatives that could reduce or even phase out primate research, pivoting instead towards novel alternative methods (NAMs) like computational models and organoids.</p>
+
+<h2>Why This Matters</h2>
+<p>The discontinuation of investments in primate research threatens the U.S.'s ability to address crucial scientific and health challenges. Nonhuman primates have been instrumental in numerous breakthroughs, from COVID-19 vaccines to treatments for complex neurological conditions. Removing this research infrastructure could gravely impact the country's preparedness for future public health crises and compromise the training of the next generation of researchers. While the U.S. hesitates, China is aggressively expanding its primate research capabilities, potentially eclipsing American contributions to science.</p>
+
+<h2>How It Works</h2>
+<p>Primate research centres function as hubs for biomedical innovation, housing thousands of monkeys that are essential for studying human-like responses in disease models. The detailed records, pedigrees, and controlled environments of these monkeys offer unparalleled research opportunities, enabling studies into genetic and behavioural phenomena that underpin diseases. Their infrastructure supports expansive interdisciplinary collaborations that are not easily replicated with alternative methods.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The potential decline of U.S. primate research poses several implications. Without adequate support, scientific advancements and medical interventions could slow down, affecting global health innovation. Centres like those in Oregon and Tulane are exploring ways to integrate AI-driven behavioural tracking to enhance data collection and reduce animal use. However, there is a looming risk of diminished research output and expertise if funding and support remain stagnant.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Experts express concern over the shift away from primate research. J. Anthony Movshon of New York University notes the fields’ insecurity due to unseen scrutiny. Michael Platt of the University of Pennsylvania warns that U.S. complacency may lead to losing scientific leadership to China, which is making significant investments in its research infrastructure. The ongoing lack of sufficient funding hampers innovative and vital work needed to face future challenges.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This situation underscores the tension between ethical considerations, scientific progress, and geopolitical positioning in research. While novel methods suggest promising alternatives, they remain complements rather than outright replacements for animal studies. This juxtaposition highlights a broader theme within neuroscience and AI safety: balancing innovation with ethical responsibility while ensuring strategic security and scientific progress.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.thetransmitter.org/what-if-nonhuman-primate-research-goes-away/u-s-national-primate-research-centers-face-an-uncertain-future/">The Transmitter</a></p>
+<p><strong>Further Reading:</strong> <a href="https://www.thetransmitter.org/what-if-nonhuman-primate-research-goes-away/the-neuroscience-questions-that-need-nonhuman-primates/">The Neuroscience Questions That Need Nonhuman Primates</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Karte</strong> - the map<br><em>Die Karte zeigt die Sterne im ultravioletten Licht. (The map shows the stars in ultraviolet light.)</em></li><li><strong>der Forscher</strong> - the researcher<br><em>Der Forscher arbeitet an einem neuen Projekt. (The researcher is working on a new project.)</em></li><li><strong>die UV-Strahlung</strong> - the UV radiation<br><em>Die UV-Strahlung kann viele Dinge sichtbar machen. (The UV radiation can make many things visible.)</em></li><li><strong>der Fortschritt</strong> - the progress<br><em>Der Fortschritt in der Forschung ist beeindruckend. (The progress in the research is impressive.)</em></li><li><strong>die Herausforderung</strong> - the challenge<br><em>Die Herausforderung war, die gesamte Nacht am Projekt zu arbeiten. (The challenge was to work all night on the project.)</em></li></ul></div><div class="german-exercise german-schreiben">
+      <h3>Schreiben - Formeller Brief (40-60 Wörter)</h3>
+      <p>Write a formal letter to a research institute expressing your interest in the recent ultraviolet map of the sky created by Claude Science.</p>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Forschung in Deutschland</strong></p>
+    <p>Deutschland ist bekannt für seine starken Forschungseinrichtungen und innovationsfreudigen Institute, die zur Entwicklung neuer Technologien und Anwendungen beitragen.</p>
+    <p><a href="https://www.research-in-germany.org/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What interests you most about the research on ultraviolet light?</li><li>How do you think AI can help in scientific research?</li><li>What are your thoughts on the importance of accurate mapping in astronomy?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Graders score three things roughly equally: content (did you address every point in the prompt), communicative design (right register/tone for the format), and language range/accuracy. Missing the word count or using the wrong register (too formal for a friend, too casual for a formal letter) costs real points even when the German itself is correct.</p></div><p><strong>Modellantwort:</strong> Sehr geehrte Damen und Herren, ich interessiere mich sehr für die von Claude Science erstellte ultraviolette Karte des Himmels. Ich würde gerne mehr über die Technik und die Entdeckungen erfahren. Vielen Dank für Ihre Aufmerksamkeit. Mit freundlichen Grüßen, [Ihr Name]</p></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

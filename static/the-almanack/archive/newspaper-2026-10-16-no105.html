@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | October 16, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">9°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">13°C / 3°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Friday, October 16, 2026</span>
+            <span>No. 105</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://substackcdn.com/image/fetch/$s_!SJ-4!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2f995ca4-2135-4a45-b1b6-e2fd3c1e5466_400x307.jpeg" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In neuroscience, the day’s most consequential story asks not merely how the brain works, but how we should govern the data that reveal it. One commentary argues that neurodata laws should focus on how information is used rather than where it was collected, a position with major implications for open science, privacy, and the future reuse of brain datasets. Alongside that policy debate, researchers are pressing deeper into the biology of sleep, consciousness and disease: one study suggests the sleeping brain may organise pressure through a half-centre oscillator, while another rare Alzheimer’s examination hints that clearing amyloid may confer a longer-lasting protective effect against tau damage than previously understood.</p><p>Elsewhere in the brain sciences, a surprising finding from under anaesthesia raises profound questions about consciousness itself. Baylor researchers report that the brain can still analyse language and anticipate words in a story even during general anaesthesia, suggesting unconscious cognition may be far more sophisticated than assumed. At the population level, another report on strokes among younger adults points to a troubling epidemiological shift: rates have nearly doubled over nearly three decades, with blocked vessels, hypertension, diabetes and substance use all appearing in the mix, and the long-term burden on health systems likely to grow.</p><p>Today’s selection also includes a reminder that neuroscience increasingly depends on cross-disciplinary tools and conversations. A piece on bringing primatologists and systems neuroscientists together through new technologies captures a broader challenge for the field: translating animal behaviour into mechanistic insight without leaving important biological questions siloed. Taken together, the stories point to a field balancing basic discovery, clinical urgency and the ethics of how brain data are collected and shared.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Frontier AI Accelerates as Safety, Robotics and Alignment Questions Sharpen</h1>
+
+<p>Today’s AI news was dominated by a familiar but increasingly urgent pattern: rapid technical progress at the frontier, paired with mounting concern about how safely that progress can be governed. New research ranged from diffusion language models and multimodal captioning to robot-control systems and AI agents for security work, underscoring how broadly the field is advancing across vision, language and embodied systems.</p>
+
+<p>At the same time, several of the day’s most notable posts pointed back to the human and institutional side of the story. AI safety researchers debated alignment theory and corporate incentives, while field notes from China suggested that frontier safety work remains underdeveloped and underfunded there. The result is a day that feels less like a single breakthrough than a snapshot of an industry pushing forward on many fronts, with governance and preparedness struggling to keep pace.</p>
+
+<h2>Key Developments</h2>
+
+<p>Across today’s items, three themes stand out. First, frontier capability work remains relentless, with new papers on diffusion language models, spatial reasoning, speech decoding and robot control all pointing towards more capable multimodal systems. Second, the safety conversation is broadening beyond abstract theory into practical issues such as mental health support for researchers, the structure of AI safety communities, and the real-world limitations of current safety ecosystems.</p>
+
+<p>Third, the international picture is becoming harder to ignore. A field note on Chinese AI safety described a landscape with limited frontier-risk awareness, thin funding and few institutional footholds, suggesting that global alignment efforts may be far more uneven than optimistic narratives imply. In short, today’s news shows a field racing ahead technically while still lacking a shared, robust safety infrastructure.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Researchers and community members highlighted the <a href="https://www.lesswrong.com/posts/JBPsa5q2jS9odcepb/mental-health-navigator-site-for-ea-and-ai-safety">EA Mental Health Navigator site for EA and AI safety</a>, a practical resource linking users to therapists, psychiatrists, coaches and mental health materials recommended by people in the space. The update reflects growing awareness that high-stakes AI work needs stronger support systems for researchers’ wellbeing.</li>
+  <li>A wide-ranging field note, <a href="https://www.lesswrong.com/posts/AdM6Sdg5fZPnrHWSe/headwinds-everywhere-in-the-chinese-ai-safety-field">Headwinds Everywhere (in the Chinese AI Safety Field)</a>, argues that Chinese frontier safety work faces severe structural barriers, including limited awareness of existential risks and scarce domestic funding. The post raises questions about whether international AI safety efforts can scale globally without more local capacity-building.</li>
+  <li><a href="https://www.astralcodexten.com/p/ai-safety-is-not-a-corporate-plot">AI Safety Is Not A Corporate Plot</a> offers a corrective to a common suspicion that safety work is merely a cover for commercial advantage. The piece reinforces the argument that genuine risk concerns remain central to the field, even amid intense competition between labs.</li>
+  <li>The <a href="https://www.alignmentforum.org/posts/NQLCdfeNsQHZaJ8iC/preface-to-the-computational-agent-theory-and-asi-alignment">Preface to the Computational Agent Theory and ASI Alignment Sequence</a> sets out a renewed case for researching superintelligence safety, framing it as a problem of unprecedented reliability and robustness. It is a reminder that alignment theory remains active and intellectually ambitious, even as the practical policy debate grows louder.</li>
+  <li><a href="https://arxiv.org/abs/2610.20902">Thinking in Graphs: Neo4j-Backed Exploit-Chain Reasoning for LLM Penetration-Testing Agents</a> shows how agentic systems can be extended to security testing, while also underlining how quickly tool use can become more operationally powerful. For safety-minded readers, the work is a useful example of the dual-use pressure surrounding increasingly capable agents.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No major AI Act, GDPR or national regulatory announcements were listed among today’s items.</li>
+  <li>The absence of formal policy news is itself notable, given the pace of technical change elsewhere in the day’s coverage.</li>
+  <li>Community-level governance and institutional support issues featured more prominently than legislation, especially in discussions of mental health infrastructure and safety capacity-building.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2610.22186v1">EVA-Cap: Optimising Audiovisual Video Captioning via Event-Centric Alignment</a> introduces a new approach to captioning video by aligning descriptions more closely with events in the footage. The work points to steady progress in multimodal understanding and more precise content generation.</li>
+  <li><a href="https://arxiv.org/abs/2610.22049v1">Decoding Naturalistic Speech from fMRI with Temporal Modelling and Multimodal Alignment</a> pushes forward the emerging area of brain-signal decoding. While still research-stage, such studies continue to raise both medical promise and privacy concerns.</li>
+  <li><a href="https://the-decoder.com/google-wants-gemini-4-argon-to-be-the-only-ai-model-robots-need/">Google wants Gemini 4 Argon to be the only AI model robots need</a> reports on Google’s effort to make Gemini 4 Argon a general-purpose robotics model for control, simulation and video evaluation. The article suggests strong ambition, but also notes that the demos still require substantial human guidance.</li>
+  <li><a href="https://arxiv.org/abs/2610.22319v1">A team of Gemini 4 Argon agents beats Minecraft</a> presents another sign of improving multi-agent performance in complex environments. Although game benchmarks are not a direct measure of real-world competence, they remain a popular proxy for coordination and planning abilities.</li>
+  <li><a href="https://arxiv.org/abs/2610.20687">On-Policy Residual Learning for Diffusion Language Models</a> reports large efficiency gains for diffusion language models, including faster throughput and improved quality trade-offs. The paper adds to a growing body of work suggesting that alternative generation paradigms may become more competitive with autoregressive systems.</li>
+  <li><a href="https://arxiv.org/abs/2610.22331v1">KnowGPO: Knowledge-Grouped Policy Optimisation for Search Agents</a>, <a href="https://arxiv.org/abs/2610.22356v1">DK-VLM: Geometry as Position for Spatial Reasoning in Vision-Language Models</a> and <a href="https://arxiv.org/abs/2610.22327v1">Twice Upon a Time: Complementary Representations for Time-Series Reasoning</a> all point to a broader research push on structured reasoning, search and spatial understanding.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Google wants Gemini 4 Argon to be the only AI model robots need</strong> - Google’s latest robotics push signals an effort to consolidate perception, planning and control into a single foundation model. The promise is attractive: one system that can interpret images, generate simulations and guide robots across tasks. But the article’s examples also suggest that, for now, the model still depends heavily on human prompting and supervision. <a href="https://the-decoder.com/google-wants-gemini-4-argon-to-be-the-only-ai-model-robots-need/">Read more</a></p>
+
+<p><strong>Headwinds Everywhere (in the Chinese AI Safety Field)</strong> - This field note paints a sobering picture of AI safety work in China, where awareness of frontier risks is described as limited and funding as scarce. If accurate, the report implies a major asymmetry in global preparedness, with important implications for international coordination and risk management. <a href="https://www.lesswrong.com/posts/AdM6Sdg5fZPnrHWSe/headwinds-everywhere-in-the-chinese-ai-safety-field">Read more</a></p>
+
+<p><strong>On-Policy Residual Learning for Diffusion Language Models</strong> - This paper argues that diffusion language models can be made substantially more efficient through an on-policy learning framework tailored to residual context. The reported gains in speed and quality are striking, and they add momentum to a line of research seeking alternatives to standard token-by-token generation. <a href="https://arxiv.org/abs/2610.20687">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news reinforces a key truth about the AI sector: technical capability is broadening faster than the systems around it. We are seeing meaningful advances in robotics, search agents, multimodal understanding and alternative language-model architectures, but the surrounding safety, support and governance mechanisms remain patchy and uneven. That gap matters because the more capable these systems become, the more costly it will be to discover missing safeguards after deployment.</p>
+
+<p>For readers watching the bigger picture, the most important signal may be not any single paper, but the changing shape of the field itself. AI safety is increasingly being framed not just as an abstract alignment problem, but as a practical ecosystem challenge: who gets funded, who is trained, who is supported, and which countries or institutions are left behind. Expect that tension — between rapid innovation and uneven preparedness — to define much of the year ahead.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Why AI Safety Isn’t Just a Corporate Plot</h1>
+
+<p class="article-lead">The loudest warnings about artificial intelligence are often dismissed as self-serving theatre: a bid for regulatory capture, a way to inflate valuations, or a distraction from the technology’s more immediate harms. But Scott Alexander argues that this explanation collapses under the weight of the evidence — because many of the people sounding the alarm were worried long before they had anything to gain from it.</p>
+            <div class="article-image">
+                <img src="https://substackcdn.com/image/fetch/$s_!HTBd!,w_36,h_36,c_fill,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F7b500d22-1176-42ad-afaa-5d72bc36a809_44x44.png" alt="Scott Alexander&#x27;s avatar" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>In <a href="https://www.astralcodexten.com/p/ai-safety-is-not-a-corporate-plot">AI Safety Is Not A Corporate Plot</a>, Scott Alexander mounts a detailed rebuttal to the claim that AI safety warnings from companies such as Anthropic, OpenAI, and Google DeepMind are mainly a strategy to entrench their market power. His central case is straightforward: the people making these warnings include independent researchers, former employees who walked away from lucrative roles, and company leaders who were publicly alarmed years before their firms existed. That pattern, he argues, is difficult to reconcile with a cynical corporate masterplan.</p>
+<p>Alexander points first to survey evidence from <a href="https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf">Grace et al.’s 2024 survey</a> of 1,580 AI researchers, mostly academics without major-company ties. More than half thought there was at least a 10% chance AI could cause “human extinction or similarly permanent and severe disempowerment of the human species”, and 72% said AI safety research should be prioritised more. He then lists prominent researchers — including Geoffrey Hinton and Yoshua Bengio — who have publicly turned toward AI risk warnings, despite not being paid to do so.</p>
+
+<h2>Why This Matters</h2>
+<p>The debate matters because public trust in AI governance is already fragile. If safety warnings are merely branding, then calls to slow development look like a bid to protect incumbents rather than protect the public. But if the warnings are sincere, then dismissing them as marketing risks leaving society underprepared for genuine hazards — especially at a moment when the field is moving quickly from academic discussion to large-scale deployment.</p>
+<p>Alexander stresses that this is not just a quarrel among company executives. He notes that independent academics, former staffers, and even whistleblowers who gave up valuable equity have been among the most alarmed voices. He names Paul Christiano, Daniel Kokotajlo and Jacob Coxon as examples of people who left major AI labs to work on alignment or to warn about what they saw as dangerous trajectories. In Alexander’s telling, these are not the sorts of people one would expect to sacrifice millions of dollars for a manufactured talking point.</p>
+
+<h2>How It Works</h2>
+<p>The piece’s logic rests on chronology and incentives. If AI safety talk were a corporate plot, then leaders such as Dario Amodei, Sam Altman, Elon Musk, Shane Legg and Demis Hassabis would have had to foresee, years in advance, not only that AI would become an enormous business but also that they themselves would end up in a position to benefit from shaping regulation. Alexander treats that as wildly implausible. More likely, he says, their views predate the commercial boom because they were formed in an earlier era when AI was still largely an academic and research concern.</p>
+<p>He backs that claim with examples. Amodei was discussing superintelligence risk as early as 2013, before OpenAI or Anthropic existed. In a 2017 interview, while still at OpenAI, he said he mainly worked on safety and described efforts to build technical safety teams and coordinate among organisations. Altman wrote in 2015, before founding OpenAI, that “development of superhuman machine intelligence is probably the greatest threat to the continued existence of humanity” and argued for government regulation. Musk, likewise, was warning in 2014 that humans were “summoning the demon” and calling AI our “biggest existential threat”.</p>
+<p>There is also a practical point. If a slowdown proposal were really a stealth tactic to boost stock prices or create a moat around the industry, one might expect markets to cheer. Alexander says the opposite happened: AI-related perpetual futures used to approximate private-company valuations fell after the slowdown announcement, with Anthropic down 4.57% and OpenAI down 13.42% on the biggest platform he cites. That does not prove motives, but it does undercut the idea that investors saw the move as a simple win for incumbents.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+<p>He also highlights an unusual coalition emerging around AI regulation. In his account, groups worried about extinction risk, copyright, child safety, labour displacement and data-centre expansion have joined forces on some legislative fights, including opposition to a federal moratorium on state AI regulation. Their common thread is not ideology but a shared interest in slowing unconstrained deployment. That alliance, he suggests, makes it even less plausible that existential-risk talk is merely a distraction from nearer-term harms.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Alexander leans heavily on quotations from the people involved to show that their concern predates their current roles. Hinton has said there is “between 10% and 50% chance” his invention could destroy humanity. Bengio has said he “regretted his life’s work” and warned of a “catastrophic impact”. Amodei has repeatedly described safety as central to his thinking, while Altman and Musk were already publicly advocating oversight before their companies became the giants they are now.</p>
+<p>He also cites libertarian economist Alex Tabarrok, who rejects the regulatory-capture reading. Tabarrok argues that saying “our product might kill you” is not a clever marketing strategy and that the facts simply do not fit the theory. Alexander uses this as support for a broader point: if the easiest explanation is that these people really believe what they say, then the burden of proof should fall on the cynical interpretation, not on the safety advocates.</p>
+
+<h2>The Bigger Picture</h2>
+<p>The larger lesson is about motive in a fast-moving technological field. AI safety has become a proxy battle over whether advanced systems should be raced, slowed, regulated, or redirected. That makes motive accusations almost inevitable. Yet Alexander’s argument is that the history of the field itself — the long paper trail of concern, the exits from major firms, the academic survey data, the pre-company warnings, and the personal sacrifice of some of the loudest advocates — points to a more complicated reality than simple corporate self-dealing.</p>
+<p>For the public, the takeaway is not to trust every warning uncritically, but to be wary of reducing genuine risk concern to conspiracy theory. In a domain where a small number of researchers and executives may shape the trajectory of a technology with profound social consequences, understanding why they believe what they believe is not a side issue. It is part of the governance problem itself.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.astralcodexten.com/p/ai-safety-is-not-a-corporate-plot">Astral Codex Ten</a></p>
+<p><strong>Further Reading:</strong> <a href="https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf">Grace et al., survey of AI researchers on existential risk and safety priorities</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>The Almanack: Neuroscience News Summary</h1>
+
+<h2>Neuroscience Highlights</h2>
+<p>Today’s neuroscience is split between two big themes: what the brain can do when we think it is “offline,” and how much remains to be learned about disorders that quietly reshape lives over years. One of the day’s standout findings comes from Baylor, where researchers report that the brain under general anaesthesia can still parse language, identify word types and anticipate what comes next in a story. That result sharpens a longstanding scientific puzzle about consciousness — though it is a story receiving fuller treatment elsewhere in this issue.</p>
+<p>Elsewhere, the clinical stakes are sobering. New reporting on Alzheimer’s disease suggests that areas of the brain cleared of amyloid plaques may also show markedly less tau damage, hinting that earlier intervention could alter the disease’s course. At the same time, data showing a steep rise in strokes among younger adults underline a public-health problem that is no longer confined to old age, with blood-vessel blockages, high blood pressure, diabetes and substance use all in the mix.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Researchers are arguing that neurodata should be governed by how it is used, rather than where it comes from, in a move that could protect participants without slowing basic science (<a href="https://www.thetransmitter.org/ethics/govern-neurodata-by-how-its-used-not-where-its-from/">source</a>).</li>
+  <li>A rare look inside an Alzheimer’s patient’s brain found a striking split: regions cleared of amyloid had very little tau build-up, while neighbouring areas remained heavily damaged (<a href="https://www.sciencedaily.com/releases/2026/10/261013015814.htm">source</a>).</li>
+  <li>Stroke rates have nearly doubled among adults aged 20 to 54 over nearly three decades, with blocked blood vessels now accounting for much of the increase (<a href="https://www.sciencedaily.com/releases/2026/10/261014015459.htm">source</a>).</li>
+  <li>Scientists are trying to bridge a long-standing divide between primatologists and systems neuroscientists, arguing that new technologies could help the two fields study behaviour with far greater shared insight (<a href="https://www.thetransmitter.org/nonhuman-primates/how-new-technologies-can-bring-primatologists-and-systems-neuroscientists-together/">source</a>).</li>
+  <li>Nature reports a new mechanism for regulating sleep pressure through a half-centre oscillator, adding another piece to the puzzle of how the brain decides when to sleep (<a href="https://www.nature.com/articles/s41593-026-02431-9">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Findings from the Alzheimer’s study may strengthen the case for earlier treatment, especially if removing amyloid can leave a lasting protective imprint on surrounding brain tissue (<a href="https://www.sciencedaily.com/releases/2026/10/261013015814.htm">source</a>).</li>
+  <li>The rise in younger-adult stroke cases is a clinical warning sign, pointing to the need for earlier screening and better management of blood pressure, diabetes and substance use (<a href="https://www.sciencedaily.com/releases/2026/10/261014015459.htm">source</a>).</li>
+  <li>The anaesthesia study could eventually influence how doctors interpret patient responsiveness during surgery and critical care, since “unconscious” brains may still be doing more than expected (<a href="https://www.sciencedaily.com/releases/2026/10/261015003440.htm">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+<p>There were no major AI-specific neuroscience headlines today, but the anaesthesia finding is highly relevant to computational models of consciousness and language processing. If the brain can continue to classify words and predict narrative structure while under general anaesthesia, then the boundary between conscious and unconscious processing may be more graded than traditional models assume — a useful challenge for both neuroscientists and AI researchers trying to model layered information processing.</p>
+<p>More broadly, the push for use-based governance of neurodata matters for AI too. As brain datasets become more valuable for decoding cognition, building brain-inspired algorithms and training clinical tools, rules about reuse and access will shape not just neuroscience research, but the quality, fairness and trustworthiness of the AI systems built on top of it (<a href="https://www.thetransmitter.org/ethics/govern-neurodata-by-how-its-used-not-where-its-from/">source</a>).</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Under anaesthesia, the brain may still be listening, learning and predicting</h1>
+
+<p class="article-lead">A new study from Baylor College of Medicine suggests that general anaesthesia does not switch off the brain as completely as once assumed. By recording directly from neurons in the hippocampus, researchers found evidence that unconscious patients could still distinguish sounds, process language and even anticipate what word might come next in a story.</p>
+            <div class="article-image">
+                <img src="https://www.sciencedaily.com/images/1920/neuroscience-brain-connections-consciousness-signal-processing.webp" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>The study, published in <a href="https://www.nature.com/">Nature</a>, examined patients undergoing epilepsy surgery while under general anaesthesia at Baylor College of Medicine. The team, led by Dr Sameer Sheth, used advanced electrode devices called Neuropixels probes to record the activity of hundreds of individual neurons in the hippocampus, a structure in the temporal lobe that helps organise information and form new memories. According to the report, this was the first time these probes had been used to investigate this brain region in this way during anaesthesia.</p>
+
+<p>The first test was simple but revealing. Patients heard a repeating series of tones, with occasional odd sounds inserted. Even though they were unconscious, hippocampal neurons responded differently to the unexpected tones. Over time, the cells became better at telling these unusual sounds apart, suggesting that the brain retained some capacity for neural plasticity — the ability to change with experience — despite the absence of conscious awareness.</p>
+
+<p>The researchers then played short stories to the anaesthetised patients. Again, the hippocampus showed something more sophisticated than passive sound detection. Neural activity contained information about different categories of words, including nouns, verbs and adjectives. The same signals also carried clues about upcoming words in a sentence, implying that the brain was not merely hearing language but generating expectations about how it would unfold.</p>
+
+<h2>Why This Matters</h2>
+<p>The findings challenge a basic assumption in neuroscience: that higher-order thinking, language analysis and prediction depend on being consciously awake. In this study, the patients did not report any awareness of the stories being played to them, yet parts of their brains still appeared to process structure, meaning and sequence. That distinction matters because consciousness is not just about activity in the brain, but about subjective experience — the feeling of hearing, understanding and knowing.</p>
+
+<p>Dr Sheth said the results show that “the brain is far more active and capable during unconsciousness than previously thought”. The practical importance is just as striking. If some forms of language analysis survive anaesthesia, scientists may be able to rethink how brain function is preserved — or disrupted — in other conditions where consciousness is altered, including neurological injury. The article notes that the work could eventually inform communication technologies for people who have lost speech ability after stroke or injury.</p>
+
+<h2>How It Works</h2>
+<p>The key concept here is <em>predictive coding</em>. Rather than passively receiving each sound or word, the brain constantly uses prior patterns to anticipate what is likely to come next. In everyday life, this helps us follow speech, fill in missing information and understand rapid conversation. What makes this study unusual is that signs of this mechanism were observed in an unconscious state.</p>
+
+<p>Benjamin Hayden, a professor of neurosurgery at Baylor, said that this kind of predictive coding is something usually associated with being awake and attentive, “yet it’s happening here in an unconscious state”. The hippocampus is especially relevant because it is deeply involved in learning and memory. If it can still track changing patterns and language structure under anaesthesia, that suggests some local processing systems remain operational even when conscious awareness is disrupted.</p>
+
+<p>The researchers are careful not to claim that anaesthetised patients understood the stories in any full sense. Instead, the results indicate that the brain can perform complex sub-components of language processing without awareness. One possible interpretation offered in the article is that consciousness may depend less on isolated brain regions than on the coordination of information across larger networks. In other words, the hippocampus may keep analysing input even when the broader communication needed for conscious experience is interrupted.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The study raises a number of concrete questions. First, the results were obtained under one particular type of general anaesthesia, so they cannot automatically be generalised to all anaesthetic agents or all forms of unconsciousness. The article also says it is unclear whether similar language processing occurs during sleep or coma, which are very different physiological states from medically induced anaesthesia.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<p>Still, the implications are substantial. The report explicitly points to possible applications in brain-computer interfaces and speech prosthetics. If meaningful language signals can be reliably identified in neural activity, those signals might one day help restore communication for patients with damage from stroke or injury. As first author Dr Vigi Katlowitz put it, the question now is whether these signals could be used to “deploy and run a speech prosthetic” for parts of the brain that have been damaged.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The article presents a striking convergence of views from the Baylor team. Sheth emphasised that the brain continues to “analyse the world around us” even when fully anaesthetised, while Hayden highlighted the surprise of seeing predictive coding in an unconscious state. Katlowitz, the first author and a neurosurgery resident, framed the findings in translational terms, suggesting that the signals might eventually support speech prostheses. Together, these comments point to both a basic scientific puzzle and a clinical opportunity.</p>
+
+<h2>The Bigger Picture</h2>
+<p>There is also a wider intellectual parallel here with artificial intelligence. Large language models generate text by using patterns in language data to predict what should come next. The study does not claim that the brain works like AI, but it does note a related predictive capacity in the hippocampus: even without awareness, neural signals appeared to encode the likely next word in a sentence. That comparison is useful because it underscores how prediction may be a fundamental information-processing strategy in both biological and artificial systems.</p>
+
+<p>For neuroscience, the deeper lesson is cautionary. Consciousness cannot be reduced to a simple on/off switch, nor can unconsciousness be treated as a blank state. The anaesthetised brain may still be analysing, adapting and anticipating behind the scenes. As Sheth put it, “This work pushes us to rethink what it means to be conscious.”</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/10/261015003440.htm">ScienceDaily / Baylor College of Medicine</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1038/s41586-026-10448-0">Plasticity and language in the anaesthetized human hippocampus</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Warnung</strong> - warning<br><em>Die Warnung vor den Folgen von KI ist für viele Leser neu, aber wichtig. (The warning about the consequences of AI is new, but important for many readers.)</em></li><li><strong>die Angst</strong> - fear<br><em>Viele Menschen haben Angst, wenn sie von sehr mächtigen Systemen lesen. (Many people feel afraid when they read about very powerful systems.)</em></li><li><strong>der Fortschritt</strong> - progress<br><em>Der Fortschritt in der KI ist schnell, deshalb gibt es auch mehr Diskussionen. (Progress in AI is fast, which is why there is also more discussion.)</em></li><li><strong>verlangsamen</strong> - to slow down<br><em>Einige Firmen wollen den Wettbewerb verlangsamen, damit man besser planen kann. (Some companies want to slow the competition down so that planning is easier.)</em></li><li><strong>der Verdacht</strong> - suspicion<br><em>Der Verdacht auf eine geheime Strategie macht viele Leser misstrauisch. (The suspicion of a secret strategy makes many readers suspicious.)</em></li></ul></div><div class="german-exercise german-schreiben">
+      <h3>Schreiben - Informelle E-Mail (40-60 Wörter)</h3>
+      <p>Du hast den Artikel über KI-Sicherheit gelesen. Schreibe einer Freundin oder einem Freund eine kurze E-Mail. Sage, ob du die Warnungen über gefährliche KI eher ernst findest oder eher skeptisch bist. Nenne auch, warum manche Leute an eine Firmen-Strategie denken. Schreibe 40–60 Wörter.</p>
+      <div class="write-lines"><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div><div class="write-line"></div></div>
+    </div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>„OpenAI“ und „Anthropic“ in deutschen Medien</strong></p>
+    <p>In deutschen Nachrichten werden englische Firmennamen oft unverändert benutzt, aber die Kommentare dazu sind meist kritisch und direkt. Wörter wie „Hype“, „Strategie“ oder „Skepsis“ sind in deutschen Debatten sehr häufig.</p>
+    <p><a href="https://www.dw.com/de/themen/s-9077" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>Do you think companies should warn the public about extreme risks, even if it might hurt their image?</li><li>When do warnings make you trust a source more, and when do they make you suspicious?</li><li>How would you describe the balance between progress and caution in this article?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Graders score three things roughly equally: content (did you address every point in the prompt), communicative design (right register/tone for the format), and language range/accuracy. Missing the word count or using the wrong register (too formal for a friend, too casual for a formal letter) costs real points even when the German itself is correct.</p></div><p><strong>Modellantwort:</strong> Hallo Lena, ich habe heute einen Artikel über KI-Sicherheit gelesen. Ich finde die Warnungen teilweise ernst, weil der Fortschritt sehr schnell ist. Trotzdem verstehe ich auch den Verdacht, dass Firmen mit Angst Aufmerksamkeit bekommen wollen. Vielleicht gibt es beides: echte Sorge und auch Marketing. Viele Grüße, Tom</p></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

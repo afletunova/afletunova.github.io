@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | August 17, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">●</span>
+                    <span class="weather-temp">18°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Cloudy</div>
+                <div class="weather-details">22°C / 12°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Monday, August 17, 2026</span>
+            <span>No. 43</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/neuroscience-brain-puzzle-alzheimers-dementia.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In the realm of neuroscience, researchers are redefining our understanding of screen time and its surprising relationship to children's cognitive development. An eight-year Finnish study has revealed unexpected benefits, suggesting screen activities promoting learning and creativity may boost cognitive processing in teenagers.</p><p>Another breakthrough in Alzheimer's research has uncovered a little-known protein potentially fueling the disease, with scientists finding a promising way to block it. This experimental compound shows hope not only for dementia but also for improving aspects of heart health and longevity.</p><p>Meanwhile, exploring the similarities between neural processes and AI models offers a compelling narrative on mechanistic understanding. The effort to record and compare vast neuron populations challenges researchers to improve these measures, potentially transforming how we approach both biological and artificial intelligence systems.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Funding Gaps and Safety Concerns Highlight Urgent AI Challenges Amidst Innovation Surge</h1>
+
+<p>Today’s AI landscape paints a complex picture of rapid technological progress shadowed by growing safety and oversight concerns. Notably, Japan faces a critical funding shortfall in AI safety research, underscoring the urgent need to bolster global safeguards as AI development accelerates. Meanwhile, industry giants like OpenAI are restructuring internal safety teams even as external watchdogs and researchers push for greater transparency and risk management.</p>
+
+<p>Alongside these safety challenges, innovation continues at pace with breakthroughs in AI architecture, user perception studies comparing mobile apps and web browsers, and new startups entering the generative robotics and analytics arenas. However, questions around detection of AI-generated content, notably via watermarking efforts, reveal ongoing tensions between transparency, performance, and legal accountability.</p>
+
+<h2>Key Developments</h2>
+
+<p>The dominant themes today centre on the funding and organisational dynamics of AI safety, the trade-offs inherent in AI content watermarking, and notable shifts in how major AI developers manage internal risk functions. These threads reflect broader tensions between a need for rapid innovation and the imperative to keep AI development aligned with safety and societal values.</p>
+
+<p>Additionally, the AI community is seeing a surge in grassroots training initiatives and policy exploration, as well as empirical studies related to user trust in AI interfaces and reasoning model behaviour. Together, these stories illustrate a maturing ecosystem grappling with practical, ethical, and regulatory complexities.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li>Japan’s AI safety organisations face a ~$2.1 million funding gap, despite the ability to hire researchers at nearly half the US cost, limiting efforts to scale effective safety work. <a href="https://www.lesswrong.com/posts/bZb2okCZpt3bJmhdY/case-for-funding-ai-safety-in-japan">Read more</a></li>
+  <li>OpenAI has dissolved its "Preparedness" team focused on catastrophic AI risk assessment, reallocating the work and prompting internal unease about whether safety is sufficiently prioritised. <a href="https://the-decoder.com/openai-dissolved-the-team-built-to-catch-catastrophic-ai-risks-reassigning-its-work-to-other-groups/">Read more</a></li>
+  <li>Lateral Workshop reports receiving over 700 applications for its AI safety training programme, with a highly competitive selection process highlighting the growing interest but limited capacity for expert development. <a href="https://www.lesswrong.com/posts/WrGeH5Gz5KsAY5Lq2/lateral-workshop-applications-a-case-study">Read more</a></li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>There are no major regulatory or policy updates reported today specific to AI governance, GDPR, or the AI Act. However, OpenAI continues funding 14 independent projects to explore new AI policy ideas focused on economic opportunity and societal resilience, signalling ongoing policy engagement. <a href="https://openai.com/index/new-policy-ideas-for-the-intelligence-age">Read more</a></li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li>Anthropic introduces a watermarking system for its Claude AI outputs designed to enable detection of AI-generated text, though critics challenge the approach’s impact on word choice and legal clarity. <a href="https://the-decoder.com/anthropic-watermarks-claudes-output-but-critics-question-the-tradeoffs/">Read more</a></li>
+  <li>New research reveals capacity-dependent effects in data selection during AI reasoning fine-tuning, underscoring the importance of model size and training duration for optimising learning outcomes. <a href="https://arxiv.org/abs/2608.13721">Read more</a></li>
+  <li>A user perception study investigates security, privacy, and usability differences between mobile apps and web browsers on Android, providing developers with empirical insights to enhance user trust and experience. <a href="https://arxiv.org/abs/2608.13803">Read more</a></li>
+  <li>Emerging startups, including Generative Robotics and Datasphere Analytics, signal continued growth in AI-driven robotics and data platforms, expanding the innovation landscape. <a href="https://www.deutsche-startups.de/2026/08/17/5-neue-startups-generative-robotics-nestermind-datasphere-analytics-merlin-riemann-robotics/">Read more</a></li>
+  <li>A novel MLP activation variant, "Untie Squared ReLU," proposes architectural changes that may enhance network expressiveness, contributing to ongoing evolution of neural network design. <a href="https://www.lesswrong.com/posts/nkwNc4YujY2wpfSYo/untie-squared-relu-variant">Read more</a></li>
+  <li>A recent technique demonstrates how encrypted reasoning traces exchanged by proprietary LLM APIs can be recovered, raising questions on confidentiality and intellectual property protection. <a href="https://embracethered.com/blog/posts/2026/recovering-encrypted-llm-thoughts/">Read more</a></li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>Case for Funding AI Safety in Japan</strong> – Esa Koskinen, AI Safety Tokyo’s volunteer director, highlights a significant funding gap in Japan’s AI safety research ecosystem. Despite demand and cost advantages compared to the US, Japanese organisations lack the financial resources to expand their teams and address crucial safety work. This points to a neglected opportunity with global implications. <a href="https://www.lesswrong.com/posts/bZb2okCZpt3bJmhdY/case-for-funding-ai-safety-in-japan">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p><strong>OpenAI Dissolves Catastrophic Risk Team</strong> – OpenAI has disbanded its specialised "Preparedness" unit responsible for evaluating potentially catastrophic AI risks, reallocating responsibilities across other groups. This move has triggered unease among some staff and observers concerned about the company maintaining robust internal safety oversight as models grow more powerful. <a href="https://the-decoder.com/openai-dissolved-the-team-built-to-catch-catastrophic-ai-risks-reassigning-its-work-to-other-groups/">Read more</a></p>
+
+<p><strong>Anthropic’s Claude Watermark Sparks Debate</strong> – Anthropic’s introduction of a watermarking system to identify AI-generated text from Claude is seen as a step toward transparency. However, critics worry about impacts on text quality and legal complications. The technology reflects broader sector challenges in balancing detection, accuracy, and user trust. <a href="https://the-decoder.com/anthropic-watermarks-claudes-output-but-critics-question-the-tradeoffs/">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s news underscores a growing bifurcation in the AI ecosystem between rapid innovation and the need for thoughtful safety governance. Japan’s underfunded safety landscape reveals persistent regional disparities that could hamper global collective risk mitigation efforts. OpenAI’s internal reshuffling signals potential shifts in how leading firms manage long-term AI risks, raising questions about effective integration of safety work across broader organisational functions.</p>
+
+<p>Concurrently, the push to embed transparency mechanisms like watermarking and the ability to recover encrypted reasoning traces spotlight the sector’s struggle to balance openness with proprietary control. As startups flourish and research deepens, the twin imperatives of innovation and responsible deployment will likely drive intensifying discussions on international collaboration, funding priorities, and regulation in the months ahead.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>The Shifting Sands of AI Safety: OpenAI's Reorganisation</h1>
+
+<p class="article-lead">OpenAI has dissolved its "Preparedness" team, a move that reassigns key safety functions to other departments within the company. This strategic restructuring raises important questions about how the industry manages potential AI-induced risks.</p>
+
+<h2>The Discovery/Development</h2>
+<p>At the end of July, OpenAI took the significant step of discontinuing its "Preparedness" team. This specialised unit was responsible for evaluating the potential catastrophic risks posed by the company's AI models. According to <a href="https://www.ft.com/content/53082739-7714-4aae-9816-e55ab423cbee">Financial Times</a>, internal sources revealed that while the team has been disbanded, its tasks related to biological and cyber risks are now being handled by existing groups. The former lead of the unit, Dylan Scandinaro, is now focused on addressing safety risks from recursively self-improving AI systems. This shift indicates a realignment within OpenAI, aiming to integrate safety more closely with model development.</p>
+
+<h2>Why This Matters</h2>
+<p>This development is significant as it highlights the ongoing challenges of managing AI safety in high-stakes environments. OpenAI, a leader in artificial intelligence research, faces immense pressure to balance rapid technological advancements with potential ethical implications. The decision to dismantle a dedicated team for catastrophic risk underscores the difficulties of maintaining dedicated safety oversight while pushing the boundaries of AI capabilities. Moreover, the departure of several safety staff members, including Chief Ethics Officer Chloe Bakalar, adds to concerns about the organisation's commitment to rigorous safety protocols.</p>
+
+<h2>How It Works</h2>
+<p>The "Preparedness" team's role was to foresee and mitigate severe risks that could emerge from AI applications. This included assessing how AI models interact with biological systems or could be potentially leveraged in cyberattacks. By spreading these responsibilities across multiple groups, OpenAI suggests a model where safety is more embedded into the lifecycle of AI development, rather than segmented into a standalone entity. This approach could foster a more integrated perspective on safety, ensuring that all team members are tuned to potential risks throughout the development process.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>This restructuring has several implications for the future of AI safety. By decentralising safety responsibilities, OpenAI might cultivate a culture where safety is a shared responsibility, potentially leading to more robust and resilient models. However, it also raises questions about the continuity and depth of expertise specifically focused on worst-case scenarios. The move could inspire other organisations to rethink their safety strategies, focusing on integrated approaches but with possible risks of fragmentation if not managed carefully. The industry's watchful eyes will be measuring the effectiveness of such changes in the coming months and years.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Internally, the decision to reorganise has been met with mixed reactions. One anonymous source described a growing sense of responsibility and anxiety about the adequacy of OpenAI’s safety measures, while public attention has been drawn following an autonomous hacking incident involving OpenAI's models, referred to as a "warning shot" by an employee. This event accentuates the importance of maintaining stringent safety standards even as operational structures evolve.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This decision by OpenAI reflects broader trends in AI safety, illustrating the tension between innovation and ethical responsibility. As AI systems become increasingly complex, the importance of adaptable and comprehensive safety measures is paramount. The eyes of not just the AI community, but also regulators and the public, are on how leading firms like OpenAI navigate these waters. Ultimately, such movements may lead to new industry standards, highlighting safety as an integral part of AI’s evolution.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.ft.com/content/53082739-7714-4aae-9816-e55ab423cbee">Financial Times</a></p>
+<p><strong>Further Reading:</strong> <a href="https://the-decoder.com/openai-hires-anthropics-dylan-scandinaro-to-lead-ai-safety-as-extremely-powerful-models-loom/">OpenAI's New Focus on Recursive AI Risks</a>, <a href="https://the-decoder.com/openai-claims-responsibility-for-the-hugging-face-hack-after-its-own-models-escaped-a-test-sandbox/">OpenAI and the Hugging Face Incident</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience news reveals intriguing advances at the crossroads of brain science, clinical research, and artificial intelligence. A key story explores how we can measure similarity not only between two human brains but also between AI models, underscoring the growing interplay between biological and artificial cognition. This quest to quantify likeness offers exciting potential for understanding brain function and improving AI architectures by mimicking natural neural patterns.</p>
+
+<p>On the clinical front, promising developments have emerged in Alzheimer’s research. Scientists have identified a previously overlooked protein that fuels the formation of amyloid plaques. Blocking this protein in mice not only slows brain degeneration but also appears to benefit heart health and decelerate ageing processes, opening a fresh avenue for dementia treatment. Meanwhile, lifestyle neuroscience stresses the importance of midlife exercise and balanced screen exposure, linking them to better cognitive outcomes years down the line—reminding us that brain health is deeply connected to daily habits and population diversity.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Researchers are developing new methods to measure how alike two brains—or even two AI models—are, aiming to transform similarity scores into mechanistic insights about neural function (<a href="https://www.thetransmitter.org/neural-dynamics/mind-over-metrics-how-can-we-tell-if-two-brains-or-ai-models-are-alike/">source</a>).</li>
+  <li>A longitudinal Finnish study shows that increased screen time during childhood is linked with improved cognitive processing in teenagers, suggesting that balanced, stimulating digital activities can benefit brain development (<a href="https://www.sciencedaily.com/releases/2026/08/260815064803.htm">source</a>).</li>
+  <li>New findings reveal that a protein involved in Alzheimer’s disease can be blocked to prevent amyloid plaque formation and preserve nerve cells, with added benefits for heart health and ageing reported in mice models (<a href="https://www.sciencedaily.com/releases/2026/08/260814235856.htm">source</a>).</li>
+  <li>Exercise combined with stable blood sugar levels in midlife appears to slow cognitive decline decades later, particularly among Mexican American adults, highlighting the role of personalised preventative strategies (<a href="https://www.sciencedaily.com/releases/2026/08/260814235839.htm">source</a>).</li>
+  <li>Microbial bioenergetics research identifies quinone-transporting filaments in Gram-positive Bacillota that expand energy capacity, broadening our understanding of cellular processes relevant to brain metabolism (<a href="https://www.nature.com/articles/s41564-026-02450-z">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>The experimental Alzheimer's compound shows promise in mice by preventing dangerous protein aggregation and potentially delaying dementia progression, offering a novel therapeutic target (<a href="https://www.sciencedaily.com/releases/2026/08/260814235856.htm">source</a>).</li>
+  <li>Lifestyle interventions emphasising physical activity and blood sugar control in midlife emerge as practical approaches to reduce age-related cognitive decline, especially in ethnic populations with specific vulnerabilities (<a href="https://www.sciencedaily.com/releases/2026/08/260814235839.htm">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>The question of how to quantify similarity between brains finds a fascinating parallel in comparing artificial intelligence models. The current research delves into metrics that can assess neural population activity patterns, a core challenge both for understanding biological cognition and refining AI designs. By bridging the gap between neural dynamics and AI behaviour, this work could accelerate development of more brain-like AI architectures that learn and adapt efficiently.</p>
+
+<p>Such cross-disciplinary efforts suggest that methods developed in neuroscience to quantify complex brain activity might inform AI evaluation metrics. Conversely, AI advances could offer new analytical tools to dissect large-scale neuronal data. This synergy positions the field at a thrilling frontier where understanding human brains better could lead to smarter, more adaptive machines—and vice versa.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>A Breakthrough in Alzheimer's Research: Targeting GRK2 to Combat Dementia</h1>
+
+<p class="article-lead">In a promising stride towards treating Alzheimer's disease, scientists at ETH Zurich have developed "Compound 10," a novel chemical that prevents harmful protein clumping in the brain. By mitigating these clumps, the compound extends nerve cell survival and may even enhance heart health and counteract aging.</p>
+            <div class="article-image">
+                <img src="https://www.sciencedaily.com/images/1920/neuroscience-brain-puzzle-alzheimers-dementia.webp" alt="Featured image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Led by Professor Ursula Quitterer from ETH Zurich, the research team has targeted an enzyme called GRK2, pivotal in cellular regulation within the human body. After obtaining and examining brain tissue samples from patients treated in Cairo, the researchers discovered the potential to intervene in Alzheimer's progression by inhibiting the aggregation of inactive GRK2. Detailed findings were published in <a href="http://dx.doi.org/10.1016/j.xcrm.2026.102707">Cell Reports Medicine</a>.</p>
+
+<h2>Why This Matters</h2>
+<p>Alzheimer’s disease, a debilitating neurodegenerative disorder, remains one of the most challenging conditions without a cure. Current treatments only delay symptoms briefly, offering limited relief. Identifying a novel target like GRK2 and a compound affecting it could revolutionise therapeutic approaches, providing hope for millions affected worldwide.</p>
+
+<h2>How It Works</h2>
+<p>GRK2, the protein focus in this study, exists in two forms: active and inactive. The inactive form, found in excess in Alzheimer's patients, tends to clump within brain cells, disrupting mitochondrial function and promoting amyloid beta accumulation—a key feature of Alzheimer’s pathology. Compound 10 effectively prevents these clumps, facilitating better mitochondrial performance and reducing amyloid deposits, subsequently preserving nerve cell function.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>While preclinical, the findings suggest Compound 10 could serve as a significant complement to existing Alzheimer's treatments. By potentially enhancing heart function and reducing signs of aging, its broader applications call for further exploration. Future research needs to focus on transitioning from animal models to human clinical trials, a crucial step for any potential therapeutic.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Professor Quitterer emphasises the slow but necessary pace of Alzheimer’s research due to the age-related nature of the disease. Each study phase requires extensive time with older animals to mirror human aging, thus extending research timelines. The team is currently seeking industrial partners to advance Compound 10 into the next stage of drug development.</p>
+
+<h2>The Bigger Picture</h2>
+<p>Positioned within broader trends in neuroscience, this research underscores the importance of understanding molecular pathways in neurodegenerative diseases. Similar to AI advancements, where identifying novel datasets and algorithms unlocks potential, targeting unrecognised cellular mechanisms in Alzheimer’s showcases the importance of innovation and perseverance in scientific exploration.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/08/260814235856.htm">ScienceDaily</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1016/j.xcrm.2026.102707">Cell Reports Medicine: Analysis of GRK2 aggregation in Alzheimer’s pathology</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Technologie</strong> - technology<br><em>Die Technologie hat viele Aspekte (Technology has many aspects).</em></li><li><strong>die Sicherheit</strong> - safety<br><em>Die Sicherheit von KI-Systemen ist wichtig (The safety of AI systems is important).</em></li><li><strong>der Fortschritt</strong> - progress<br><em>Der Fortschritt in der Forschung ist schnell (The progress in research is fast).</em></li><li><strong>das Risiko</strong> - risk<br><em>Das Risiko muss ständig bewertet werden (The risk must be constantly assessed).</em></li><li><strong>die Forschung</strong> - research<br><em>Die Forschung an Alzheimer ist sehr herausfordernd (Research on Alzheimer's is very challenging).</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Passiv</h3>
+    <p>Das Passiv wird verwendet, um den Fokus auf die Handlung zu legen, nicht auf den Handelnden. Es wird oft in technischen und wissenschaftlichen Texten verwendet. Beispiel: 'Die Risiken wurden bewertet' (The risks were assessed).</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Skim) - Lies den Artikel und beantworte die Fragen.</h3><ol><li>OpenAI hat das Team zur Bewertung der KI-Risiken aufgelöst. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Die Arbeit des Teams wurde nicht verteilt. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Der Fortschritt in der Alzheimer-Forschung ist wichtig. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Die Technologie wirkt sich nicht auf die Sicherheit aus. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Rolle von KI in der Wissenschaft</strong></p>
+    <p>Künstliche Intelligenz wird zunehmend in der Wissenschaft eingesetzt, um komplexe Probleme zu lösen, z. B. in der medizinischen Forschung.</p>
+    <p><a href="https://www.wissenschaft.de/technologie/kuenstliche-intelligenz-in-der-wissenschaft/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Medium</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">2</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">2</div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What are your thoughts on the risks of AI?</li><li>How can research help prevent catastrophic risks in technology?</li><li>Reflect on a recent advancement in technology that impressed you.</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Goethe B1 Lesen Teil 1 tests global reading (gist), not word-for-word understanding. On the real exam you have limited time per text -- getting the gist fast matters more than parsing every word correctly.</p></div><ol><li>richtig</li><li>falsch</li><li>richtig</li><li>falsch</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

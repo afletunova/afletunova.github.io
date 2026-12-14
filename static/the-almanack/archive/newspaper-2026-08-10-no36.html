@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | August 10, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">◔</span>
+                    <span class="weather-temp">22°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Mostly Clear</div>
+                <div class="weather-details">26°C / 16°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Monday, August 10, 2026</span>
+            <span>No. 36</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.thetransmitter.org/wp-content/uploads/2026/08/Astroengram-1200.png" alt="Astroengram pattern emerging from the center of an image of a classical neuronal pattern." />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In neuroscience, researchers are delving into the potential role of astrocytes in memory formation, traditionally considered the domain of neurons. This breakthrough could redefine our understanding of memory storage and recall.</p><p>Meanwhile, insights into the effects of cannabis usage highlight elevated stress hormone levels among frequent users, posing questions about the long-term impact of using cannabis for stress relief.</p><p>Additionally, studies reveal fascinating capabilities in dog brains, showing their ability to differentiate between human emotions such as anger, fear, and sadness, further enriching our understanding of animal cognition and its relation to human interaction.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>AI Safety, New Models, and Innovation Define Today’s AI Landscape</h1>
+
+<p>Today’s AI news is dominated by developments in AI safety research careers, breakthroughs in model efficiency, and a deeper understanding of large language model (LLM) misalignment patterns. As AI grows more capable, the community is emphasising proactive engagement in safety, addressing subtle misalignment risks, and pushing performance in specialised applications such as finance and cybersecurity.</p>
+
+<p>Simultaneously, technical innovation continues apace with advances in access control for sparse models, context compression for long-range agents, and enhanced cyber threat intelligence extraction. These advances underline the diverse, rapidly evolving nature of AI research and deployment, with safety and interpretability maintaining a high profile amidst commercial and scientific progress.</p>
+
+<h2>Key Developments</h2>
+
+<p>The major themes emerging today revolve around responsible AI development and targeted technical enhancements. The landscape for AI safety roles is more community-driven and exploratory than formalised, reflecting the field’s early stage and the high value placed on proactive researcher networking. Simultaneously, understanding distinct misalignment phenomena linked to different training loss functions sharpens the discourse on LLM safety and reliability.</p>
+
+<p>On the innovation front, AI models are being deployed with increasing efficiency in finance and cybersecurity, while architectural research is improving model behaviour through mechanisms like policy-masked experts and context compression. These advances improve AI’s practical utility while also offering frameworks for controlled and auditable AI capabilities.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/Wty5mcDBEmypap8o2/how-to-be-an-ai-safety-research-engineer">Advice for aspiring AI safety research engineers</a> highlights the importance of proactive networking and critical engagement with safety issues in a field with no standard career path.</li>
+  <li>Steven Byrnes outlines <a href="https://www.alignmentforum.org/posts/GRmvZsHXH4vaijPMv/four-llm-loss-functions-four-flavors-of-llm-misalignment">four distinct misalignment types in LLMs</a> linked to different training loss functions, aiding nuanced understanding of risks in model training.</li>
+  <li><a href="https://arxiv.org/abs/2608.06690">Policy-Masked Private Experts</a> present a novel method to control private expert execution in sparse MoE language models, advancing auditable and reversible capability access control.</li>
+  <li>TRACE introduces a verifier-guided framework for improving reliability in execution with context compression, addressing instability in long-horizon agents. <a href="https://arxiv.org/abs/2608.06503">Details here</a>.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li>No significant updates in AI regulation, the AI Act, GDPR, or governance initiatives were reported today.</li>
+</ul>
+
+<h3>Technology & Innovation</h3>
+<ul>
+  <li>Model ML leverages the new <a href="https://openai.com/index/model-ml">GPT-5.6 Sol</a> for streamlined finance operations, handling research through editable and traceable PowerPoint and Excel outputs.</li>
+  <li>OpenAI acquired <a href="https://the-decoder.com/openai-acquires-nextslide-to-bring-ai-generated-presentations-into-chatgpt/">NextSlide</a>, integrating AI-generated presentations directly into ChatGPT to boost productivity tools.</li>
+  <li>Advanced techniques in cyber threat intelligence classification with TTP-R1 integrate supervised fine-tuning and reinforcement learning for higher extraction accuracy. <a href="https://arxiv.org/abs/2608.06778">More here</a>.</li>
+  <li>Research on BBS digital signature schemes closes security gaps, improving privacy-preserving authentication, significant for standardisation efforts. <a href="https://arxiv.org/abs/2608.06724">Read more</a>.</li>
+  <li>MIT Technology Review spotlights startups innovating in large language models, indicating a vibrant competitive ecosystem driving new AI capabilities. <a href="https://www.technologyreview.com/2026/08/10/1141511/these-startups-are-chasing-the-next-big-thing-in-llms/">Full report</a>.</li>
+</ul>
+
+<h2>Featured Stories</h2>
+
+<p><strong>How to Be an AI Safety Research Engineer</strong> - Ruben Castaing provides invaluable guidance for entering the AI safety field, emphasising the importance of engaging with the community, critical thinking about safety issues, and informal networking. This reflects the field’s fluid career paths and the need for initiative. <a href="https://www.lesswrong.com/posts/Wty5mcDBEmypap8o2/how-to-be-an-ai-safety-research-engineer">Read more</a></p>
+
+<p><strong>Four Loss Functions, Four Flavours of LLM Misalignment</strong> - Steven Byrnes presents a nuanced framework linking distinct loss functions in LLM training to characteristic safety risks, from “seven deadly sins” in imitative learning to “literal genie” effects in verifier-driven training. This insight aids the development of tailored alignment strategies. <a href="https://www.alignmentforum.org/posts/GRmvZsHXH4vaijPMv/four-llm-loss-functions-four-flavors-of-llm-misalignment">Read more</a></p>
+
+<p><strong>GPT-5.6 Sol Powers Model ML's Finance Efficiency</strong> - Model ML utilises the latest GPT-5.6 Sol to revolutionise finance workflows, converting research and analysis into editable reports, enhancing transparency and collaborative decision-making. This exemplifies AI’s growing role in augmenting complex business tasks. <a href="https://openai.com/index/model-ml">Read more</a></p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Analysis</h2>
+
+<p>Today’s news underlines a broad maturation in AI development, where safety and innovation advance in tandem rather than isolation. The detailed examination of misalignment types linked to training methods points to a future where bespoke alignment interventions may be standard. Meanwhile, hands-on advice for safety researchers emphasises the need for active community engagement and adaptability in a still-evolving sector.</p>
+
+<p>From financial modelling to cyber threat intelligence, the practical deployment of advanced AI models highlights the expanding ecosystem of specialised applications. Notably, techniques like policy-masked experts and context compression demonstrate efforts to retain control, interpretability, and auditability in increasingly complex architectures. Readers should watch how these dual trends of safety prioritisation and focused innovation shape regulations and commercial adoption in the near future.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>The Path to Becoming an AI Safety Research Engineer</h1>
+
+<p class="article-lead">As AI systems grow more powerful, the need for AI safety research becomes crucial. Ruben Castaing provides a roadmap for aspiring AI safety research engineers, outlining the skills and strategies essential for this emerging field.</p>
+
+<h2>The Discovery/Development</h2>
+<p>Ruben Castaing's article, <a href="https://www.lesswrong.com/posts/Wty5mcDBEmypap8o2/how-to-be-an-ai-safety-research-engineer">"How to be an AI Safety Research Engineer"</a>, offers a comprehensive guide for individuals aspiring to enter the AI safety domain. Castaing, who draws from his personal journey and experience in the field, elucidates the requisite skills, networking strategies, and educational paths necessary for success.</p>
+
+<h2>Why This Matters</h2>
+<p>AI safety has become a pivotal concern as artificial intelligence systems increasingly influence decisions that affect human lives. Ensuring that these systems function safely and reliably is vital. The field lacks a straightforward career path, making Castaing's insights particularly valuable for newcomers navigating this complex landscape.</p>
+
+<h2>How It Works</h2>
+<p>The journey to becoming an AI safety research engineer involves a combination of technical skills and networking. Key competencies include proficiency in Python and deep learning frameworks like PyTorch. Understanding transformer architectures and linear algebra is crucial, as these form the backbone of many AI models.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>Castaing highlights the importance of proving one's dedication to the field through tangible contributions, such as replicating existing research or developing innovative projects. The commitment to learning and adaptability is necessary as the field evolves. Looking forward, a robust community and improved training pathways could further enhance entry into AI safety roles.</p>
+
+<h2>Expert Perspectives</h2>
+<p>The article advocates for learning through fellowships and practical experience over traditional degrees, citing the value of targeted training programs. Fellowships offer direct industry engagement with higher job placement rates, although they are competitive.</p>
+
+<h2>The Bigger Picture</h2>
+<p>AI safety represents a critical intersection of technology and ethics. As AI capabilities expand, so do the risks of unintended consequences. The insights provided by Castaing are not only relevant for individuals but also underscore the need for systemic investment in safety research. This call for action aligns with broader trends in the field, emphasising collaboration and ongoing learning.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.lesswrong.com/posts/Wty5mcDBEmypap8o2/how-to-be-an-ai-safety-research-engineer">LessWrong</a></p>
+<p><strong>Further Reading:</strong> [Interested readers can explore the <a href="https://aisafety.com/training">AI Safety Training</a> portal for additional resources]</p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Neuroscience Highlights</h1>
+
+<p>Today’s neuroscience news shines a spotlight on the evolving understanding of memory, revealing surprising roles for brain cells beyond neurons. New research suggests astrocytes—star-shaped glial cells traditionally viewed as support cells—may actually store parts of the memory trace, challenging long-held views about how memories are encoded and maintained. This “astroengram” concept opens exciting avenues for exploring memory disorders and cognitive enhancement.</p>
+
+<p>In other developments, scientists have delved into how frequent cannabis use might disrupt natural stress rhythms by elevating morning cortisol levels, which could carry implications for stress management and mental health. Meanwhile, a fascinating study on dogs reveals their brains not only respond to human happiness but can distinctly differentiate between anger, fear, and sadness—highlighting the deep emotional attunement possible across species. Lastly, research comparing human reading behaviours with thousands of large language models pinpoints where current AI still falls short in mimicking human text processing, emphasising the nuanced complexity of human cognition.</p>
+
+<h2>Brain Research Updates</h2>
+<ul>
+  <li>Neuroscientists propose that astrocytes may form part of the memory trace, termed the ‘astroengram’, indicating these glial cells play an active role in memory storage alongside neurons (<a href="https://www.thetransmitter.org/memory/are-parts-of-the-memory-trace-found-in-the-astroengram/">Read more</a>).</li>
+  <li>Frequent cannabis users tend to wake up with elevated cortisol, the body’s key stress hormone, suggesting cannabis might disturb natural daily stress hormone cycles (<a href="https://www.sciencedaily.com/releases/2026/08/260808234953.htm">Read more</a>).</li>
+  <li>Dog brains show unique neural activity patterns that differentiate human emotions such as anger, fear, and sadness, while happy human faces engage the canine reward system (<a href="https://neurosciencenews.com/dog-brains-human-emotion-31202/">Read more</a>).</li>
+  <li>Eye-tracking studies reveal key divergences between human reading behaviours and AI language models, especially regarding rereading and integrating text over time, highlighting the current limitations of artificial intelligence systems (<a href="https://neurosciencenews.com/human-reading-llm-neuroscience-ai-31203/">Read more</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+<ul>
+  <li>Insights into astrocytes’ role in memory could inspire novel therapeutic strategies targeting glial cells for memory-related conditions such as Alzheimer’s disease (<a href="https://www.thetransmitter.org/memory/are-parts-of-the-memory-trace-found-in-the-astroengram/">Read more</a>).</li>
+  <li>Understanding how cannabis affects cortisol rhythms may guide clinicians in recommending or cautioning cannabis use for patients managing stress or anxiety, emphasising the complexity of its impact on neuroendocrine systems (<a href="https://www.sciencedaily.com/releases/2026/08/260808234953.htm">Read more</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>With artificial intelligence models becoming increasingly sophisticated, the recent eye-tracking study comparing human reading to over 400 large language models provides a valuable window into where AI still cannot replicate the full depth of human textual comprehension. This research underscores critical gaps in how AI processes language—particularly in rereading and integrating context—which are areas tightly linked to neural mechanisms of memory and attention.</p>
+
+<p>As neuroscience uncovers more about the cellular and network dynamics underlying these human cognitive behaviours, such as the potential involvement of astrocytes in memory traces, there is growing opportunity for AI development to draw inspiration from these biological processes. Better modelling of memory encoding and retrieval could enhance AI’s natural language understanding, closing the loop between brain science and machine intelligence for future breakthroughs.</p>
+        </div>
+        </div>
+
+        
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Unraveling Memory: The Emerging Role of the "Astroengram"</h1>
+
+<p class="article-lead">In a paradigm-shifting study, researchers propose that astrocytes, star-shaped glial cells, may play a crucial role in memory formation, challenging the long-held belief that neurons alone create memory engrams. This "astroengram" concept could revolutionise our understanding of brain function.</p>
+            <div class="article-image">
+                <img src="https://www.thetransmitter.org/wp-content/uploads/2026/08/David-Brzostowicki.png" alt="Article image" />
+                
+            </div>
+            
+
+<h2>The Discovery/Development</h2>
+<p>Emerging from the work of Marta Navarrete at the Cajal Neuroscience Center, the concept of the "astroengram" suggests that astrocytes are integral to memory processes. Traditionally overshadowed by their neuronal counterparts, astrocytes are now being considered as potential memory storage units. Navarrete's work, detailed in <a href="https://doi.org/10.1038/s41583-025-01012-2">Nature Reviews Neuroscience</a>, harnesses a novel tool called AstroLight. This tool was used in experiments where astrocytes in mice were found to influence behaviour linked to memory recall when reactivated.</p>
+
+<h2>Why This Matters</h2>
+<p>This discovery is significant because it challenges the neuronal-centric models that have dominated neuroscience for decades. Understanding memory processes goes beyond academic curiosity; it holds implications for tackling cognitive disorders like Alzheimer's and PTSD. If astrocytes are indeed part of memory storage, it opens new drug targets and therapeutic pathways.</p>
+
+<h2>How It Works</h2>
+<p>The methodology hinges on AstroLight, which allows scientists to map and manipulate specific astrocyte groups. In Navarrete's experiments, mice learned to associate a light flash with a reward. Reactivating specific astrocyte groups using AstroLight increased preference for a linked dispenser, demonstrating astrocytes’ involvement in behavioural memory. Tools like clozapine N-oxide were also employed to confirm astrocytes' role in memory recall.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>If astrocytes are indeed involved in storing parts of memory, it could shift the focus of future neuroscience research towards glial cells, prompting a reevaluation of brain functionality models. This could lead to innovative approaches in treating memory-related conditions. However, more research is needed to determine how astrocytes and neurons interact, and under what conditions astrocytes affect memory.</p>
+
+<h2>Expert Perspectives</h2>
+<p>While Navarrete's research is groundbreaking, it hasn't settled all debates. For instance, Jun Nagai from the RIKEN Center cautions that existing evidence does not conclusively place astrocytes as part of the traditional engram. Critics argue the need for more precise tools to ascertain the distinct roles astrocytes and neurons play in memory.</p>
+
+<h2>The Bigger Picture</h2>
+<p>The "astroengram" debate connects to broader themes in neuroscience, prompting reconsiderations of cell-centric assumptions in brain science. This may shine a light on the overlooked roles of non-neuronal cells, opening avenues in neurotechnology and AI research. Understanding diverse brain function roles can inform more nuanced AI models, as glial dynamics could enhance computational architectures.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.thetransmitter.org/memory/are-parts-of-the-memory-trace-found-in-the-astroengram/">The Transmitter</a></p>
+<p><strong>Further Reading:</strong> <a href="https://doi.org/10.1038/s41583-025-01012-2">Nature Reviews Neuroscience Perspective</a></p>
+</div>
+        </div>
+        </div>
+
+        
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Sicherheit</strong> - the safety<br><em>Die Sicherheit von KI ist wichtig. (The safety of AI is important.)</em></li><li><strong>der Forscher</strong> - the researcher<br><em>Der Forscher studiert die Probleme. (The researcher studies the issues.)</em></li><li><strong>die Konferenz</strong> - the conference<br><em>Die Konferenz ist nächste Woche. (The conference is next week.)</em></li><li><strong>das Wissen</strong> - the knowledge<br><em>Die Forscher teilen ihr Wissen. (The researchers share their knowledge.)</em></li></ul></div><div class="grammar-note grammar-note-long">
+    <h3>Grammatik: Nebensätze (Subordinate Clauses)</h3>
+    <p>Nebensätze sind Sätze, die nicht alleine stehen können und eine zusätzliche Information geben. Sie beginnen oft mit Konjunktionen wie 'weil', 'dass', oder 'ob'. Beispiel: 'Ich glaube, dass die Sicherheit wichtig ist.'</p>
+  </div><div class="german-exercise german-lesen">
+      <h3>Lesen (Skim) - Lies den Artikel und beantworte die Fragen mit 'richtig' oder 'falsch'.</h3><ol><li> KI-Sicherheit interessiert nur wenige Personen. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Es ist wichtig, sich aktiv in der Forschung zu engagieren. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li><li>Forschungskonferenzen sind nicht hilfreich. <span class="tf-boxes">&#9744; Richtig &nbsp; &#9744; Falsch</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Die Bedeutung von KI in der deutschen Wirtschaft</strong></p>
+    <p>Künstliche Intelligenz wird in vielen deutschen Unternehmen eingesetzt, um Prozesse zu automatisieren und effizienter zu arbeiten.</p>
+    <p><a href="https://www.bmwi.de/Redaktion/DE/Dossier/kuenstliche-intelligenz.html" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Hard</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell filled">6</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>What interests you most about AI safety?</li><li>How would you approach a problem in AI safety?</li><li>What skills do you think are essential for being an AI safety researcher?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) - check only if/when you want to -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> Goethe B1 Lesen Teil 1 tests global reading (gist), not word-for-word understanding. On the real exam you have limited time per text -- getting the gist fast matters more than parsing every word correctly.</p></div><ol><li>falsch</li><li>richtig</li><li>falsch</li></ol></div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

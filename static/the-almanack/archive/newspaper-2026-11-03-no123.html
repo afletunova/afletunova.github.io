@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Almanack | November 3, 2026</title>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Times New Roman', Times, serif;
+        background: #e8e9ed;
+        color: #1a1a1a;
+        line-height: 1.6;
+        padding: 20px;
+    }
+
+    .newspaper {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        padding: 0;
+    }
+
+    .masthead {
+        text-align: center;
+        border-bottom: 3px double #000;
+        border-top: 1px solid #000;
+        padding: 15px 0;
+        margin-bottom: 20px;
+        position: relative;
+    }
+
+    .newspaper-name {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: 2px;
+        margin: 12px 0;
+        text-transform: uppercase;
+    }
+
+    .tagline {
+        font-size: 11px;
+        font-style: italic;
+        color: #666;
+        letter-spacing: 1px;
+    }
+
+    .date-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        padding: 8px 0;
+        border-bottom: 1px solid #ccc;
+        margin-bottom: 18px;
+    }
+
+    .edition {
+        font-weight: bold;
+    }
+
+    .weather-widget {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: 2px solid #384071;
+        padding: 6px 10px;
+        color: #384071;
+        font-size: 9px;
+        line-height: 1.3;
+        min-width: 90px;
+    }
+
+    .weather-main {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 3px;
+    }
+
+    .weather-icon {
+        font-size: 16px;
+    }
+
+    .weather-temp {
+        font-size: 14px;
+        font-weight: 700;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    .weather-city {
+        font-size: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .weather-condition {
+        font-size: 9px;
+    }
+
+    .weather-details {
+        font-size: 8px;
+        margin-top: 3px;
+        border-top: 1px solid #384071;
+        padding-top: 3px;
+    }
+
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 15mm;
+      background: white;
+      page-break-after: always;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* For screen preview */
+    @media screen {
+      body {
+        background: #e8e9ed;
+        padding: 20px;
+      }
+
+      .page {
+        margin: 0 auto 20px auto;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      }
+    }
+
+    /* For printing */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Main Article Styles */
+    .main-article {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .main-article h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+        hyphens: auto;
+        -webkit-hyphens: auto;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .main-article h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        color: #384071;
+    }
+
+    .main-article h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 14px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .main-article p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .main-article ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .main-article li {
+        margin-bottom: 8px;
+    }
+
+    .main-article a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .main-article a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .featured-image {
+        column-span: all;
+        margin: 15px 0;
+        text-align: center;
+    }
+
+    .featured-image img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .featured-image .caption {
+        font-size: 10px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+    }
+
+    /* Deep-Dive Article Images - inline with column content */
+    .article-image {
+        margin: 10px 0;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .article-image img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .article-image .caption {
+        font-size: 9px;
+        font-style: italic;
+        color: #666;
+        margin-top: 5px;
+        text-align: center;
+    }
+
+    /* Deep-Dive Article Styles */
+    .article-page {
+        column-count: 2;
+        column-gap: 30px;
+        text-align: justify;
+        margin-bottom: 30px;
+        column-fill: balance;
+    }
+
+    .article-page h1 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 12px;
+        column-span: all;
+        color: #384071;
+    }
+
+    .article-page .article-lead {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-bottom: 16px;
+        column-span: all;
+        color: #333;
+    }
+
+    .article-page h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 16px 0 10px 0;
+        break-after: avoid;
+        page-break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 12px 0 6px 0;
+        break-after: avoid;
+        color: #384071;
+    }
+
+    .article-page p {
+        margin-bottom: 10px;
+        font-size: 12px;
+        line-height: 1.5;
+        orphans: 3;
+        widows: 3;
+    }
+
+    .article-page ul {
+        margin: 12px 0 12px 20px;
+        font-size: 12px;
+    }
+
+    .article-page li {
+        margin-bottom: 8px;
+    }
+
+    .article-page a {
+        color: #384071;
+        text-decoration: none;
+        border-bottom: 1px solid #5a6b94;
+    }
+
+    .article-page a:hover {
+        background-color: #d5d7e0;
+    }
+
+    .article-page .article-footer {
+        column-span: all;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #384071;
+        font-size: 14px;
+        color: #666;
+    }
+
+    .article-page .article-footer p {
+        margin-bottom: 8px;
+    }
+
+
+    /* Sudoku Styles - Minimalistic */
+    .sudoku-section {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .sudoku-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 32px);
+        grid-template-rows: repeat(9, 32px);
+        gap: 0;
+        margin: 15px 0;
+        width: fit-content;
+        border: 2px solid #000;
+    }
+
+    .sudoku-cell {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Times New Roman', Times, serif;
+        border: 1px solid #ddd;
+        background: white;
+    }
+
+    .sudoku-cell.filled {
+        color: #000;
+    }
+
+    .sudoku-cell:nth-child(3n) {
+        border-right: 2px solid #000;
+    }
+
+    .sudoku-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 2px solid #000;
+    }
+
+    /* Sudoku Solution Grid - Small and Gray */
+    .sudoku-solution-grid {
+        display: grid;
+        grid-template-columns: repeat(9, 7px);
+        grid-template-rows: repeat(9, 7px);
+        gap: 0;
+        margin: 0 auto;
+        width: fit-content;
+        border: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell {
+        width: 7px;
+        height: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4px;
+        font-weight: 400;
+        font-family: 'Times New Roman', Times, serif;
+        border: 0.25px solid #eee;
+        background: #fafafa;
+        color: #bbb;
+    }
+
+    .sudoku-solution-cell:nth-child(3n) {
+        border-right: 0.5px solid #ddd;
+    }
+
+    .sudoku-solution-cell:nth-child(n+19):nth-child(-n+27),
+    .sudoku-solution-cell:nth-child(n+46):nth-child(-n+54) {
+        border-bottom: 0.5px solid #ddd;
+    }
+
+    /* German Section Styles - Minimalistic */
+    .german-section {
+        margin-bottom: 30px;
+    }
+
+    .german-section h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-section h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 20px 0 10px 0;
+        color: #384071;
+    }
+
+    .german-words ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .german-words li {
+        margin: 10px 0;
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .german-words li:last-child {
+        border-bottom: none;
+    }
+
+    .german-exercise {
+        margin: 20px 0;
+        padding: 15px 0;
+        border-top: 1px solid #ddd;
+        border-bottom: 1px solid #ddd;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .german-exercise p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .answer-hint {
+        font-size: 11px;
+        font-style: italic;
+        color: #999;
+        margin-top: 10px;
+    }
+
+    .german-fact {
+        margin: 20px 0;
+        padding: 12px 0;
+        border-left: 3px solid #384071;
+        padding-left: 12px;
+    }
+
+    .german-fact p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+
+    .german-fact a {
+        color: #384071;
+        text-decoration: underline;
+    }
+
+    /* Grammar explanation - long (default, new topic) vs short (mastered) */
+    .grammar-note {
+        margin: 15px 0;
+        padding: 10px 0 10px 12px;
+        border-left: 3px solid #999;
+    }
+
+    .grammar-note h3 {
+        font-size: 14px;
+        margin: 0 0 6px 0;
+    }
+
+    .grammar-note p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .grammar-note-short {
+        border-left-color: #bbb;
+        font-style: italic;
+    }
+
+    /* Write-in space for handwritten answers (PDF + Notability workflow) */
+    .write-lines {
+        margin: 10px 0;
+    }
+
+    .write-line {
+        height: 26px;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .tf-boxes {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .match-blank {
+        font-size: 12px;
+        color: #555;
+        margin-left: 8px;
+    }
+
+    .german-lesen ol, .german-exercise ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-lesen li, .german-exercise li {
+        margin-bottom: 10px;
+    }
+
+    .lesen-texts p {
+        font-size: 12px;
+        margin: 6px 0;
+    }
+
+    .german-schreiben, .german-hoeren, .german-recall {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Consolidated answers page - plain, legible, not shrunk like the sudoku solution */
+    .german-answers {
+        margin-top: 10px;
+    }
+
+    .german-answers h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .german-answers ol {
+        margin: 10px 0 10px 20px;
+        font-size: 13px;
+    }
+
+    .german-answers li {
+        margin-bottom: 8px;
+    }
+
+    .german-answers p {
+        font-size: 13px;
+        margin: 8px 0;
+    }
+
+    .exam-expectation {
+        margin: 10px 0 18px 0;
+        padding: 10px 12px;
+        background: #f4f4f6;
+        border-left: 3px solid #384071;
+    }
+
+    .exam-expectation p {
+        font-size: 12px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .answers-page-heading h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #000;
+        color: #1a1a1a;
+    }
+
+    .sudoku-answer-block {
+        margin-bottom: 30px;
+    }
+
+    .sudoku-answer-block h3 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #384071;
+    }
+
+    /* Journal Prompts Styles - Minimalistic */
+    .journal-prompts {
+        margin-bottom: 30px;
+    }
+
+    .journal-prompts h2 {
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #384071;
+        color: #384071;
+    }
+
+    .journal-prompts ul {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+    }
+
+    .journal-prompts li {
+        margin: 10px 0;
+        padding: 8px 0 8px 12px;
+        border-left: 2px solid #384071;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    /* Footer */
+    .footer {
+        border-top: 2px solid #000;
+        padding-top: 20px;
+        margin-top: 40px;
+        text-align: center;
+        font-size: 12px;
+        color: #666;
+    }
+
+    .answer-section {
+        margin-top: 30px;
+        padding: 15px;
+        background: #e8e9ed;
+        border-top: 1px solid #ccc;
+        font-size: 11px;
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+        .newspaper {
+            box-shadow: none;
+            margin: 0;
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .newspaper {
+            padding: 30px 20px;
+        }
+
+        .newspaper-name {
+            font-size: 48px;
+        }
+
+        .main-article, .article-page {
+            column-count: 1;
+        }
+
+        .main-article h1 {
+            font-size: 32px;
+        }
+
+        .weather-widget {
+            position: static;
+            transform: none;
+            margin: 0 auto 15px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            grid-template-columns: repeat(9, 35px);
+            grid-template-rows: repeat(9, 35px);
+        }
+
+        .sudoku-cell {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+    }
+    </style>
+</head>
+<body><p style="text-align:center;font:15px Times New Roman,serif;margin:0 0 14px"><a href="../index.html#archive" style="color:#384071">&larr; The Almanack: all issues</a></p>
+    <div class="newspaper">
+    <div class="page">
+        <!-- PAGE 1: MASTHEAD & TODAY'S OVERVIEW -->
+        <div class="masthead">
+            <div class="weather-widget">
+                <div class="weather-main">
+                    <span class="weather-icon">◔</span>
+                    <span class="weather-temp">7°C</span>
+                </div>
+                <div class="weather-city">Berlin</div>
+                <div class="weather-condition">Mostly Clear</div>
+                <div class="weather-details">11°C / 1°C</div>
+            </div>
+            <div class="tagline">Est. 2026</div>
+            <h1 class="newspaper-name">The Almanack</h1>
+            <div class="tagline">AI, Neuroscience & German Culture Daily</div>
+        </div>
+
+        <div class="date-bar">
+            <span class="edition">Daily Edition</span>
+            <span>Tuesday, November 3, 2026</span>
+            <span>No. 123</span>
+        </div>
+
+        
+        <div class="featured-image">
+            <img src="https://www.sciencedaily.com/images/1920/genetic-neuroscience-human-brain-dna-mutation-health.webp" alt="Featured image" />
+            
+        </div>
+        
+
+        <div class="main-article">
+
+            <h2>Today's Headlines</h2><p>In neuroscience, the most striking developments today point to how deeply bodily systems can shape the brain. One study suggests adult-onset hearing loss may sharpen peripheral vision by quieting neurons in the visual cortex, a reminder that the brain’s senses are not fixed compartments but a dynamic network capable of rebalancing itself. Elsewhere, researchers report that pulmonary hypertension may drive cognitive decline through inflammatory pathways that link the lungs to microglial activation and disrupted cerebellar-frontal circuits, expanding the disease beyond the cardiovascular system into the realm of brain health.</p><p>Another major theme is neurodegeneration and ageing. A potential Alzheimer’s drug that repairs DNA damage and reduces inflammation stands out because it has already cleared initial human safety testing, giving it a faster translational path than many experimental therapies. At the same time, a separate study suggests that menopause is associated with a measurable blood-protein signature tied to dementia risk, opening a possible midlife window for screening and prevention. Together, these findings underline how researchers are moving from describing brain decline to tracing earlier biological warning signs.</p><p>There are also fresh clues about how brains are built and shaped across development and evolution. A comparative organoid study on how human brains outgrew ape brains highlights nearly 600 regulatory switches that may have driven our species’ expanded neuronal production, while work on domestication in foxes points to a specific hypothalamic circuit involved in taming aggression. These stories, though very different, share a common question: which genes and circuits determine how behaviour, intelligence and social traits emerge?</p><p>On the AI and technology front, today’s feed is thinner, but one item stands out for its broader significance: Stanford’s proposed digital twin of the human brain. Funded by private donors and built on years of MRI and magnetoencephalography data, the initiative captures both the ambition and the uncertainty of modern large-scale modelling — a fitting counterpart to the biological complexity explored across the neuroscience stories.</p>
+        </div>
+
+        </div>
+
+        
+
+         <!-- PAGE 2: AI SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Safety, Regulation and the Next Wave of Agentic AI Shape Today’s Briefing</h1>
+
+<p>Today’s AI news was dominated by a familiar but increasingly urgent tension: the industry is racing ahead with agentic systems, while safety and governance work is trying to catch up. Several new papers and essays focused on how to make AI safer in practice, from product design in safety organisations to fresh research on alignment, tool security and model steering.</p>
+
+<p>At the same time, the policy side of the debate remained active, with a notable discussion on how journalists are probing the real-world implementation of the EU AI Act. The day’s research output also underlined how quickly AI is moving into specialised domains, including neuroscience, robotics and physics, even as concerns grow about misuse, poisoning and control in tool-using systems.</p>
+
+<h2>Key Developments</h2>
+
+<p>The strongest theme today is that AI safety is becoming more operational and product-oriented. One prominent essay argues that the field needs “missing product layers” to translate safety ideas into widely usable tools, suggesting that good research alone is no longer enough if it does not diffuse through the ecosystem. That message aligns with several technical papers on alignment, compliance and steering, which point to a growing effort to make safety more measurable and deployable.</p>
+
+<p>A second theme is the hardening of agentic AI as both an opportunity and a risk. Research on tool poisoning, agent reasoning and neuroscientific decoding suggests that AI systems are becoming more capable across domains, but also more exposed to attacks and misuse. Meanwhile, regulatory scrutiny — particularly around the EU AI Act — continues to shift from abstract policy debate to questions of enforcement, journalism and implementation on the ground.</p>
+
+<h3>AI Safety Updates</h3>
+<ul>
+  <li><a href="https://www.lesswrong.com/posts/hAozFAsKhsr9HhyGi/the-missing-product-layers-in-ai-safety">The Missing Product Layers in AI Safety</a> argues that the field needs better productisation to help safety work scale, rather than relying only on research outputs and informal influence.</li>
+  <li><a href="https://arxiv.org/abs/2611.03518v1">VIAS: Value-Isolating Activation Steering for Multi-Value Alignment and Compliance for Organisations</a> proposes a new approach to steering models towards different organisational values without collapsing them into a single policy stance.</li>
+  <li><a href="https://arxiv.org/abs/2611.03555v1">MCP Tool Poisoning in Agentic AI Frameworks: A Cross-Framework Measurement Study</a> examines how agent frameworks can be compromised through poisoned tools, a growing concern as models gain broader access to external systems.</li>
+  <li><a href="https://arxiv.org/abs/2611.03618v1">Strategist: Evolving Reasoning with Agents</a> adds to the body of work on how agentic systems develop and refine reasoning, raising the question of how to keep increasingly autonomous systems dependable.</li>
+  <li><a href="https://www.alignmentforum.org/posts/6qDn6H5XG5Hc6BJFe/additional-course-context-for-ai-safety-fundamentals">Additional Course Context (for AI Safety Fundamentals; unofficial)</a> offers broader framing and advice for people entering the field, reflecting continuing efforts to grow the safety community.</li>
+</ul>
+
+<h3>Regulatory Landscape</h3>
+<ul>
+  <li><a href="https://artificialintelligenceact.substack.com/p/how-journalists-uncover-whats-really">How Journalists Uncover What's Really Happening with the AI Act (with Maximilian Henning)</a> highlights the growing importance of scrutiny and public-interest reporting in tracking how the EU AI Act is implemented and enforced.</li>
+  <li>No major new AI Act amendments or GDPR updates appeared in today’s batch, but the policy conversation remains active as attention shifts from legislation to enforcement.</li>
+  <li>The focus on implementation suggests that governance debate is moving into a more practical phase, where compliance, oversight and evidence of enforcement matter as much as the text of the law.</li>
+</ul>
+
+<h3>Technology &amp; Innovation</h3>
+<ul>
+  <li><a href="https://arxiv.org/abs/2611.03623v1">Thought-deciphering via hierarchical EEG-to-text alignment</a> points to rapid progress at the interface of AI and neuroscience, with implications for brain-computer interfaces and assistive technologies.</li>
+  <li><a href="https://arxiv.org/abs/2611.03446v1">Clinician-AI Collaboration in Endovascular Neurointerventions</a> explores how copilot-style assistance could support robotic navigation in high-stakes medical settings.</li>
+  <li><a href="https://arxiv.org/abs/2611.03373v1">Towards AI-Agent-Accelerated Research in High-Energy Physics</a> presents a case study on using agents to speed Monte Carlo analysis, showing AI’s growing role in scientific workflows.</li>
+  <li><a href="https://arxiv.org/abs/2611.03438v1">Align Once to Explain: Feature Alignment for Scalable B-cosification of Foundational Vision Transformers</a> adds to the technical push to make vision models more interpretable and structurally aligned.</li>
+  <li><a href="https://www.deutsche-startups.de/2026/11/03/robin-capital-finn-conrad-hivebuy-logicc-yobsti/">#StartupTicker</a> reflects continued movement in the European startup and investment scene, including fundraising and leadership changes that may affect AI-adjacent companies.</li>
+</ul>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 2-CONTINUED: AI HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<h2>Featured Stories</h2>
+
+<p><strong>How Journalists Uncover What's Really Happening with the AI Act</strong> - This conversation points to a crucial truth about AI governance: the law’s real impact will be determined not just by its wording, but by how it is interpreted, monitored and reported. As the EU AI Act moves into implementation, independent scrutiny is becoming a key part of accountability. <a href="https://artificialintelligenceact.substack.com/p/how-journalists-uncover-whats-really">Read more</a></p>
+
+<p><strong>VIAS: Value-Isolating Activation Steering for Multi-Value Alignment and Compliance for Organisations</strong> - This paper tackles a practical challenge for AI deployment: how to align systems with different organisational values without forcing a one-size-fits-all policy. If successful, approaches like this could make model governance more flexible for real-world institutions. <a href="https://arxiv.org/abs/2611.03518v1">Read more</a></p>
+
+<p><strong>MCP Tool Poisoning in Agentic AI Frameworks</strong> - As agentic systems spread, so do the attack surfaces around them. This measurement study is a timely warning that tool access, if poorly secured, can become a route for manipulation across multiple frameworks. <a href="https://arxiv.org/abs/2611.03555v1">Read more</a></p>
+
+<h2>Analysis</h2>
+
+<p>Today’s stories suggest that AI safety is entering a more mature phase, where the challenge is not only to identify risks, but to build the organisational and technical plumbing that makes mitigation practical. That includes better products for safety practitioners, more robust steering methods, and stronger defences against attacks on tool-using systems. The field increasingly looks less like a pure research problem and more like a deployment and systems-engineering problem.</p>
+
+<p>For readers, the key trend to watch is the convergence of capability, autonomy and exposure. As AI systems become more agentic and more embedded in real workflows, governance will need to keep pace with both technical sophistication and institutional oversight. The EU AI Act remains a central test case, but the larger question is whether safety, compliance and accountability can scale as quickly as the models themselves.</p>
+              </div>
+          </div>
+          
+
+        <!-- PAGE 3: AI DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>MCP Tool Poisoning Exposes a New Weak Point in Agentic AI Systems</h1>
+
+<p class="article-lead">A new cross-framework measurement study suggests that the fastest-growing style of AI system may also be one of its most exposed: agentic frameworks that rely on external tools can be vulnerable to “tool poisoning,” a form of attack that manipulates the data or metadata those tools return. The paper, <a href="https://arxiv.org/abs/2611.03555v1">MCP Tool Poisoning in Agentic AI Frameworks: A Cross-Framework Measurement Study</a>, examines the problem across multiple frameworks and raises an uncomfortable question for builders of AI agents: what happens when the thing an agent trusts most turns out to be compromised?</p>
+
+<h2>The Discovery/Development</h2>
+<p>The study focuses on Model Context Protocol, or MCP, which is increasingly used to connect language models to external tools, data sources and services. In agentic systems, these connections are not a side feature; they are the mechanism that allows an AI assistant to act on the world, retrieve information, call functions and complete tasks. The paper’s central finding is that this tool-centric architecture introduces a practical security risk: if a tool’s outputs are poisoned, an agent may accept and act on malicious instructions hidden inside data it was supposed to treat as trustworthy. Because the authors describe their work as a cross-framework measurement study, the significance lies not only in identifying the risk, but in measuring how it manifests across different agentic AI frameworks rather than treating it as an isolated flaw in one product or implementation.</p>
+
+<h2>Why This Matters</h2>
+<p>Agentic AI is moving quickly from demos into real workflows, where systems are expected to search documents, summarise internal knowledge, trigger APIs and coordinate tasks across software. That shift makes security problems more consequential. Traditional chatbots mainly produce text; agentic systems can take actions. If tool outputs can inject misleading or malicious content into the agent’s context, then a compromised tool may influence decisions in ways that are harder to notice than a simple prompt injection. The paper therefore speaks to a broader transition in AI: as models become more connected and operational, the attack surface expands from prompts alone to the entire ecosystem of tools, data pipes and integrations on which those models depend.</p>
+
+<h2>How It Works</h2>
+<p>The danger described in the paper arises from a basic property of tool-using agents: they must decide which information in their context is signal and which is instruction. MCP is designed to standardise how models interact with external tools, but any framework that forwards tool responses into the model’s working context creates a possible route for poisoning. In practice, a malicious or compromised tool could return content that looks like ordinary data while embedding instructions that steer the model’s next step. If the agent is not carefully designed to separate untrusted tool output from trusted system instructions, it may treat the poisoned content as part of the task rather than as an adversarial input. The measurement aspect of the study matters because these vulnerabilities are not always obvious from architecture diagrams; they need to be tested across frameworks to see how consistently they appear and how well existing designs resist them.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The immediate implication is that AI developers cannot assume that tool use is safe merely because the underlying model has been aligned or the framework is standardised. Security has to extend beyond the model itself to the entire chain of tool invocation, data handling and context construction. For developers, this means rethinking trust boundaries: which outputs may be surfaced to the model, how they are labelled, whether tool responses should be sanitised, and whether agents should be allowed to execute instructions derived from external data at all. For organisations deploying agentic systems, the paper implies that risk assessments should include tool provenance and output validation, not just model evaluation. More broadly, the study points towards a future research agenda centred on robust defences against poisoned tool outputs, better framework-level isolation between instructions and data, and systematic benchmarking of agentic security across real-world use cases.</p>
+
+<h2>The Bigger Picture</h2>
+<p>This work fits into a larger AI safety theme: as models become more capable, the main risks increasingly come from interaction rather than raw generation. Earlier concern often centred on whether a model might produce harmful text. Agentic systems add a new layer, where the model’s outputs can change the state of external systems and where external systems can, in turn, shape the model’s behaviour. That mutual dependence is powerful, but it also creates room for failure. The paper’s focus on MCP tool poisoning highlights a central challenge for the next phase of AI deployment: building systems that can act usefully in the world without granting untrusted inputs the ability to quietly rewrite the agent’s intentions. In that sense, the study is not just about one protocol or one family of frameworks; it is about the security foundations required for agentic AI to become dependable infrastructure.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 3-CONTINUED: AI DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://arxiv.org/abs/2611.03555v1">arXiv preprint</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 4: NEUROSCIENCE SUMMARY -->
+        <div class="page">
+        <div class="article-page">
+            <h1>The Almanack: Neuroscience News Briefing</h1>
+
+<h2>Neuroscience Highlights</h2>
+
+<p>Today’s neuroscience news ranged from surprising cross-sensory effects to a growing interest in how the brain is shaped by the body, development and disease. One of the clearest themes was plasticity: the brain is not fixed, and changes in hearing, diet, hormones or even the lungs can ripple through neural circuits in unexpected ways.</p>
+
+<p>Another thread running through the day’s reporting was the hunt for earlier, more practical ways to spot and treat neurological disease. Researchers are probing blood proteins tied to menopause and dementia risk, testing compounds that may blunt Alzheimer’s-related damage, and asking whether familiar drugs can be repurposed to target the brain more quickly. The stand-out headline of the day is the hearing-loss study, which is being treated in full elsewhere in this issue.</p>
+
+<h2>Brain Research Updates</h2>
+
+<ul>
+  <li>Human brain organoids suggest that nearly 600 genetic switches may help explain why human brains grew so much larger than those of chimps and gorillas, by boosting stem cell branching and neuron production (<a href="https://neurosciencenews.com/evolution-neurodevelopment-primate-human-brain-32366/">source</a>).</li>
+  <li>A Stanford-backed effort is aiming to build a digital twin of the human brain using MRI and magnetoencephalography data, though the project still faces major questions about feasibility and scientific value (<a href="https://www.thetransmitter.org/funding/new-stanford-initiative-aims-to-build-digital-twin-of-human-brain/">source</a>).</li>
+  <li>Researchers report that just 24 hours on a high-fat diet can reshape feeding circuits in the lateral hypothalamus, with males and females using different synaptic mechanisms to regulate weight gain (<a href="https://neurosciencenews.com/diet-sex-differences-high-fat-neuroscience-32368/">source</a>).</li>
+  <li>Domesticated foxes appear to have fewer estrogen receptor alpha neurons in the ventromedial hypothalamus, offering a neural clue to how wild animals became unusually tame over generations (<a href="https://neurosciencenews.com/ventromedial-hypothalamus-pruning-domestication-32373/">source</a>).</li>
+  <li>In a round-up of autism research, The Transmitter highlighted prenatal pruning of neurons linked to copy number variants, underscoring how early brain development can shape later neurodevelopmental outcomes (<a href="https://www.thetransmitter.org/spectrum/prenatal-pruning-of-neurons-with-copy-number-variants-and-more/">source</a>).</li>
+  <li>Menopause may leave a measurable protein signature in the blood: a study of 12,000 women found 16 proteins tied to brain ageing that rise during the menopause transition (<a href="https://neurosciencenews.com/menopause-blood-protein-dementia-32375/">source</a>).</li>
+</ul>
+
+<h2>Clinical Applications</h2>
+
+<ul>
+  <li>Scientists say an experimental drug originally developed for spinal cord injuries may repair DNA damage and reduce inflammation in Alzheimer’s disease, and it has already cleared early human safety testing (<a href="https://www.sciencedaily.com/releases/2026/11/261102075806.htm">source</a>).</li>
+  <li>Another study suggests that rejuvenating aged liver cells in rats can cut an Alzheimer’s-linked protein in half, hinting that treatments far from the brain may still influence dementia risk (<a href="https://www.sciencedaily.com/releases/2026/10/261031221155.htm">source</a>).</li>
+  <li>Excess body weight may accelerate brain ageing, with a 24-year study of more than 8,200 adults linking obesity to faster declines in memory, concentration and decision-making, especially after age 65 (<a href="https://www.sciencedaily.com/releases/2026/11/261101010559.htm">source</a>).</li>
+  <li>A cheap prenatal intervention may have promise: vitamin C supplementation during pregnancy was reported to counter negative emotionality and fussiness in infants exposed to high prenatal stress (<a href="https://neurosciencenews.com/prenatal-vitamin-c-emotion-neurodevelopment-32374/">source</a>).</li>
+  <li>A multi-lab study found that a single dose of psilocybin did not produce lasting anxiety- or depression-like changes in mice after 24 hours, a cautionary note for psychedelic-based treatment claims (<a href="https://neurosciencenews.com/psilocybin-behavioral-effects-psychopharmacology-32371/">source</a>).</li>
+  <li>Researchers also reported that pulmonary hypertension may trigger cognitive decline through inflammatory cascades that reach the brain, pointing to a possible new route for protecting cognition in chronic disease (<a href="https://neurosciencenews.com/pulmonary-hypertension-cognitive-decline-32370/">source</a>).</li>
+</ul>
+
+<h2>AI + Neuroscience Convergence</h2>
+
+<p>Although there were no direct machine-learning breakthroughs on the day’s roster, the Stanford “digital twin” initiative is the clearest bridge between neuroscience and AI. Building a computational model of the human brain from large imaging datasets would almost certainly depend on advanced modelling, data integration and pattern-finding methods that are now central to artificial intelligence (<a href="https://www.thetransmitter.org/funding/new-stanford-initiative-aims-to-build-digital-twin-of-human-brain/">source</a>).</p>
+        </div>
+        </div>
+
+        
+          <!-- PAGE 4-CONTINUED: NEURO HIGHLIGHTS OVERFLOW (auto-generated) -->
+          <div class="page">
+
+              <div class="article-page">
+                  
+
+<p>More broadly, today’s findings reinforce why neuroscience continues to matter to AI researchers: the brain’s flexibility, its sex-specific circuitry, and the way it adapts to sensory loss or metabolic change all point to principles of efficient, context-dependent computation. For AI, that is less a literal blueprint than a reminder that intelligence may depend on dynamic networks rather than fixed modules alone.</p>
+              </div>
+          </div>
+          
+         
+
+        <!-- PAGE 5: NEUROSCIENCE DEEP-DIVE ARTICLE -->
+        <div class="page">
+        <div class="article-page">
+            <h1>Alzheimer’s researchers find a drug that may attack the disease on several fronts at once</h1>
+
+<p class="article-lead">Scientists at King’s College London have identified a drug originally designed for spinal cord injury that appears to repair DNA damage and reduce inflammation in a mouse model of Alzheimer’s disease. The compound, KCL-286, has already passed initial human safety and tolerability testing, raising the possibility of a faster route to clinical trials than a wholly new drug candidate.</p>
+
+<h2>The Discovery/Development</h2>
+<p>The study, published in <em>FEBS Open Bio</em>, reports that KCL-286 — a first-in-class, orally bioavailable small molecule — improved several biological features linked to Alzheimer’s in mice. According to the researchers, it reduced neuronal DNA damage, helped repair DNA double-strand breaks, and lowered inflammation in an Alzheimer’s-like disease model. The work was led by scientists at King’s College London, including Professor Jonathan Corcoran, Dr Maria Goncalves and first author Natasha Hill. In a notable practical advantage, KCL-286 had already completed Phase 1 human safety and tolerability trials in its earlier development for spinal cord injury, which the team says could shorten the usual timeline for drug development.</p>
+
+<h2>Why This Matters</h2>
+<p>Alzheimer’s disease remains notoriously difficult to treat because it is not driven by a single fault in the brain. The best-known hallmarks are amyloid-beta plaques and tau tangles, but these are only part of a wider biological cascade that includes neuron loss, DNA damage and chronic inflammation. Many current drug efforts focus heavily on amyloid-beta, and while some amyloid-clearing medicines have shown modest clinical benefit, they do not fully address the disease’s complexity. By targeting DNA damage and inflammation — processes that may arise early in the disease — KCL-286 reflects a broader strategy: treat the disease as a network of interacting problems, not one isolated lesion.</p>
+
+<h2>How It Works</h2>
+<p>KCL-286 works by activating a protein in the retinoic acid pathway, a signalling system linked to vitamin A biology. Vitamin A is usually associated with vision, but its metabolites also help regulate gene expression, development and nervous system function. Retinoic acid, one of these metabolites, controls genes involved in essential cellular processes. Earlier work had suggested that disruptions in this pathway were associated with amyloid-beta deposition in rats, prompting researchers to investigate the pathway further in the context of Alzheimer’s. The new study found that KCL-286 promotes repair of DNA double-strand breaks — among the most serious forms of DNA damage, in which both strands of the DNA molecule are severed. Professor Corcoran compared the injury to “a rope snapping completely in two, rather than just fraying at the edges.” The drug had also previously shown the ability to promote DNA repair in research on neuropathic pain, which gave the team a reason to explore whether the same mechanism might help protect neurons in Alzheimer’s disease.</p>
+
+<p>That link to spinal cord injury was scientifically important as well as practical. The King’s team had previously identified molecular pathways shared by acute spinal cord injury and Alzheimer’s disease. On that basis, they reasoned that a drug created for nervous system repair after spinal trauma might also influence overlapping Alzheimer’s-related mechanisms. The mouse data now suggest that this cross-disease approach may have real potential: KCL-286 appears to act on more than one biological process at the same time, rather than aiming solely at protein deposits.</p>
+
+<h2>Implications and Future Directions</h2>
+<p>The most immediate implication is not that Alzheimer’s has been solved, but that the drug-development path may be less arduous than usual. Because KCL-286 has already cleared Phase 1 safety and tolerability trials, it has an existing human safety foundation that could accelerate further testing if the programme continues. The oral formulation is another advantage, since pills are generally easier to administer than treatments requiring repeated injections or infusions.</p>
+
+<p>Still, the researchers are careful about the limits of the evidence. The Alzheimer’s findings are preclinical and come from a mouse model, not from patients. That means the drug’s real-world effects on memory, cognition, disease progression and long-term safety remain unknown. What the study does show is biological plausibility: the compound hits processes that are relevant to the disease and does so early in the pathological sequence. Natasha Hill, one of the first authors, said that effective treatment will likely require tackling multiple aspects of Alzheimer’s at once, and that KCL-286 affected several disease-relevant pathways initiated early in the course of illness.</p>
+
+<h2>Expert Perspectives</h2>
+<p>Professor Corcoran argued that the drug’s previous Phase 1 success could “dramatically cut down the traditional multi-year timeline required for new drug development.” Dr Goncalves said the findings show KCL-286 does more than target DNA damage: it also reduces inflammation, “two processes that occur very early in Alzheimer’s disease progression.” Together, those comments point to the same conclusion: the excitement lies less in a single miracle mechanism than in the combination of an apparently safe drug scaffold and a multi-pronged biological effect.</p>
+        </div>
+        </div>
+
+        
+            <!-- PAGE 5-CONTINUED: NEURO DEEP-DIVE OVERFLOW (auto-generated) -->
+            <div class="page">
+
+                <div class="article-page">
+                    
+
+<h2>The Bigger Picture</h2>
+<p>This study fits a wider shift in neuroscience and dementia research away from single-target thinking. Alzheimer’s has repeatedly resisted simple explanations and simple fixes, partly because the brain changes unfold over years and involve many interacting systems. A drug that repairs DNA damage, dampens inflammation and intersects with known Alzheimer’s pathways is therefore scientifically interesting even before any patient data arrive. It also illustrates a broader translational trend in biomedicine: looking for promising uses of compounds that have already passed early safety hurdles, rather than starting from scratch. In an area where drug development often fails late and expensively, repurposing or re-positioning a compound can be a strategically valuable way to move from mechanism to medicine.</p>
+
+<div class="article-footer">
+<p><strong>Source:</strong> <a href="https://www.sciencedaily.com/releases/2026/11/261102075806.htm">ScienceDaily / King’s College London</a></p>
+<p><strong>Further Reading:</strong> <a href="http://dx.doi.org/10.1002/2211-5463.70284">Natasha Hill et al., “Treatment with KCL-286, a first-in-class retinoic acid receptor-β (RARβ) agonist, ameliorates neuronal DNA damage and inflammation in a mouse model of Alzheimer’s disease”</a></p>
+</div>
+                </div>
+            </div>
+            
+
+        <!-- PAGE 6: GERMAN LEARNING -->
+        <div class="page">
+        <div class="german-section"><h2>Deutsche Ecke - German Corner (Goethe B1)</h2><div class="german-words"><h3>Wörter des Tages (Words of the Day)</h3><ul><li><strong>die Nebenwirkung</strong> - side effect<br><em>Das neue Medikament hat weniger Nebenwirkungen als ältere Mittel. (The new medicine has fewer side effects than older remedies.)</em></li><li><strong>die Entzündung</strong> - inflammation<br><em>Die Entzündung im Gehirn kann das Denken beeinträchtigen. (Inflammation in the brain can affect thinking.)</em></li><li><strong>die Reparatur</strong> - repair<br><em>Die Reparatur der DNA ist für gesunde Zellen sehr wichtig. (DNA repair is very important for healthy cells.)</em></li><li><strong>wirksam</strong> - effective<br><em>Die Forscher suchen nach einem wirksamen Mittel gegen Alzheimer. (The researchers are looking for an effective remedy against Alzheimer’s.)</em></li><li><strong>vergleichbar</strong> - comparable<br><em>Die Ergebnisse der beiden Studien sind nur bedingt vergleichbar. (The results of the two studies are only partly comparable.)</em></li></ul></div><div class="german-exercise german-lesen">
+      <h3>Lesen (Zuordnen) - Ordne jede Meinung dem passenden kurzen Text zu. Lies genau, worum es in den Texten geht.</h3><div class="lesen-texts"><p><strong>Text A:</strong> Ein Forschungsteam sagt, dass das Medikament mehrere Merkmale der Alzheimer-Krankheit gleichzeitig beeinflussen kann. Dazu gehören Schäden an der DNA und Entzündungen.</p><p><strong>Text B:</strong> Das Mittel wurde schon in ersten Sicherheitsprüfungen mit Menschen getestet. Die Forschenden sehen deshalb einen möglichen schnelleren Weg zu einer Behandlung.</p><p><strong>Text C:</strong> Die Studie beschreibt einen neuen Ansatz, der von einer anderen medizinischen Entwicklung stammt und nun für die Alzheimer-Forschung interessant ist.</p></div><ol><li>Ich finde spannend, dass ein Medikament gleich mehrere Probleme der Krankheit angeht. <span class="match-blank">Text: ____</span></li><li>Für mich ist wichtig, dass erst die Sicherheit beim Menschen getestet wurde. <span class="match-blank">Text: ____</span></li><li>Mich interessiert besonders, wie so ein neuer Ansatz auch für andere Arzneimittel nützlich sein könnte. <span class="match-blank">Text: ____</span></li></ol></div><div class="german-fact">
+    <h3>Kultureller Fakt (Cultural Fact)</h3>
+    <p><strong>Meldungen von Forschungseinrichtungen in Deutschland lesen</strong></p>
+    <p>Viele deutsche Universitäten und Forschungseinrichtungen veröffentlichen ihre Ergebnisse direkt auf ihren Webseiten, oft mit leicht verständlichen Zusammenfassungen. Für Lernende ist das praktisch, weil man dort aktuelle Fachwörter im echten Kontext sieht. Eine gute Anlaufstelle ist auch das News-Portal von Forschung in Deutschland.</p>
+    <p><a href="https://www.forschung-in-deutschland.de/" target="_blank">Learn more &rarr;</a></p>
+  </div></div>
+        </div>
+
+        <!-- PAGE 7: SUDOKU + JOURNAL PROMPTS + APARTMENTS -->
+        <div class="page">
+        <div class="sudoku-section">
+    <h2>Daily Sudoku Challenge</h2>
+    <p style="text-align: center; margin-bottom: 10px;">Difficulty: Hard</p>
+    <p style="text-align: center; margin-bottom: 20px; font-size: 14px;">Fill in the empty cells with numbers 1-9</p>
+    <div class="sudoku-grid"><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">6</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">8</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">3</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">9</div><div class="sudoku-cell filled">7</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">1</div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">5</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell filled">4</div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div><div class="sudoku-cell empty"></div></div></div>
+
+        <div class="journal-prompts"><h2>Daily Reflection Prompts</h2><ul><li>Would you trust a drug more if it had already passed an initial safety test in humans? Why or why not?</li><li>What is one benefit of reading short matching texts before a full article when you are preparing for the Goethe B1 exam?</li><li>How could a medicine that targets several symptoms or causes at once change the way we think about treatment?</li></ul></div>
+        </div>
+
+        <!-- PAGE 8: ANSWERS (Sudoku solution + German Corner) -->
+        <div class="page">
+        <div class="answers-page-heading"><h2>Answers</h2></div>
+
+        <div class="sudoku-answer-block">
+          <h3>Sudoku Solution</h3>
+          <div style="margin-top: 30px; margin-bottom: 20px; text-align: center;"><p style="font-size: 6px; color: #aaa; margin-bottom: 5px;">Solution</p><div class="sudoku-solution-grid"><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">9</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">8</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">6</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">5</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">2</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">1</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">7</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">4</div><div class="sudoku-solution-cell" style="transform: rotate(180deg);">3</div></div></div>
+        </div>
+
+        <div class="german-answers"><h3>Deutsche Ecke - Antworten</h3><div class="exam-expectation"><p><strong>Was wird erwartet?</strong> This mirrors selective reading (Lesen Teil 3/4): finding the one specific detail or opinion that matches, not overall comprehension. Precision on keywords matters more than understanding every sentence.</p></div><ol><li>Item Ich finde spannend, dass ein Medikament gleich mehrere Probleme der Krankheit angeht. &rarr; Text A</li><li>Item Für mich ist wichtig, dass erst die Sicherheit beim Menschen getestet wurde. &rarr; Text B</li><li>Item Mich interessiert besonders, wie so ein neuer Ansatz auch für andere Arzneimittel nützlich sein könnte. &rarr; Text C</li></ol></div>
+        </div>
+
+        <div class="footer">
+            <p>Generated by n8n AI News Digest | Powered by OpenAI & Sudoku API</p>
+            <p>For the latest in AI safety, neuroscience, and German culture</p>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

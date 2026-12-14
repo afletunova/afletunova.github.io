@@ -2,6 +2,7 @@
 title: "Goodbye, Almanack"
 date: 2026-12-14T16:00:00+01:00
 draft: false
+weight: 2
 tags: ["n8n", "automation", "ai-safety", "newsletter"]
 languages: ["english"]
 description: "Structured. Automated. Though too rigid to change with me."

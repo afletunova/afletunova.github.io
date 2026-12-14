@@ -97,6 +97,14 @@
     white-space: nowrap;
 }
 
+/* "(featured)" next to a title in post lists */
+.featured-label {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
 /* Mobile: stack sidebar above feed */
 @media (max-width: 768px) {
     .layout-with-sidebar {
